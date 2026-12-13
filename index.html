@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung Hàn Daily – Học tiếng Trung & tiếng Hàn từ con số 0</title>
+  <meta name="claude:search" content="Ứng dụng học tiếng Trung và tiếng Hàn cho người mới bắt đầu, giao diện tiếng Việt tông nâu ấm. Người học xem pinyin và thanh điệu, bảng chữ Hangul, lật thẻ từ vựng, nghe hội thoại, luyện nói, đọc bài ngắn và tập viết chữ theo 8 chủ đề giao tiếp. Giống các app học ngoại ngữ kiểu flashcard có XP và chuỗi ngày học.">
+  <meta name="description" content="Học tiếng Trung và tiếng Hàn cho người mới bắt đầu: pinyin, Hangul, từ vựng, nghe, nói, đọc, viết theo chủ đề.">
+  <meta name="theme-color" content="#8b5a2b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trung Hàn">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/extra.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="logo">🏮</span><span>Trung Hàn <b>Daily</b></span></a>
+    <div class="stats">
+      <span class="stat" title="Chuỗi ngày học liên tiếp">🔥 <b id="streak">0</b></span>
+      <span class="stat" title="Tổng điểm kinh nghiệm">⭐ <b id="xp">0</b></span>
+      <button class="icon-btn" id="langBtn" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">🇨🇳</button>
+      <button class="icon-btn" id="openSettings" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <footer class="footer">Mỗi ngày 15 phút — đều đặn sẽ giỏi 💪 · 加油！· 화이팅！ · Tiến độ được lưu trên trình duyệt của bạn</footer>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" class="settings-form">
+      <header class="sheet-head">
+        <h2 id="settingsTitle">⚙️ Cài đặt</h2>
+        <button class="sheet-x" value="close" aria-label="Đóng" title="Đóng (Esc)">✕</button>
+      </header>
+
+      <div class="sheet-body">
+        <section class="set-card">
+          <h3>🔊 Giọng đọc</h3>
+          <label>🇨🇳 Giọng tiếng Trung
+            <select id="voice_zh"></select>
+          </label>
+          <button type="button" class="btn small" id="test_zh">▶️ Thử giọng Trung</button>
+          <label>🇰🇷 Giọng tiếng Hàn
+            <select id="voice_ko"></select>
+          </label>
+          <button type="button" class="btn small" id="test_ko">▶️ Thử giọng Hàn</button>
+          <label><span class="label-row">Tốc độ đọc <b id="rateVal">0.85</b></span>
+            <input type="range" id="rate" min="0.5" max="1.2" step="0.05">
+          </label>
+          <p class="muted small">Không nghe thấy tiếng? Điện thoại Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói → tải thêm giọng Trung/Hàn. iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói. Windows: Cài đặt → Thời gian & ngôn ngữ → Giọng nói.</p>
+        </section>
+
+        <section class="set-card">
+          <h3>🔤 Hiển thị</h3>
+          <label class="switch"><input type="checkbox" id="phonChk"> Hiện pinyin / phiên âm dưới chữ (nên bật khi mới học)</label>
+        </section>
+
+        <section class="set-card">
+          <h3>🎯 Mục tiêu mỗi ngày</h3>
+          <select id="goalSel" aria-label="Mục tiêu mỗi ngày">
+            <option value="30">30 XP – Nhẹ nhàng (~10 phút)</option>
+            <option value="50">50 XP – Vừa phải (~15 phút)</option>
+            <option value="100">100 XP – Chăm chỉ (~30 phút)</option>
+          </select>
+        </section>
+
+        <div class="backup-box">
+          <h3>💾 Sao lưu tiến độ học</h3>
+          <p class="muted small" id="backupInfo"></p>
+          <div class="row">
+            <button type="button" class="btn primary" id="exportFile">⬇️ Tải file sao lưu</button>
+            <button type="button" class="btn" id="importFileBtn">⬆️ Khôi phục từ file</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+          </div>
+          <details>
+            <summary class="small">📱 Chuyển sang máy khác bằng mã (không cần file)</summary>
+            <div class="row">
+              <button type="button" class="btn small" id="copyCode">📋 Sao chép mã sao lưu</button>
+            </div>
+            <textarea class="text-in code-in" id="codeIn" placeholder="Dán mã sao lưu vào đây rồi bấm Khôi phục…"></textarea>
+            <div class="row"><button type="button" class="btn small" id="importCode">⬆️ Khôi phục từ mã</button></div>
+          </details>
+        </div>
+
+        <p class="muted small">💡 Dùng Chrome hoặc Edge để phần <b>Nói</b> (nhận giọng nói tiếng Trung/Hàn) hoạt động tốt nhất.</p>
+        <button type="button" class="btn danger small reset-btn" id="resetAll">🗑️ Xóa toàn bộ tiến độ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data-zh.js?v=1"></script>
+  <script src="js/data-ko.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

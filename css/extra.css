@@ -1,0 +1,99 @@
+/* Phần bổ sung cho tiếng Trung / tiếng Hàn (dùng chung style.css với English Daily) */
+.cjk { font-family: 'Noto Sans SC', 'Noto Sans KR', 'PingFang SC', 'Microsoft YaHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Be Vietnam Pro', sans-serif; }
+body[data-lang='ko'] .cjk { word-break: keep-all; overflow-wrap: anywhere; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans SC', 'Be Vietnam Pro', sans-serif; }
+
+/* Chọn ngôn ngữ */
+.lang-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.lang-opt { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); border: 2px solid transparent; transition: transform .12s, border-color .15s; }
+.lang-opt:hover { transform: translateY(-2px); border-color: #dcc3a2; }
+.lang-opt.on { border-color: var(--primary); background: var(--primary-soft); }
+.lang-opt .flag { font-size: 2rem; line-height: 1; }
+.lang-opt small { display: block; color: var(--muted); font-size: .9rem; }
+
+body[data-lang='zh'] .hero::after { content: '🏮'; }
+body[data-lang='ko'] .hero::after { content: '🌸'; }
+.basics-card { border-color: #e5c79b; background: linear-gradient(160deg, #fffaf1, #f8ead6); }
+
+/* Phiên âm */
+.phon, .say-ph { color: var(--primary-2); font-weight: 600; letter-spacing: .01em; }
+.say-ph { margin: 2px 0 4px; font-size: 1.05rem; }
+.tip .en.cjk { font-size: 1.5rem; }
+.flash .word.cjk { font-size: 3rem; font-weight: 700; }
+.vw { font-size: 1.2rem; }
+.say-en.cjk { font-size: 1.9rem; font-weight: 700; }
+.big-q { font-size: 2.4rem !important; }
+.opt-cjk { font-size: 1.35rem; justify-content: center; text-align: center; }
+.cjk-mark { font-size: 1.5rem; }
+.chips.cjk .chip { font-size: 1.2rem; }
+
+/* Hội thoại: dòng phiên âm */
+.bubble .ph { color: var(--primary-2); font-size: .88rem; display: none; }
+.dialogue.show-ph .ph { display: block; }
+.dialogue.hide-en .ph { filter: blur(5px); user-select: none; }
+.bubble .en.cjk { font-size: 1.18rem; }
+.role-log { margin-top: 14px; }
+.role-log .vi { display: block; }
+.turn { text-align: left; }
+.turn .mini { position: static; }
+.turn .ph.hide { filter: blur(5px); }
+
+/* Bài đọc */
+.passage2 { display: flex; flex-direction: column; gap: 8px; }
+.sent2 { padding: 10px 12px; border-radius: 12px; background: var(--bg); cursor: pointer; border: 2px solid transparent; transition: border-color .15s; }
+.sent2:hover { border-color: #dcc3a2; }
+.sent2.reading { border-color: var(--accent); background: #fff1d6; }
+.s-w { font-size: 1.3rem; font-weight: 600; }
+.s-ph { color: var(--primary-2); font-size: .92rem; display: none; }
+.s-vi { color: var(--muted); font-size: .92rem; display: none; }
+.passage2.show-ph .s-ph, .passage2.show-vi .s-vi { display: block; }
+.gram-card { border-left: 5px solid var(--accent); }
+.gram-card b { color: var(--primary); }
+
+/* Pinyin & thanh điệu */
+.py-anatomy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.05rem; margin: 10px 0; }
+.py-anatomy span { padding: 4px 10px; border-radius: 10px; font-weight: 700; }
+.pa-i { background: #e8f0fb; color: #1e4f8f; }
+.pa-f { background: var(--good-soft); color: #146c35; }
+.pa-t { background: var(--accent-soft); color: #9a3f06; }
+.pa-eq { background: none !important; }
+.tone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.tone-tile { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid transparent; border-radius: 14px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform .12s, border-color .15s; }
+.tone-tile:hover { transform: translateY(-2px); border-color: #dcc3a2; }
+.tone-svg { width: 64px; height: 46px; }
+.tone-svg line { stroke: #e0cfb6; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.tone-svg polyline { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tone-svg circle { fill: var(--accent); }
+.tone-py { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.tone-ch { font-size: 1.4rem; }
+.py-tile .abc-L { font-family: 'Be Vietnam Pro', sans-serif; }
+.py-tile .abc-ex { font-size: 1rem; }
+.abc-tile .abc-ex.cjk { font-size: 1.05rem; }
+.abc-tile .abc-ipa { text-align: center; font-size: .78rem; line-height: 1.3; }
+
+/* Ghép chữ Hangul */
+.builder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.builder label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.builder select { font: inherit; font-size: 1.3rem; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.build-out { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+#bOut { font-size: 4rem; font-weight: 700; line-height: 1; }
+#bRom { font-size: 1.3rem; font-weight: 600; min-width: 60px; }
+
+/* Tập viết */
+.hw-word { font-size: 2rem; font-weight: 700; }
+.hw-area { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; min-height: 120px; }
+.hw-cell { background: var(--card); border: 2px solid var(--line); border-radius: 12px; position: relative; touch-action: none;
+  background-image: linear-gradient(to right, transparent calc(50% - .5px), #eadcc6 calc(50% - .5px), #eadcc6 calc(50% + .5px), transparent calc(50% + .5px)),
+                    linear-gradient(to bottom, transparent calc(50% - .5px), #eadcc6 calc(50% - .5px), #eadcc6 calc(50% + .5px), transparent calc(50% + .5px)); }
+.hw-cell svg { display: block; }
+.trace { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 14px; max-width: 100%; touch-action: none; }
+.trace-guide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #e6d6bf; font-weight: 500; pointer-events: none; user-select: none; line-height: 1; }
+.no-guide .trace-guide { opacity: 0; }
+.trace canvas { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
+
+@media (max-width: 560px) {
+  .lang-opt { padding: 10px 12px; gap: 8px; }
+  .lang-opt .flag { font-size: 1.6rem; }
+  .flash .word.cjk { font-size: 2.4rem; }
+  .say-en.cjk { font-size: 1.5rem; }
+  #bOut { font-size: 3.2rem; }
+}

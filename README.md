@@ -1,0 +1,31 @@
+# 🏮 Trung Hàn Daily – Học tiếng Trung & tiếng Hàn từ con số 0
+
+Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho người **bắt đầu từ con số 0**, đủ 4 kỹ năng **Nghe – Nói – Đọc – Viết**. Cùng giao diện với English Daily.
+
+## Có gì bên trong
+- 🎵 **Pinyin & 4 thanh điệu** (tiếng Trung): biểu đồ thanh điệu, 23 thanh mẫu, 30 vận mẫu, quy tắc biến điệu, bài kiểm tra nghe thanh điệu
+- 🔤 **Bảng chữ Hangul** (tiếng Hàn): 21 nguyên âm, 19 phụ âm, công cụ tự ghép chữ, 7 âm patchim, bài kiểm tra nghe chọn chữ
+- 8 chủ đề cho mỗi thứ tiếng: Chào hỏi, Số đếm, Gia đình, Thời gian, Ăn uống, Mua sắm, Hỏi đường, Sinh hoạt hằng ngày
+- 📚 Từ vựng: thẻ lật có pinyin/phiên âm và giọng đọc
+- 🎧 Nghe: hội thoại (ẩn chữ / hiện phiên âm / dịch) + bài nghe 8 câu
+- 🗣️ Nói: nói theo câu mẫu, máy chấm phát âm từng chữ; nhập vai hội thoại
+- 📖 Đọc: bài đọc ngắn + ghi chú ngữ pháp + câu hỏi đọc hiểu
+- ✍️ Viết: sắp xếp câu, gõ câu (chấp nhận cả pinyin/phiên âm), **tập viết chữ Hán theo thứ tự nét** (máy chấm nét) và tô chữ Hangul
+- ⚡ Ôn tập nhanh, 🔥 chuỗi ngày học, ⭐ XP, mục tiêu mỗi ngày, 💾 sao lưu/khôi phục, 📲 cài lên màn hình chính & dùng không cần mạng
+
+## Đưa lên GitHub Pages
+Repo đã có sẵn file tự động đăng web (`.github/workflows/deploy.yml`).
+1. Repo phải để **Public** (Settings → General → Danger Zone → Change visibility).
+2. Vào **Settings → Pages** → *Source*: chọn **GitHub Actions**.
+3. Vào tab **Actions** → *Deploy to GitHub Pages* → **Run workflow** (về sau mỗi lần sửa code là web tự cập nhật).
+4. Chờ 1–2 phút, web sẽ có ở: `https://<tên-github-của-bạn>.github.io/trung-han-daily/`
+
+## Lưu ý
+- Dùng **Chrome** hoặc **Edge** để phần Nói (nhận giọng nói tiếng Trung/Hàn) chạy tốt.
+- Nếu không nghe thấy giọng đọc: cài thêm giọng tiếng Trung / tiếng Hàn trong cài đặt điện thoại/máy tính (hướng dẫn ở ⚙️).
+- Thêm/sửa bài học: chỉnh `js/data-zh.js` (tiếng Trung) và `js/data-ko.js` (tiếng Hàn). Có ghi chú hướng dẫn ở đầu file.
+- Thêm từ tiếng Trung mới: phần tập viết sẽ tự tải dữ liệu nét chữ từ mạng (các chữ đang có đã được lưu sẵn trong `js/vendor/hanzi/`).
+- Sau khi sửa nội dung, tăng số `VERSION` trong `sw.js` để máy người học nhận bản mới.
+
+## Ghi công
+- Tập viết chữ Hán: [Hanzi Writer](https://hanziwriter.org) (MIT) và dữ liệu nét chữ hanzi-writer-data (Arphic Public License, xem `js/vendor/hanzi/LICENSE-ARPHICPL.TXT`).
