@@ -445,6 +445,333 @@ window.LANGS.ko = {
         '<b>-지만</b> = nhưng: 바쁘<b>지만</b> 행복해요 – Bận <b>nhưng</b> hạnh phúc.',
         '<b>에서</b> = tại (nơi xảy ra hành động): 집<b>에서</b> 영화를 봐요 – Xem phim <b>ở</b> nhà.'
       ]
+    },
+    {
+      id: 'weather', group: 'more', icon: '🌤️', name: 'Thời tiết & Mùa', sub: '날씨',
+      vocab: [
+        { w: '날씨', p: 'nalssi', vi: 'thời tiết' },
+        { w: '더워요', p: 'deowoyo', vi: 'nóng' },
+        { w: '추워요', p: 'chuwoyo', vi: 'lạnh' },
+        { w: '비가 와요', p: 'biga wayo', vi: 'trời mưa' },
+        { w: '눈이 와요', p: 'nuni wayo', vi: 'tuyết rơi' },
+        { w: '맑아요', p: 'malgayo', vi: 'trời quang, nắng đẹp' },
+        { w: '바람', p: 'baram', vi: 'gió' },
+        { w: '봄', p: 'bom', vi: 'mùa xuân' },
+        { w: '여름', p: 'yeoreum', vi: 'mùa hè' },
+        { w: '가을', p: 'gaeul', vi: 'mùa thu' },
+        { w: '겨울', p: 'gyeoul', vi: 'mùa đông' },
+        { w: '도', p: 'do', vi: 'độ' },
+        { w: '우산', p: 'usan', vi: 'cái ô (dù)' },
+        { w: '시원해요', p: 'siwonhaeyo', vi: 'mát mẻ' }
+      ],
+      phrases: [
+        { w: '오늘 날씨가 어때요?', p: 'Oneul nalssiga eottaeyo?', vi: 'Hôm nay thời tiết thế nào?' },
+        { w: '오늘은 너무 더워요.', p: 'Oneureun neomu deowoyo.', vi: 'Hôm nay nóng quá.' },
+        { w: '내일 비가 와요?', p: 'Naeil biga wayo?', vi: 'Ngày mai có mưa không?' },
+        { w: '밖에 비가 와요.', p: 'Bakke biga wayo.', vi: 'Ngoài trời đang mưa.' },
+        { w: '우산을 가져가세요.', p: 'Usaneul gajyeogaseyo.', vi: 'Hãy mang ô theo nhé.' },
+        { w: '저는 가을을 제일 좋아해요.', p: 'Jeoneun gaeureul jeil joahaeyo.', vi: 'Tôi thích mùa thu nhất.' }
+      ],
+      dialogue: [
+        { s: '민수', w: '오늘 날씨가 어때요?', p: 'Oneul nalssiga eottaeyo?', vi: 'Hôm nay thời tiết thế nào?' },
+        { s: '란', w: '정말 더워요. 삼십오 도예요!', p: 'Jeongmal deowoyo. Samsibo doyeyo!', vi: 'Nóng thật đấy. 35 độ!' },
+        { s: '민수', w: '내일은요?', p: 'Naeireunyo?', vi: 'Còn ngày mai?' },
+        { s: '란', w: '내일은 비가 올 거예요.', p: 'Naeireun biga ol geoyeyo.', vi: 'Ngày mai trời sẽ mưa.' },
+        { s: '민수', w: '그럼 우산을 가져가세요.', p: 'Geureom usaneul gajyeogaseyo.', vi: 'Vậy nhớ mang ô theo nhé.' },
+        { s: '란', w: '네, 고마워요!', p: 'Ne, gomawoyo!', vi: 'Vâng, cảm ơn anh!' }
+      ],
+      reading: {
+        title: '한국의 날씨 – Thời tiết Hàn Quốc',
+        text: [
+          { w: '한국에는 사계절이 있어요.', p: 'Hangugeneun sagyejeori isseoyo.', vi: 'Hàn Quốc có bốn mùa.' },
+          { w: '여름은 덥고 비가 많이 와요.', p: 'Yeoreumeun deopgo biga mani wayo.', vi: 'Mùa hè nóng và mưa nhiều.' },
+          { w: '겨울은 아주 추워요. 눈도 와요.', p: 'Gyeoureun aju chuwoyo. Nundo wayo.', vi: 'Mùa đông rất lạnh. Còn có tuyết nữa.' },
+          { w: '저는 가을을 제일 좋아해요. 날씨가 시원해요.', p: 'Jeoneun gaeureul jeil joahaeyo. Nalssiga siwonhaeyo.', vi: 'Tôi thích mùa thu nhất. Thời tiết mát mẻ.' }
+        ],
+        qs: [
+          { q: 'Hàn Quốc có mấy mùa?', o: ['2 mùa', '3 mùa', '4 mùa'], a: 2 },
+          { q: 'Mùa đông ở Hàn Quốc thế nào?', o: ['Rất lạnh, có tuyết', 'Mát mẻ', 'Nóng và mưa nhiều'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>N이/가 어때요?</b> = N thế nào?: 날씨<b>가 어때요</b>?',
+        '<b>-(으)ㄹ 거예요</b> = sẽ (dự đoán, dự định): 비가 <b>올 거예요</b> – Trời <b>sẽ</b> mưa.',
+        '<b>제일</b> = nhất: <b>제일</b> 좋아해요 – thích <b>nhất</b>.',
+        '<b>-고</b> nối hai tính chất = “và”: 덥<b>고</b> 비가 많이 와요 – nóng <b>và</b> mưa nhiều.'
+      ]
+    },
+    {
+      id: 'hobbies', group: 'more', icon: '🎨', name: 'Sở thích', sub: '취미',
+      vocab: [
+        { w: '취미', p: 'chwimi', vi: 'sở thích' },
+        { w: '노래하다', p: 'noraehada', vi: 'hát' },
+        { w: '춤추다', p: 'chumchuda', vi: 'nhảy, múa' },
+        { w: '운동', p: 'undong', vi: 'thể thao, vận động' },
+        { w: '달리기', p: 'dalligi', vi: 'chạy bộ' },
+        { w: '수영', p: 'suyeong', vi: 'bơi lội' },
+        { w: '축구', p: 'chukgu', vi: 'bóng đá' },
+        { w: '듣다', p: 'deutda', vi: 'nghe' },
+        { w: '음악', p: 'eumak', vi: 'âm nhạc' },
+        { w: '책', p: 'chaek', vi: 'sách' },
+        { w: '읽다', p: 'ikda', vi: 'đọc' },
+        { w: '여행', p: 'yeohaeng', vi: 'du lịch' },
+        { w: '같이', p: 'gachi', vi: 'cùng nhau' },
+        { w: '자주', p: 'jaju', vi: 'thường xuyên' }
+      ],
+      phrases: [
+        { w: '취미가 뭐예요?', p: 'Chwimiga mwoyeyo?', vi: 'Sở thích của bạn là gì?' },
+        { w: '저는 음악 듣기를 좋아해요.', p: 'Jeoneun eumak deutgireul joahaeyo.', vi: 'Tôi thích nghe nhạc.' },
+        { w: '수영할 수 있어요?', p: 'Suyeonghal su isseoyo?', vi: 'Bạn bơi được không?' },
+        { w: '저는 춤을 못 춰요.', p: 'Jeoneun chumeul mot chwoyo.', vi: 'Tôi không biết nhảy.' },
+        { w: '같이 운동해요!', p: 'Gachi undonghaeyo!', vi: 'Cùng tập thể thao nhé!' },
+        { w: '주말에 자주 책을 읽어요.', p: 'Jumare jaju chaegeul ilgeoyo.', vi: 'Cuối tuần tôi thường đọc sách.' }
+      ],
+      dialogue: [
+        { s: '민수', w: '란 씨, 취미가 뭐예요?', p: 'Ran ssi, chwimiga mwoyeyo?', vi: 'Lan ơi, sở thích của bạn là gì?' },
+        { s: '란', w: '노래하고 영화 보는 걸 좋아해요. 민수 씨는요?', p: 'Noraehago yeonghwa boneun geol joahaeyo. Minsu ssineunyo?', vi: 'Tôi thích hát và xem phim. Còn anh Minsu?' },
+        { s: '민수', w: '저는 운동을 좋아해요. 매일 아침 달리기를 해요.', p: 'Jeoneun undongeul joahaeyo. Maeil achim dalligireul haeyo.', vi: 'Tôi thích thể thao. Sáng nào tôi cũng chạy bộ.' },
+        { s: '란', w: '수영할 수 있어요?', p: 'Suyeonghal su isseoyo?', vi: 'Anh bơi được không?' },
+        { s: '민수', w: '네! 토요일에 같이 수영하러 가요.', p: 'Ne! Toyoire gachi suyeonghareo gayo.', vi: 'Được chứ! Thứ Bảy cùng đi bơi nhé.' },
+        { s: '란', w: '좋아요. 그런데 저는 수영을 잘 못해요.', p: 'Joayo. Geureonde jeoneun suyeongeul jal motaeyo.', vi: 'Được đó. Nhưng tôi bơi không giỏi.' }
+      ],
+      reading: {
+        title: '제 취미 – Sở thích của tôi',
+        text: [
+          { w: '저는 취미가 많아요.', p: 'Jeoneun chwimiga manayo.', vi: 'Tôi có nhiều sở thích.' },
+          { w: '음악을 듣고 책도 읽어요.', p: 'Eumageul deutgo chaekdo ilgeoyo.', vi: 'Tôi nghe nhạc và cũng đọc sách.' },
+          { w: '주말에는 친구들하고 축구를 해요.', p: 'Jumareneun chingudeulhago chukgureul haeyo.', vi: 'Cuối tuần tôi đá bóng với các bạn.' },
+          { w: '제일 좋아하는 취미는 여행이에요.', p: 'Jeil joahaneun chwimineun yeohaengieyo.', vi: 'Sở thích tôi yêu thích nhất là du lịch.' }
+        ],
+        qs: [
+          { q: 'Cuối tuần người viết làm gì?', o: ['Đi bơi', 'Đá bóng với bạn', 'Đi hát'], a: 1 },
+          { q: 'Sở thích yêu thích nhất là gì?', o: ['Du lịch', 'Đọc sách', 'Nghe nhạc'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>-(으)ㄹ 수 있어요 / 없어요</b> = có thể / không thể: 수영<b>할 수 있어요</b>?',
+        '<b>못 + động từ</b> = không làm được (do không có khả năng): 춤을 <b>못</b> 춰요.',
+        '<b>-(으)러 가요</b> = đi (để) làm gì: 수영하<b>러 가요</b> – đi bơi.',
+        '<b>도</b> = cũng, gắn sau danh từ: 책<b>도</b> 읽어요 – <b>cũng</b> đọc sách.'
+      ]
+    },
+    {
+      id: 'hotel', group: 'more', icon: '🏨', name: 'Ở khách sạn', sub: '호텔',
+      vocab: [
+        { w: '호텔', p: 'hotel', vi: 'khách sạn' },
+        { w: '방', p: 'bang', vi: 'phòng' },
+        { w: '예약', p: 'yeyak', vi: 'đặt trước' },
+        { w: '여권', p: 'yeogwon', vi: 'hộ chiếu' },
+        { w: '열쇠', p: 'yeolsoe', vi: 'chìa khóa' },
+        { w: '박', p: 'bak', vi: 'đêm (lưu trú)' },
+        { w: '싱글룸', p: 'singgeullum', vi: 'phòng đơn' },
+        { w: '더블룸', p: 'deobeullum', vi: 'phòng đôi' },
+        { w: '아침 식사', p: 'achim siksa', vi: 'bữa sáng' },
+        { w: '층', p: 'cheung', vi: 'tầng' },
+        { w: '에어컨', p: 'eeokeon', vi: 'điều hòa' },
+        { w: '고장 났어요', p: 'gojang nasseoyo', vi: 'bị hỏng rồi' },
+        { w: '체크아웃', p: 'chekeuaut', vi: 'trả phòng' },
+        { w: '비밀번호', p: 'bimilbeonho', vi: 'mật khẩu' }
+      ],
+      phrases: [
+        { w: '방을 예약했어요.', p: 'Bangeul yeyakaesseoyo.', vi: 'Tôi đã đặt phòng rồi.' },
+        { w: '여권 좀 보여 주세요.', p: 'Yeogwon jom boyeo juseyo.', vi: 'Cho tôi xem hộ chiếu.' },
+        { w: '아침 식사는 몇 시예요?', p: 'Achim siksaneun myeot siyeyo?', vi: 'Bữa sáng lúc mấy giờ?' },
+        { w: '와이파이 비밀번호가 뭐예요?', p: 'Waipai bimilbeonhoga mwoyeyo?', vi: 'Mật khẩu WiFi là gì?' },
+        { w: '에어컨이 고장 났어요.', p: 'Eeokeoni gojang nasseoyo.', vi: 'Điều hòa bị hỏng rồi.' },
+        { w: '체크아웃할게요.', p: 'Chekeuautalgeyo.', vi: 'Tôi sẽ trả phòng.' }
+      ],
+      dialogue: [
+        { s: '직원', w: '안녕하세요! 어서 오세요.', p: 'Annyeonghaseyo! Eoseo oseyo.', vi: 'Xin chào! Mời quý khách vào.' },
+        { s: '란', w: '안녕하세요. 더블룸을 이 박 예약했어요.', p: 'Annyeonghaseyo. Deobeullumeul i bak yeyakaesseoyo.', vi: 'Xin chào. Tôi đã đặt phòng đôi hai đêm.' },
+        { s: '직원', w: '여권 좀 보여 주세요.', p: 'Yeogwon jom boyeo juseyo.', vi: 'Cho tôi xem hộ chiếu ạ.' },
+        { s: '란', w: '네, 여기 있어요.', p: 'Ne, yeogi isseoyo.', vi: 'Vâng, đây ạ.' },
+        { s: '직원', w: '방은 팔 층이에요. 여기 열쇠요.', p: 'Bangeun pal cheungieyo. Yeogi yeolsoeyo.', vi: 'Phòng ở tầng 8. Chìa khóa đây ạ.' },
+        { s: '란', w: '감사합니다. 아침 식사는 몇 시예요?', p: 'Gamsahamnida. Achim siksaneun myeot siyeyo?', vi: 'Cảm ơn. Bữa sáng lúc mấy giờ ạ?' },
+        { s: '직원', w: '아침 일곱 시부터예요.', p: 'Achim ilgop sibuteoyeyo.', vi: 'Từ 7 giờ sáng ạ.' }
+      ],
+      reading: {
+        title: '호텔에서 – Ở khách sạn',
+        text: [
+          { w: '저는 부산에서 삼 박 했어요.', p: 'Jeoneun busaneseo sam bak haesseoyo.', vi: 'Tôi đã ở Busan ba đêm.' },
+          { w: '호텔은 크지 않지만 아주 깨끗했어요.', p: 'Hotereun keuji anjiman aju kkaekkeutaesseoyo.', vi: 'Khách sạn không lớn nhưng rất sạch sẽ.' },
+          { w: '제 방은 십 층이었어요. 바다가 보였어요.', p: 'Je bangeun sip cheungieosseoyo. Badaga boyeosseoyo.', vi: 'Phòng tôi ở tầng 10. Nhìn thấy cả biển.' },
+          { w: '아침 식사가 맛있어서 매일 많이 먹었어요.', p: 'Achim siksaga masisseoseo maeil mani meogeosseoyo.', vi: 'Bữa sáng ngon nên ngày nào tôi cũng ăn nhiều.' }
+        ],
+        qs: [
+          { q: 'Người viết ở khách sạn mấy đêm?', o: ['2 đêm', '3 đêm', '10 đêm'], a: 1 },
+          { q: 'Phòng ở tầng mấy?', o: ['Tầng 3', 'Tầng 8', 'Tầng 10'], a: 2 }
+        ]
+      },
+      grammar: [
+        'Thì quá khứ <b>-았/었어요</b>: 예약하다 → 예약<b>했어요</b> (đã đặt), 먹다 → 먹<b>었어요</b> (đã ăn).',
+        'Tầng và số đêm dùng số <b>Hán Hàn</b>: 팔 <b>층</b> (tầng 8), 이 <b>박</b> (2 đêm). “2 đêm 3 ngày” = 이 박 삼 일.',
+        '<b>여기 있어요</b> = “Đây ạ” – nói khi đưa đồ cho người khác.',
+        '<b>N부터</b> = từ (thời điểm): 일곱 시<b>부터</b> – từ 7 giờ.'
+      ]
+    },
+    {
+      id: 'health', group: 'more', icon: '🏥', name: 'Đi khám bệnh & Khẩn cấp', sub: '병원',
+      vocab: [
+        { w: '병원', p: 'byeongwon', vi: 'bệnh viện' },
+        { w: '약', p: 'yak', vi: 'thuốc' },
+        { w: '약국', p: 'yakguk', vi: 'hiệu thuốc' },
+        { w: '아파요', p: 'apayo', vi: 'đau; ốm' },
+        { w: '머리', p: 'meori', vi: 'đầu' },
+        { w: '배', p: 'bae', vi: 'bụng' },
+        { w: '열', p: 'yeol', vi: 'sốt (nhiệt)' },
+        { w: '감기', p: 'gamgi', vi: 'cảm cúm' },
+        { w: '기침', p: 'gichim', vi: 'ho' },
+        { w: '쉬다', p: 'swida', vi: 'nghỉ ngơi' },
+        { w: '몸', p: 'mom', vi: 'cơ thể' },
+        { w: '도와주세요', p: 'dowajuseyo', vi: 'giúp tôi với' },
+        { w: '구급차', p: 'gugeupcha', vi: 'xe cấp cứu' },
+        { w: '번', p: 'beon', vi: 'lần' }
+      ],
+      phrases: [
+        { w: '몸이 안 좋아요.', p: 'Momi an joayo.', vi: 'Tôi thấy không khỏe.' },
+        { w: '머리가 아파요.', p: 'Meoriga apayo.', vi: 'Tôi đau đầu.' },
+        { w: '열이 나요.', p: 'Yeori nayo.', vi: 'Tôi bị sốt.' },
+        { w: '근처에 약국이 있어요?', p: 'Geuncheoe yakgugi isseoyo?', vi: 'Gần đây có hiệu thuốc không?' },
+        { w: '구급차를 불러 주세요!', p: 'Gugeupchareul bulleo juseyo!', vi: 'Gọi xe cấp cứu giúp tôi!' },
+        { w: '하루에 세 번 드세요.', p: 'Harue se beon deuseyo.', vi: 'Ngày dùng ba lần.' }
+      ],
+      dialogue: [
+        { s: '의사', w: '어디가 아파요?', p: 'Eodiga apayo?', vi: 'Bạn đau ở đâu?' },
+        { s: '란', w: '머리가 아프고 배도 아파요.', p: 'Meoriga apeugo baedo apayo.', vi: 'Tôi đau đầu và đau cả bụng.' },
+        { s: '의사', w: '열이 있어요?', p: 'Yeori isseoyo?', vi: 'Có sốt không?' },
+        { s: '란', w: '네, 조금 있어요.', p: 'Ne, jogeum isseoyo.', vi: 'Có, hơi sốt một chút.' },
+        { s: '의사', w: '감기예요. 이 약을 하루에 세 번 드세요.', p: 'Gamgiyeyo. I yageul harue se beon deuseyo.', vi: 'Bạn bị cảm. Uống thuốc này ngày ba lần.' },
+        { s: '란', w: '감사합니다, 선생님.', p: 'Gamsahamnida, seonsaengnim.', vi: 'Cảm ơn bác sĩ.' },
+        { s: '의사', w: '물을 많이 마시고 푹 쉬세요.', p: 'Mureul mani masigo puk swiseyo.', vi: 'Uống nhiều nước và nghỉ ngơi cho thật khỏe nhé.' }
+      ],
+      reading: {
+        title: '감기에 걸렸어요 – Tôi bị cảm',
+        text: [
+          { w: '어제 감기에 걸렸어요. 머리가 많이 아팠어요.', p: 'Eoje gamgie geollyeosseoyo. Meoriga mani apasseoyo.', vi: 'Hôm qua tôi bị cảm. Đầu đau lắm.' },
+          { w: '그래서 병원에 갔어요.', p: 'Geuraeseo byeongwone gasseoyo.', vi: 'Vì vậy tôi đã đi bệnh viện.' },
+          { w: '의사 선생님이 물을 많이 마시고 푹 쉬라고 했어요.', p: 'Uisa seonsaengnimi mureul mani masigo puk swirago haesseoyo.', vi: 'Bác sĩ bảo tôi uống nhiều nước và nghỉ ngơi thật tốt.' },
+          { w: '오늘은 몸이 많이 좋아졌어요.', p: 'Oneureun momi mani joajyeosseoyo.', vi: 'Hôm nay cơ thể đã khỏe lên nhiều.' }
+        ],
+        qs: [
+          { q: 'Hôm qua người viết bị làm sao?', o: ['Bị cảm, đau đầu', 'Đau bụng', 'Bị ngã'], a: 0 },
+          { q: 'Bác sĩ khuyên gì?', o: ['Uống nhiều cà phê', 'Uống nhiều nước, nghỉ ngơi', 'Đi chạy bộ'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>Bộ phận + 이/가 아파요</b> = đau…: 머리<b>가 아파요</b> (đau đầu), 배<b>가 아파요</b> (đau bụng).',
+        'Hỏi chỗ đau: <b>어디가 아파요?</b> – Đau ở đâu?',
+        'Số lần: <b>하루에 세 번</b> = một ngày ba lần (đếm lần dùng số thuần Hàn + 번).',
+        '📞 Số khẩn cấp ở Hàn Quốc: <b>119</b> cấp cứu & cứu hỏa, <b>112</b> cảnh sát.'
+      ]
+    },
+    {
+      id: 'work', group: 'more', icon: '💼', name: 'Công việc & Học tập', sub: '일과 공부',
+      vocab: [
+        { w: '직장', p: 'jikjang', vi: 'nơi làm việc' },
+        { w: '학교', p: 'hakgyo', vi: 'trường học' },
+        { w: '학생', p: 'haksaeng', vi: 'học sinh' },
+        { w: '대학교', p: 'daehakgyo', vi: 'trường đại học' },
+        { w: '수업', p: 'sueop', vi: 'giờ học, tiết học' },
+        { w: '출근', p: 'chulgeun', vi: 'đi làm' },
+        { w: '퇴근', p: 'toegeun', vi: 'tan làm' },
+        { w: '회의', p: 'hoeui', vi: 'cuộc họp' },
+        { w: '동료', p: 'dongnyo', vi: 'đồng nghiệp' },
+        { w: '부장님', p: 'bujangnim', vi: 'trưởng phòng' },
+        { w: '컴퓨터', p: 'keompyuteo', vi: 'máy tính' },
+        { w: '핸드폰', p: 'haendeupon', vi: 'điện thoại di động' },
+        { w: '월급', p: 'wolgeup', vi: 'lương tháng' },
+        { w: '시험', p: 'siheom', vi: 'kỳ thi' }
+      ],
+      phrases: [
+        { w: '어디에서 일해요?', p: 'Eodieseo ilhaeyo?', vi: 'Bạn làm việc ở đâu?' },
+        { w: '저는 회사에 다녀요.', p: 'Jeoneun hoesae danyeoyo.', vi: 'Tôi đi làm ở công ty.' },
+        { w: '저는 대학생이에요.', p: 'Jeoneun daehaksaengieyo.', vi: 'Tôi là sinh viên đại học.' },
+        { w: '몇 시에 퇴근해요?', p: 'Myeot sie toegeunhaeyo?', vi: 'Mấy giờ bạn tan làm?' },
+        { w: '내일 오전에 회의가 있어요.', p: 'Naeil ojeone hoeuiga isseoyo.', vi: 'Sáng mai có cuộc họp.' },
+        { w: '동료들이 다 친절해요.', p: 'Dongnyodeuri da chinjeolhaeyo.', vi: 'Các đồng nghiệp đều thân thiện.' }
+      ],
+      dialogue: [
+        { s: '민수', w: '란 씨는 학생이에요?', p: 'Ran ssineun haksaengieyo?', vi: 'Lan là sinh viên à?' },
+        { s: '란', w: '아니요, 베트남 회사에서 일해요.', p: 'Aniyo, beteunam hoesaeseo ilhaeyo.', vi: 'Không, tôi làm ở công ty Việt Nam.' },
+        { s: '민수', w: '매일 몇 시에 퇴근해요?', p: 'Maeil myeot sie toegeunhaeyo?', vi: 'Hằng ngày mấy giờ bạn tan làm?' },
+        { s: '란', w: '다섯 시 반에 퇴근해요. 민수 씨는요?', p: 'Daseot si bane toegeunhaeyo. Minsu ssineunyo?', vi: '5 rưỡi tôi tan làm. Còn anh Minsu?' },
+        { s: '민수', w: '저는 대학생이에요. 경제를 공부해요.', p: 'Jeoneun daehaksaengieyo. Gyeongjereul gongbuhaeyo.', vi: 'Tôi là sinh viên. Tôi học kinh tế.' },
+        { s: '란', w: '다음 달에 시험이 있어요?', p: 'Daeum dare siheomi isseoyo?', vi: 'Tháng sau anh có thi không?' },
+        { s: '민수', w: '네, 그래서 요즘 바빠요.', p: 'Ne, geuraeseo yojeum bappayo.', vi: 'Có, vì vậy dạo này tôi bận.' }
+      ],
+      reading: {
+        title: '제 일 – Công việc của tôi',
+        text: [
+          { w: '저는 하노이에 있는 회사에서 일해요.', p: 'Jeoneun hanoie inneun hoesaeseo ilhaeyo.', vi: 'Tôi làm việc ở một công ty tại Hà Nội.' },
+          { w: '매일 여덟 시에 출근하고 다섯 시에 퇴근해요.', p: 'Maeil yeodeol sie chulgeunhago daseot sie toegeunhaeyo.', vi: 'Hằng ngày tôi đi làm lúc 8 giờ và tan làm lúc 5 giờ.' },
+          { w: '부장님이 한국 사람이라서 한국어를 배워요.', p: 'Bujangnimi hanguk saramiraseo hangugeoreul baewoyo.', vi: 'Trưởng phòng là người Hàn nên tôi học tiếng Hàn.' },
+          { w: '동료들이 다 열심히 일하고 친절해요.', p: 'Dongnyodeuri da yeolsimhi ilhago chinjeolhaeyo.', vi: 'Các đồng nghiệp đều làm việc chăm chỉ và thân thiện.' }
+        ],
+        qs: [
+          { q: 'Vì sao người viết học tiếng Hàn?', o: ['Vì sắp đi du lịch', 'Vì trưởng phòng là người Hàn', 'Vì có bạn Hàn Quốc'], a: 1 },
+          { q: 'Người viết tan làm lúc mấy giờ?', o: ['5 giờ', '5 rưỡi', '8 giờ'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>N에서 일해요</b> = làm việc ở N: 회사<b>에서 일해요</b>.',
+        '<b>N에 다녀요</b> = đi (làm/học) đều đặn ở N: 회사<b>에 다녀요</b>, 학교<b>에 다녀요</b>.',
+        '<b>-(이)라서</b> = vì là…: 한국 사람<b>이라서</b> – vì là người Hàn.',
+        '<b>그래서</b> = vì vậy; <b>다</b> = đều, tất cả: 동료들이 <b>다</b> 친절해요.'
+      ]
+    },
+    {
+      id: 'travel', group: 'more', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '여행',
+      vocab: [
+        { w: '표', p: 'pyo', vi: 'vé' },
+        { w: '입장료', p: 'ipjangnyo', vi: 'phí vào cửa' },
+        { w: '기차', p: 'gicha', vi: 'tàu hỏa' },
+        { w: '비행기', p: 'bihaenggi', vi: 'máy bay' },
+        { w: '관광지', p: 'gwangwangji', vi: 'điểm tham quan' },
+        { w: '사진', p: 'sajin', vi: 'ảnh' },
+        { w: '찍다', p: 'jjikda', vi: 'chụp (ảnh)' },
+        { w: '지도', p: 'jido', vi: 'bản đồ' },
+        { w: '유명해요', p: 'yumyeonghaeyo', vi: 'nổi tiếng' },
+        { w: '예뻐요', p: 'yeppeoyo', vi: 'đẹp' },
+        { w: '재미있어요', p: 'jaemiisseoyo', vi: 'thú vị, vui' },
+        { w: '타다', p: 'tada', vi: 'đi (xe), lên (xe)' },
+        { w: '닫아요', p: 'dadayo', vi: 'đóng (cửa)' },
+        { w: '시간', p: 'sigan', vi: 'thời gian; tiếng (đồng hồ)' }
+      ],
+      phrases: [
+        { w: '입장료가 얼마예요?', p: 'Ipjangnyoga eolmayeyo?', vi: 'Phí vào cửa bao nhiêu?' },
+        { w: '사진 찍어도 돼요?', p: 'Sajin jjigeodo dwaeyo?', vi: 'Chụp ảnh được không?' },
+        { w: '사진 좀 찍어 주세요.', p: 'Sajin jom jjigeo juseyo.', vi: 'Chụp giúp tôi tấm ảnh.' },
+        { w: '여기 몇 시에 문을 닫아요?', p: 'Yeogi myeot sie muneul dadayo?', vi: 'Ở đây mấy giờ đóng cửa?' },
+        { w: '기차로 몇 시간 걸려요?', p: 'Gicharo myeot sigan geollyeoyo?', vi: 'Đi tàu hỏa mất mấy tiếng?' },
+        { w: '경복궁이 정말 유명해요.', p: 'Gyeongbokgungi jeongmal yumyeonghaeyo.', vi: 'Cung Gyeongbok thật sự rất nổi tiếng.' }
+      ],
+      dialogue: [
+        { s: '란', w: '안녕하세요, 입장료가 얼마예요?', p: 'Annyeonghaseyo, ipjangnyoga eolmayeyo?', vi: 'Xin chào, phí vào cửa bao nhiêu ạ?' },
+        { s: '직원', w: '삼천 원이에요.', p: 'Samcheon wonieyo.', vi: '3.000 won ạ.' },
+        { s: '란', w: '몇 시에 문을 닫아요?', p: 'Myeot sie muneul dadayo?', vi: 'Mấy giờ đóng cửa ạ?' },
+        { s: '직원', w: '저녁 여섯 시에 닫아요.', p: 'Jeonyeok yeoseot sie dadayo.', vi: 'Đóng cửa lúc 6 giờ chiều.' },
+        { s: '란', w: '안에서 사진 찍어도 돼요?', p: 'Aneseo sajin jjigeodo dwaeyo?', vi: 'Bên trong chụp ảnh được không ạ?' },
+        { s: '직원', w: '네, 괜찮아요. 하지만 플래시는 안 돼요.', p: 'Ne, gwaenchanayo. Hajiman peullaesineun an dwaeyo.', vi: 'Được ạ. Nhưng không được dùng đèn flash.' }
+      ],
+      reading: {
+        title: '서울 여행 – Du lịch Seoul',
+        text: [
+          { w: '작년에 서울로 여행을 갔어요.', p: 'Jangnyeone seoullo yeohaengeul gasseoyo.', vi: 'Năm ngoái tôi đã đi du lịch Seoul.' },
+          { w: '하노이에서 비행기로 네 시간 반 걸렸어요.', p: 'Hanoieseo bihaenggiro ne sigan ban geollyeosseoyo.', vi: 'Đi máy bay từ Hà Nội mất 4 tiếng rưỡi.' },
+          { w: '경복궁과 남산타워에 가서 사진을 많이 찍었어요.', p: 'Gyeongbokgunggwa Namsantawoe gaseo sajineul mani jjigeosseoyo.', vi: 'Tôi đến cung Gyeongbok và tháp Namsan, chụp rất nhiều ảnh.' },
+          { w: '서울은 아주 예쁘고 재미있었어요.', p: 'Seoureun aju yeppeugo jaemiisseosseoyo.', vi: 'Seoul rất đẹp và thú vị.' }
+        ],
+        qs: [
+          { q: 'Người viết đến Seoul bằng gì?', o: ['Tàu hỏa', 'Máy bay', 'Tàu thủy'], a: 1 },
+          { q: 'Chuyến bay mất bao lâu?', o: ['3 tiếng', '4 tiếng rưỡi', '6 tiếng'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>-아/어도 돼요?</b> = làm… được không? (xin phép): 사진 찍<b>어도 돼요</b>?',
+        '<b>안 돼요</b> = không được: 플래시는 <b>안 돼요</b>.',
+        '<b>N(으)로</b> = bằng (phương tiện): 비행기<b>로</b>, 기차<b>로</b>.',
+        '<b>걸려요</b> = mất (thời gian): 네 시간 <b>걸려요</b> – mất 4 tiếng.'
+      ]
     }
   ]
 };

@@ -444,6 +444,333 @@ window.LANGS.zh = {
         '<b>在 + nơi chốn + động từ</b>: 我<b>在家</b>看电视 – Tôi xem tivi <b>ở nhà</b>.',
         '<b>可是 (kěshì)</b> = nhưng: 我很忙，<b>可是</b>很开心.'
       ]
+    },
+    {
+      id: 'weather', group: 'more', icon: '🌤️', name: 'Thời tiết & Mùa', sub: '天气',
+      vocab: [
+        { w: '天气', p: 'tiānqì', vi: 'thời tiết' },
+        { w: '热', p: 'rè', vi: 'nóng' },
+        { w: '冷', p: 'lěng', vi: 'lạnh' },
+        { w: '下雨', p: 'xià yǔ', vi: 'mưa' },
+        { w: '下雪', p: 'xià xuě', vi: 'tuyết rơi' },
+        { w: '晴天', p: 'qíngtiān', vi: 'trời nắng' },
+        { w: '风', p: 'fēng', vi: 'gió' },
+        { w: '春天', p: 'chūntiān', vi: 'mùa xuân' },
+        { w: '夏天', p: 'xiàtiān', vi: 'mùa hè' },
+        { w: '秋天', p: 'qiūtiān', vi: 'mùa thu' },
+        { w: '冬天', p: 'dōngtiān', vi: 'mùa đông' },
+        { w: '度', p: 'dù', vi: 'độ' },
+        { w: '伞', p: 'sǎn', vi: 'cái ô (dù)' },
+        { w: '舒服', p: 'shūfu', vi: 'dễ chịu, thoải mái' }
+      ],
+      phrases: [
+        { w: '今天 天气 怎么样？', p: 'Jīntiān tiānqì zěnmeyàng?', vi: 'Hôm nay thời tiết thế nào?' },
+        { w: '今天 很 热。', p: 'Jīntiān hěn rè.', vi: 'Hôm nay rất nóng.' },
+        { w: '明天 会 下雨 吗？', p: 'Míngtiān huì xià yǔ ma?', vi: 'Ngày mai có mưa không?' },
+        { w: '外面 下雨 了。', p: 'Wàimiàn xià yǔ le.', vi: 'Ngoài trời mưa rồi.' },
+        { w: '带 伞 吧。', p: 'Dài sǎn ba.', vi: 'Mang ô theo đi.' },
+        { w: '我 最 喜欢 秋天。', p: 'Wǒ zuì xǐhuan qiūtiān.', vi: 'Tôi thích mùa thu nhất.' }
+      ],
+      dialogue: [
+        { s: '王明', w: '今天天气怎么样？', p: 'Jīntiān tiānqì zěnmeyàng?', vi: 'Hôm nay thời tiết thế nào?' },
+        { s: '小兰', w: '很热，三十五度！', p: 'Hěn rè, sānshíwǔ dù!', vi: 'Nóng lắm, 35 độ!' },
+        { s: '王明', w: '明天呢？', p: 'Míngtiān ne?', vi: 'Còn ngày mai?' },
+        { s: '小兰', w: '明天会下雨。', p: 'Míngtiān huì xià yǔ.', vi: 'Ngày mai sẽ mưa.' },
+        { s: '王明', w: '那你要带伞。', p: 'Nà nǐ yào dài sǎn.', vi: 'Vậy bạn phải mang ô nhé.' },
+        { s: '小兰', w: '好的，谢谢！', p: 'Hǎo de, xièxie!', vi: 'Được, cảm ơn!' }
+      ],
+      reading: {
+        title: '河内的天气 – Thời tiết Hà Nội',
+        text: [
+          { w: '河内有四个季节。', p: 'Hénèi yǒu sì gè jìjié.', vi: 'Hà Nội có bốn mùa.' },
+          { w: '夏天很热，常常下雨。', p: 'Xiàtiān hěn rè, chángcháng xià yǔ.', vi: 'Mùa hè rất nóng, thường hay mưa.' },
+          { w: '冬天有点儿冷，可是不下雪。', p: 'Dōngtiān yǒudiǎnr lěng, kěshì bú xià xuě.', vi: 'Mùa đông hơi lạnh nhưng không có tuyết.' },
+          { w: '我最喜欢秋天，天气很舒服。', p: 'Wǒ zuì xǐhuan qiūtiān, tiānqì hěn shūfu.', vi: 'Tôi thích mùa thu nhất, thời tiết rất dễ chịu.' }
+        ],
+        qs: [
+          { q: 'Hà Nội có mấy mùa?', o: ['2 mùa', '3 mùa', '4 mùa'], a: 2 },
+          { q: 'Mùa đông ở Hà Nội thế nào?', o: ['Hơi lạnh, không có tuyết', 'Rất lạnh, có tuyết', 'Rất nóng'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>怎么样 (zěnmeyàng)</b> = thế nào?: 天气<b>怎么样</b>？ – Thời tiết <b>thế nào</b>?',
+        '<b>会 + động từ</b> = sẽ (dự đoán): 明天<b>会</b>下雨 – Mai <b>sẽ</b> mưa.',
+        '<b>了 (le)</b> cuối câu báo một sự thay đổi: 下雨<b>了</b> – (Bắt đầu) mưa <b>rồi</b>.',
+        '<b>最 (zuì)</b> = nhất, đặt trước động từ/tính từ: 我<b>最</b>喜欢秋天.'
+      ]
+    },
+    {
+      id: 'hobbies', group: 'more', icon: '🎨', name: 'Sở thích', sub: '爱好',
+      vocab: [
+        { w: '爱好', p: 'àihào', vi: 'sở thích' },
+        { w: '唱歌', p: 'chànggē', vi: 'hát' },
+        { w: '跳舞', p: 'tiàowǔ', vi: 'nhảy, múa' },
+        { w: '运动', p: 'yùndòng', vi: 'thể thao, vận động' },
+        { w: '跑步', p: 'pǎobù', vi: 'chạy bộ' },
+        { w: '游泳', p: 'yóuyǒng', vi: 'bơi' },
+        { w: '踢足球', p: 'tī zúqiú', vi: 'đá bóng' },
+        { w: '听', p: 'tīng', vi: 'nghe' },
+        { w: '音乐', p: 'yīnyuè', vi: 'âm nhạc' },
+        { w: '电影', p: 'diànyǐng', vi: 'phim' },
+        { w: '书', p: 'shū', vi: 'sách' },
+        { w: '旅游', p: 'lǚyóu', vi: 'du lịch' },
+        { w: '会', p: 'huì', vi: 'biết (làm gì)' },
+        { w: '一起', p: 'yìqǐ', vi: 'cùng nhau' }
+      ],
+      phrases: [
+        { w: '你 的 爱好 是 什么？', p: 'Nǐ de àihào shì shénme?', vi: 'Sở thích của bạn là gì?' },
+        { w: '我 喜欢 听 音乐。', p: 'Wǒ xǐhuan tīng yīnyuè.', vi: 'Tôi thích nghe nhạc.' },
+        { w: '你 会 游泳 吗？', p: 'Nǐ huì yóuyǒng ma?', vi: 'Bạn biết bơi không?' },
+        { w: '我 不 会 跳舞。', p: 'Wǒ bú huì tiàowǔ.', vi: 'Tôi không biết nhảy.' },
+        { w: '我们 一起 去 跑步 吧！', p: 'Wǒmen yìqǐ qù pǎobù ba!', vi: 'Chúng mình cùng đi chạy bộ nhé!' },
+        { w: '周末 我 常常 看 书。', p: 'Zhōumò wǒ chángcháng kàn shū.', vi: 'Cuối tuần tôi thường đọc sách.' }
+      ],
+      dialogue: [
+        { s: '王明', w: '小兰，你的爱好是什么？', p: 'Xiǎo Lán, nǐ de àihào shì shénme?', vi: 'Tiểu Lan, sở thích của bạn là gì?' },
+        { s: '小兰', w: '我喜欢唱歌和看电影。你呢？', p: 'Wǒ xǐhuan chànggē hé kàn diànyǐng. Nǐ ne?', vi: 'Tôi thích hát và xem phim. Còn bạn?' },
+        { s: '王明', w: '我喜欢运动，每天早上跑步。', p: 'Wǒ xǐhuan yùndòng, měitiān zǎoshang pǎobù.', vi: 'Tôi thích thể thao, sáng nào cũng chạy bộ.' },
+        { s: '小兰', w: '你会游泳吗？', p: 'Nǐ huì yóuyǒng ma?', vi: 'Bạn biết bơi không?' },
+        { s: '王明', w: '会！星期六我们一起去游泳吧。', p: 'Huì! Xīngqīliù wǒmen yìqǐ qù yóuyǒng ba.', vi: 'Biết chứ! Thứ Bảy chúng mình cùng đi bơi nhé.' },
+        { s: '小兰', w: '好啊，可是我游得不好。', p: 'Hǎo a, kěshì wǒ yóu de bù hǎo.', vi: 'Được đó, nhưng tôi bơi không giỏi.' }
+      ],
+      reading: {
+        title: '我的爱好 – Sở thích của tôi',
+        text: [
+          { w: '我有很多爱好。', p: 'Wǒ yǒu hěn duō àihào.', vi: 'Tôi có rất nhiều sở thích.' },
+          { w: '我喜欢听音乐，也喜欢看书。', p: 'Wǒ xǐhuan tīng yīnyuè, yě xǐhuan kàn shū.', vi: 'Tôi thích nghe nhạc, cũng thích đọc sách.' },
+          { w: '周末我常常和朋友去踢足球。', p: 'Zhōumò wǒ chángcháng hé péngyou qù tī zúqiú.', vi: 'Cuối tuần tôi thường đi đá bóng với bạn.' },
+          { w: '我最大的爱好是旅游。', p: 'Wǒ zuì dà de àihào shì lǚyóu.', vi: 'Sở thích lớn nhất của tôi là du lịch.' }
+        ],
+        qs: [
+          { q: 'Cuối tuần người viết thường làm gì?', o: ['Đi bơi', 'Đá bóng với bạn', 'Đi hát'], a: 1 },
+          { q: 'Sở thích lớn nhất của người viết là gì?', o: ['Du lịch', 'Đọc sách', 'Nghe nhạc'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>会 (huì) + động từ</b> = biết làm (kỹ năng phải học): 我<b>会</b>游泳 – Tôi <b>biết</b> bơi. Phủ định: <b>不会</b>.',
+        '<b>也 (yě)</b> = cũng, luôn đứng <b>trước động từ</b>: 我<b>也</b>喜欢看书.',
+        '<b>… 吧 (ba)</b> cuối câu = rủ rê, đề nghị: 我们一起去<b>吧</b>！ – Mình cùng đi <b>nhé</b>!',
+        '<b>Động từ + 得 + đánh giá</b>: 游<b>得</b>不好 – bơi không giỏi; 唱<b>得</b>很好 – hát rất hay.'
+      ]
+    },
+    {
+      id: 'hotel', group: 'more', icon: '🏨', name: 'Ở khách sạn', sub: '酒店',
+      vocab: [
+        { w: '酒店', p: 'jiǔdiàn', vi: 'khách sạn' },
+        { w: '房间', p: 'fángjiān', vi: 'phòng' },
+        { w: '预订', p: 'yùdìng', vi: 'đặt trước' },
+        { w: '护照', p: 'hùzhào', vi: 'hộ chiếu' },
+        { w: '钥匙', p: 'yàoshi', vi: 'chìa khóa' },
+        { w: '住', p: 'zhù', vi: 'ở, trọ' },
+        { w: '单人间', p: 'dānrénjiān', vi: 'phòng đơn' },
+        { w: '双人间', p: 'shuāngrénjiān', vi: 'phòng đôi' },
+        { w: '早餐', p: 'zǎocān', vi: 'bữa sáng' },
+        { w: '楼', p: 'lóu', vi: 'tầng; tòa nhà' },
+        { w: '空调', p: 'kōngtiáo', vi: 'điều hòa' },
+        { w: '坏', p: 'huài', vi: 'hỏng' },
+        { w: '退房', p: 'tuìfáng', vi: 'trả phòng' },
+        { w: '密码', p: 'mìmǎ', vi: 'mật khẩu' }
+      ],
+      phrases: [
+        { w: '我 预订 了 一 个 房间。', p: 'Wǒ yùdìng le yí gè fángjiān.', vi: 'Tôi đã đặt một phòng.' },
+        { w: '请 给 我 看看 您 的 护照。', p: 'Qǐng gěi wǒ kànkan nín de hùzhào.', vi: 'Xin cho tôi xem hộ chiếu của quý khách.' },
+        { w: '早餐 几 点 开始？', p: 'Zǎocān jǐ diǎn kāishǐ?', vi: 'Bữa sáng mấy giờ bắt đầu?' },
+        { w: 'WiFi 密码 是 多少？', p: 'WiFi mìmǎ shì duōshao?', vi: 'Mật khẩu WiFi là gì?' },
+        { w: '房间 的 空调 坏 了。', p: 'Fángjiān de kōngtiáo huài le.', vi: 'Điều hòa trong phòng hỏng rồi.' },
+        { w: '我 要 退房。', p: 'Wǒ yào tuìfáng.', vi: 'Tôi muốn trả phòng.' }
+      ],
+      dialogue: [
+        { s: '前台', w: '您好！欢迎光临。', p: 'Nín hǎo! Huānyíng guānglín.', vi: 'Xin chào! Hoan nghênh quý khách.' },
+        { s: '小兰', w: '你好，我预订了一个双人间，住两晚。', p: 'Nǐ hǎo, wǒ yùdìng le yí gè shuāngrénjiān, zhù liǎng wǎn.', vi: 'Chào bạn, tôi đã đặt một phòng đôi, ở hai đêm.' },
+        { s: '前台', w: '请给我看看您的护照。', p: 'Qǐng gěi wǒ kànkan nín de hùzhào.', vi: 'Xin cho tôi xem hộ chiếu của quý khách.' },
+        { s: '小兰', w: '好的，给你。', p: 'Hǎo de, gěi nǐ.', vi: 'Vâng, đây ạ.' },
+        { s: '前台', w: '您的房间在八楼，这是钥匙。', p: 'Nín de fángjiān zài bā lóu, zhè shì yàoshi.', vi: 'Phòng của quý khách ở tầng 8, đây là chìa khóa.' },
+        { s: '小兰', w: '谢谢！早餐几点开始？', p: 'Xièxie! Zǎocān jǐ diǎn kāishǐ?', vi: 'Cảm ơn! Bữa sáng mấy giờ bắt đầu?' },
+        { s: '前台', w: '早上七点。', p: 'Zǎoshang qī diǎn.', vi: '7 giờ sáng ạ.' }
+      ],
+      reading: {
+        title: '在酒店 – Ở khách sạn',
+        text: [
+          { w: '我在上海住了三晚。', p: 'Wǒ zài Shànghǎi zhù le sān wǎn.', vi: 'Tôi đã ở Thượng Hải ba đêm.' },
+          { w: '酒店不大，可是很干净。', p: 'Jiǔdiàn bú dà, kěshì hěn gānjìng.', vi: 'Khách sạn không lớn nhưng rất sạch sẽ.' },
+          { w: '我的房间在十楼，很安静。', p: 'Wǒ de fángjiān zài shí lóu, hěn ānjìng.', vi: 'Phòng của tôi ở tầng 10, rất yên tĩnh.' },
+          { w: '早餐很好吃，我每天都吃很多。', p: 'Zǎocān hěn hǎochī, wǒ měitiān dōu chī hěn duō.', vi: 'Bữa sáng rất ngon, ngày nào tôi cũng ăn rất nhiều.' }
+        ],
+        qs: [
+          { q: 'Người viết ở khách sạn mấy đêm?', o: ['2 đêm', '3 đêm', '10 đêm'], a: 1 },
+          { q: 'Phòng ở tầng mấy?', o: ['Tầng 3', 'Tầng 8', 'Tầng 10'], a: 2 }
+        ]
+      },
+      grammar: [
+        '<b>Động từ + 了</b> = hành động đã xong: 我预订<b>了</b>一个房间 – Tôi <b>đã</b> đặt một phòng.',
+        '<b>在 + số + 楼</b> = ở tầng…: 房间<b>在八楼</b> – Phòng ở tầng 8.',
+        'Lặp động từ cho nhẹ nhàng: <b>看看</b> = xem qua một chút, <b>试试</b> = thử chút.',
+        '<b>给你 (gěi nǐ)</b> = “Đây (gửi bạn)” – nói khi đưa đồ cho ai đó.'
+      ]
+    },
+    {
+      id: 'health', group: 'more', icon: '🏥', name: 'Đi khám bệnh & Khẩn cấp', sub: '看病',
+      vocab: [
+        { w: '医院', p: 'yīyuàn', vi: 'bệnh viện' },
+        { w: '药', p: 'yào', vi: 'thuốc' },
+        { w: '药店', p: 'yàodiàn', vi: 'hiệu thuốc' },
+        { w: '疼', p: 'téng', vi: 'đau' },
+        { w: '头', p: 'tóu', vi: 'đầu' },
+        { w: '肚子', p: 'dùzi', vi: 'bụng' },
+        { w: '发烧', p: 'fāshāo', vi: 'sốt' },
+        { w: '感冒', p: 'gǎnmào', vi: 'cảm cúm' },
+        { w: '不舒服', p: 'bù shūfu', vi: 'khó chịu, không khỏe' },
+        { w: '休息', p: 'xiūxi', vi: 'nghỉ ngơi' },
+        { w: '身体', p: 'shēntǐ', vi: 'cơ thể, sức khỏe' },
+        { w: '帮助', p: 'bāngzhù', vi: 'giúp đỡ' },
+        { w: '救命', p: 'jiùmìng', vi: 'cứu với!' },
+        { w: '次', p: 'cì', vi: 'lần' }
+      ],
+      phrases: [
+        { w: '我 不 舒服。', p: 'Wǒ bù shūfu.', vi: 'Tôi thấy không khỏe.' },
+        { w: '我 头 疼。', p: 'Wǒ tóu téng.', vi: 'Tôi đau đầu.' },
+        { w: '我 发烧 了。', p: 'Wǒ fāshāo le.', vi: 'Tôi bị sốt rồi.' },
+        { w: '附近 有 药店 吗？', p: 'Fùjìn yǒu yàodiàn ma?', vi: 'Gần đây có hiệu thuốc không?' },
+        { w: '请 帮 我 叫 救护车！', p: 'Qǐng bāng wǒ jiào jiùhùchē!', vi: 'Làm ơn gọi xe cấp cứu giúp tôi!' },
+        { w: '一 天 吃 三 次。', p: 'Yì tiān chī sān cì.', vi: 'Ngày uống ba lần.' }
+      ],
+      dialogue: [
+        { s: '医生', w: '你哪儿不舒服？', p: 'Nǐ nǎr bù shūfu?', vi: 'Bạn khó chịu ở đâu?' },
+        { s: '小兰', w: '我头疼，肚子也疼。', p: 'Wǒ tóu téng, dùzi yě téng.', vi: 'Tôi đau đầu, bụng cũng đau.' },
+        { s: '医生', w: '发烧吗？', p: 'Fāshāo ma?', vi: 'Có sốt không?' },
+        { s: '小兰', w: '有一点儿发烧。', p: 'Yǒu yìdiǎnr fāshāo.', vi: 'Hơi sốt một chút.' },
+        { s: '医生', w: '你感冒了。吃这个药，一天三次。', p: 'Nǐ gǎnmào le. Chī zhège yào, yì tiān sān cì.', vi: 'Bạn bị cảm rồi. Uống thuốc này, ngày ba lần.' },
+        { s: '小兰', w: '谢谢医生！', p: 'Xièxie yīshēng!', vi: 'Cảm ơn bác sĩ!' },
+        { s: '医生', w: '多喝水，好好休息。', p: 'Duō hē shuǐ, hǎohǎo xiūxi.', vi: 'Uống nhiều nước, nghỉ ngơi cho tốt nhé.' }
+      ],
+      reading: {
+        title: '我感冒了 – Tôi bị cảm',
+        text: [
+          { w: '昨天我感冒了，头很疼。', p: 'Zuótiān wǒ gǎnmào le, tóu hěn téng.', vi: 'Hôm qua tôi bị cảm, đầu rất đau.' },
+          { w: '我去医院看医生。', p: 'Wǒ qù yīyuàn kàn yīshēng.', vi: 'Tôi đến bệnh viện khám bác sĩ.' },
+          { w: '医生说我要多喝水，多休息。', p: 'Yīshēng shuō wǒ yào duō hē shuǐ, duō xiūxi.', vi: 'Bác sĩ nói tôi phải uống nhiều nước, nghỉ ngơi nhiều.' },
+          { w: '今天我的身体好多了。', p: 'Jīntiān wǒ de shēntǐ hǎo duō le.', vi: 'Hôm nay sức khỏe tôi đã tốt hơn nhiều.' }
+        ],
+        qs: [
+          { q: 'Hôm qua người viết bị làm sao?', o: ['Bị cảm, đau đầu', 'Đau bụng', 'Bị ngã'], a: 0 },
+          { q: 'Bác sĩ khuyên gì?', o: ['Uống nhiều cà phê', 'Uống nhiều nước, nghỉ ngơi', 'Đi chạy bộ'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>Bộ phận + 疼</b> = đau…: 头<b>疼</b> (đau đầu), 肚子<b>疼</b> (đau bụng).',
+        '<b>多 + động từ</b> = làm nhiều hơn: <b>多</b>喝水 (uống nhiều nước), <b>多</b>休息.',
+        'Số lần: <b>一天三次</b> = một ngày ba lần (số + 次 đứng sau động từ hoặc cuối câu).',
+        '📞 Số khẩn cấp ở Trung Quốc: <b>120</b> cấp cứu, <b>110</b> cảnh sát, <b>119</b> cứu hỏa.'
+      ]
+    },
+    {
+      id: 'work', group: 'more', icon: '💼', name: 'Công việc & Học tập', sub: '工作和学习',
+      vocab: [
+        { w: '公司', p: 'gōngsī', vi: 'công ty' },
+        { w: '学校', p: 'xuéxiào', vi: 'trường học' },
+        { w: '学生', p: 'xuésheng', vi: 'học sinh, sinh viên' },
+        { w: '大学', p: 'dàxué', vi: 'đại học' },
+        { w: '上课', p: 'shàngkè', vi: 'lên lớp, vào học' },
+        { w: '下班', p: 'xiàbān', vi: 'tan làm' },
+        { w: '会议', p: 'huìyì', vi: 'cuộc họp' },
+        { w: '同事', p: 'tóngshì', vi: 'đồng nghiệp' },
+        { w: '经理', p: 'jīnglǐ', vi: 'giám đốc, quản lý' },
+        { w: '电脑', p: 'diànnǎo', vi: 'máy tính' },
+        { w: '手机', p: 'shǒujī', vi: 'điện thoại di động' },
+        { w: '工资', p: 'gōngzī', vi: 'tiền lương' },
+        { w: '考试', p: 'kǎoshì', vi: 'thi, kỳ thi' },
+        { w: '认真', p: 'rènzhēn', vi: 'chăm chỉ, nghiêm túc' }
+      ],
+      phrases: [
+        { w: '你 在 哪儿 工作？', p: 'Nǐ zài nǎr gōngzuò?', vi: 'Bạn làm việc ở đâu?' },
+        { w: '我 在 一 家 公司 工作。', p: 'Wǒ zài yì jiā gōngsī gōngzuò.', vi: 'Tôi làm việc ở một công ty.' },
+        { w: '我 是 大学生。', p: 'Wǒ shì dàxuéshēng.', vi: 'Tôi là sinh viên đại học.' },
+        { w: '你 几 点 下班？', p: 'Nǐ jǐ diǎn xiàbān?', vi: 'Mấy giờ bạn tan làm?' },
+        { w: '明天 上午 有 会议。', p: 'Míngtiān shàngwǔ yǒu huìyì.', vi: 'Sáng mai có cuộc họp.' },
+        { w: '我 的 同事 都 很 好。', p: 'Wǒ de tóngshì dōu hěn hǎo.', vi: 'Đồng nghiệp của tôi đều rất tốt.' }
+      ],
+      dialogue: [
+        { s: '王明', w: '小兰，你是学生吗？', p: 'Xiǎo Lán, nǐ shì xuésheng ma?', vi: 'Tiểu Lan, bạn là sinh viên à?' },
+        { s: '小兰', w: '不是，我在一家越南公司工作。', p: 'Bú shì, wǒ zài yì jiā Yuènán gōngsī gōngzuò.', vi: 'Không, tôi làm ở một công ty Việt Nam.' },
+        { s: '王明', w: '你每天几点下班？', p: 'Nǐ měitiān jǐ diǎn xiàbān?', vi: 'Hằng ngày mấy giờ bạn tan làm?' },
+        { s: '小兰', w: '五点半下班。你呢？', p: 'Wǔ diǎn bàn xiàbān. Nǐ ne?', vi: '5 rưỡi tan làm. Còn bạn?' },
+        { s: '王明', w: '我是大学生，学习经济。', p: 'Wǒ shì dàxuéshēng, xuéxí jīngjì.', vi: 'Tôi là sinh viên, học kinh tế.' },
+        { s: '小兰', w: '下个月你有考试吗？', p: 'Xià gè yuè nǐ yǒu kǎoshì ma?', vi: 'Tháng sau bạn có thi không?' },
+        { s: '王明', w: '有，所以我很忙。', p: 'Yǒu, suǒyǐ wǒ hěn máng.', vi: 'Có, vì vậy tôi rất bận.' }
+      ],
+      reading: {
+        title: '我的工作 – Công việc của tôi',
+        text: [
+          { w: '我在河内一家公司工作。', p: 'Wǒ zài Hénèi yì jiā gōngsī gōngzuò.', vi: 'Tôi làm việc ở một công ty tại Hà Nội.' },
+          { w: '我每天八点上班，五点下班。', p: 'Wǒ měitiān bā diǎn shàngbān, wǔ diǎn xiàbān.', vi: 'Hằng ngày tôi đi làm lúc 8 giờ, tan làm lúc 5 giờ.' },
+          { w: '我的经理是中国人，所以我学习汉语。', p: 'Wǒ de jīnglǐ shì Zhōngguó rén, suǒyǐ wǒ xuéxí Hànyǔ.', vi: 'Quản lý của tôi là người Trung Quốc, vì vậy tôi học tiếng Trung.' },
+          { w: '同事们都很认真，也很友好。', p: 'Tóngshìmen dōu hěn rènzhēn, yě hěn yǒuhǎo.', vi: 'Các đồng nghiệp đều rất chăm chỉ, cũng rất thân thiện.' }
+        ],
+        qs: [
+          { q: 'Vì sao người viết học tiếng Trung?', o: ['Vì sắp đi du lịch', 'Vì quản lý là người Trung Quốc', 'Vì có bạn Trung Quốc'], a: 1 },
+          { q: 'Người viết tan làm lúc mấy giờ?', o: ['5 giờ', '5 rưỡi', '8 giờ'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>在 + nơi chốn + 工作</b> = làm việc ở…: 我<b>在</b>公司<b>工作</b>.',
+        '<b>家 (jiā)</b> là lượng từ cho công ty, cửa hàng: 一<b>家</b>公司 – một công ty.',
+        '<b>都 (dōu)</b> = đều, đứng trước động từ/tính từ: 同事<b>都</b>很好.',
+        '<b>所以 (suǒyǐ)</b> = vì vậy, nên: 我有考试，<b>所以</b>很忙.'
+      ]
+    },
+    {
+      id: 'travel', group: 'more', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '旅游',
+      vocab: [
+        { w: '门票', p: 'ménpiào', vi: 'vé vào cửa' },
+        { w: '票', p: 'piào', vi: 'vé' },
+        { w: '火车', p: 'huǒchē', vi: 'tàu hỏa' },
+        { w: '飞机', p: 'fēijī', vi: 'máy bay' },
+        { w: '景点', p: 'jǐngdiǎn', vi: 'điểm tham quan' },
+        { w: '拍照', p: 'pāizhào', vi: 'chụp ảnh' },
+        { w: '地图', p: 'dìtú', vi: 'bản đồ' },
+        { w: '有名', p: 'yǒumíng', vi: 'nổi tiếng' },
+        { w: '漂亮', p: 'piàoliang', vi: 'đẹp' },
+        { w: '好玩', p: 'hǎowán', vi: 'vui, thú vị' },
+        { w: '坐', p: 'zuò', vi: 'ngồi; đi (xe, tàu…)' },
+        { w: '开门', p: 'kāimén', vi: 'mở cửa' },
+        { w: '关门', p: 'guānmén', vi: 'đóng cửa' },
+        { w: '小时', p: 'xiǎoshí', vi: 'tiếng (giờ đồng hồ)' }
+      ],
+      phrases: [
+        { w: '一 张 门票 多少 钱？', p: 'Yì zhāng ménpiào duōshao qián?', vi: 'Một vé vào cửa bao nhiêu tiền?' },
+        { w: '可以 拍照 吗？', p: 'Kěyǐ pāizhào ma?', vi: 'Có được chụp ảnh không?' },
+        { w: '请 帮 我 拍 一 张 照片。', p: 'Qǐng bāng wǒ pāi yì zhāng zhàopiàn.', vi: 'Làm ơn chụp giúp tôi một tấm ảnh.' },
+        { w: '这里 几 点 关门？', p: 'Zhèlǐ jǐ diǎn guānmén?', vi: 'Ở đây mấy giờ đóng cửa?' },
+        { w: '坐 火车 要 几 个 小时？', p: 'Zuò huǒchē yào jǐ gè xiǎoshí?', vi: 'Đi tàu hỏa mất mấy tiếng?' },
+        { w: '长城 很 有名。', p: 'Chángchéng hěn yǒumíng.', vi: 'Vạn Lý Trường Thành rất nổi tiếng.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '你好，一张门票多少钱？', p: 'Nǐ hǎo, yì zhāng ménpiào duōshao qián?', vi: 'Chào bạn, một vé vào cửa bao nhiêu tiền?' },
+        { s: '工作人员', w: '四十块。', p: 'Sìshí kuài.', vi: '40 tệ.' },
+        { s: '小兰', w: '这里几点关门？', p: 'Zhèlǐ jǐ diǎn guānmén?', vi: 'Ở đây mấy giờ đóng cửa?' },
+        { s: '工作人员', w: '下午五点。', p: 'Xiàwǔ wǔ diǎn.', vi: '5 giờ chiều.' },
+        { s: '小兰', w: '里面可以拍照吗？', p: 'Lǐmiàn kěyǐ pāizhào ma?', vi: 'Bên trong có được chụp ảnh không?' },
+        { s: '工作人员', w: '可以，可是不能用闪光灯。', p: 'Kěyǐ, kěshì bù néng yòng shǎnguāngdēng.', vi: 'Được, nhưng không được dùng đèn flash.' }
+      ],
+      reading: {
+        title: '去北京旅游 – Du lịch Bắc Kinh',
+        text: [
+          { w: '去年我去北京旅游了。', p: 'Qùnián wǒ qù Běijīng lǚyóu le.', vi: 'Năm ngoái tôi đã đi du lịch Bắc Kinh.' },
+          { w: '我从河内坐飞机去，三个小时就到了。', p: 'Wǒ cóng Hénèi zuò fēijī qù, sān gè xiǎoshí jiù dào le.', vi: 'Tôi đi máy bay từ Hà Nội, ba tiếng là đến nơi.' },
+          { w: '我去了长城和故宫，拍了很多照片。', p: 'Wǒ qù le Chángchéng hé Gùgōng, pāi le hěn duō zhàopiàn.', vi: 'Tôi đã đi Vạn Lý Trường Thành và Cố Cung, chụp rất nhiều ảnh.' },
+          { w: '北京很漂亮，也很好玩。', p: 'Běijīng hěn piàoliang, yě hěn hǎowán.', vi: 'Bắc Kinh rất đẹp, cũng rất thú vị.' }
+        ],
+        qs: [
+          { q: 'Người viết đến Bắc Kinh bằng gì?', o: ['Tàu hỏa', 'Máy bay', 'Xe khách'], a: 1 },
+          { q: 'Chuyến đi mất bao lâu?', o: ['3 tiếng', '5 tiếng', '1 ngày'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>张 (zhāng)</b> là lượng từ cho vật mỏng, phẳng: 一<b>张</b>门票 (một vé), 一<b>张</b>照片 (một tấm ảnh).',
+        '<b>可以</b> = được phép; <b>不能</b> = không được: <b>可以</b>拍照，<b>不能</b>用闪光灯.',
+        '<b>从 A 去 B</b> = từ A đi B: <b>从</b>河内<b>去</b>北京.',
+        '<b>就 (jiù)</b> nhấn mạnh “sớm, nhanh”: 三个小时<b>就</b>到了 – ba tiếng <b>là</b> đến rồi.'
+      ]
     }
   ]
 };

@@ -5,7 +5,7 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
 ## Có gì bên trong
 - 🎵 **Pinyin & 4 thanh điệu** (tiếng Trung): biểu đồ thanh điệu, 23 thanh mẫu, 30 vận mẫu, quy tắc biến điệu, bài kiểm tra nghe thanh điệu
 - 🔤 **Bảng chữ Hangul** (tiếng Hàn): 21 nguyên âm, 19 phụ âm, công cụ tự ghép chữ, 7 âm patchim, bài kiểm tra nghe chọn chữ
-- 8 chủ đề cho mỗi thứ tiếng: Chào hỏi, Số đếm, Gia đình, Thời gian, Ăn uống, Mua sắm, Hỏi đường, Sinh hoạt hằng ngày
+- 14 chủ đề cho mỗi thứ tiếng: Chào hỏi, Số đếm, Gia đình, Thời gian, Ăn uống, Mua sắm, Hỏi đường, Sinh hoạt hằng ngày, Thời tiết, Sở thích, Ở khách sạn, Đi khám bệnh & Khẩn cấp, Công việc & Học tập, Du lịch & Tham quan
 - 📚 Từ vựng: thẻ lật có pinyin/phiên âm và giọng đọc
 - 🎧 Nghe: hội thoại (ẩn chữ / hiện phiên âm / dịch) + bài nghe 8 câu
 - 🗣️ Nói: nói theo câu mẫu, máy chấm phát âm từng chữ; nhập vai hội thoại

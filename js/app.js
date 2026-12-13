@@ -309,7 +309,10 @@
     <div class="grid">${basicsCard()}${L.topics.slice(0, 3).map(topicCard).join('')}</div>
 
     <h2 class="section-title">📚 Chủ đề giao tiếp <span class="pill">Sơ cấp</span></h2>
-    <div class="grid">${L.topics.slice(3).map(topicCard).join('')}</div>
+    <div class="grid">${L.topics.slice(3).filter(t => !t.group).map(topicCard).join('')}</div>
+
+    <h2 class="section-title">🧳 Du lịch & cuộc sống <span class="pill">Mới</span></h2>
+    <div class="grid">${L.topics.filter(t => t.group === 'more').map(topicCard).join('')}</div>
 
     <section class="card howto" style="margin-top:22px">
       <h3>🧭 Cách học mỗi ngày (15 phút)</h3>
