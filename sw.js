@@ -1,6 +1,6 @@
 /* Cho phép dùng web khi không có mạng. Mỗi lần sửa nội dung, tăng số VERSION để máy người học tải bản mới. */
-const VERSION = 'thd-v2';
-const CORE = ['./', 'index.html', 'css/style.css?v=2', 'css/extra.css?v=2', 'js/data-zh.js?v=2', 'js/data-ko.js?v=2', 'js/app.js?v=2',
+const VERSION = 'thd-v3';
+const CORE = ['./', 'index.html', 'css/style.css?v=3', 'css/extra.css?v=3', 'js/data-zh.js?v=3', 'js/data-ko.js?v=3', 'js/app.js?v=3',
   'js/vendor/hanzi-writer.min.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

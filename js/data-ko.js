@@ -555,7 +555,7 @@ window.LANGS.ko = {
       ]
     },
     {
-      id: 'hotel', group: 'more', icon: '🏨', name: 'Ở khách sạn', sub: '호텔',
+      id: 'hotel', group: 'trip', icon: '🏨', name: 'Ở khách sạn', sub: '호텔',
       vocab: [
         { w: '호텔', p: 'hotel', vi: 'khách sạn' },
         { w: '방', p: 'bang', vi: 'phòng' },
@@ -720,7 +720,7 @@ window.LANGS.ko = {
       ]
     },
     {
-      id: 'travel', group: 'more', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '여행',
+      id: 'travel', group: 'trip', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '여행',
       vocab: [
         { w: '표', p: 'pyo', vi: 'vé' },
         { w: '입장료', p: 'ipjangnyo', vi: 'phí vào cửa' },
@@ -771,6 +771,281 @@ window.LANGS.ko = {
         '<b>안 돼요</b> = không được: 플래시는 <b>안 돼요</b>.',
         '<b>N(으)로</b> = bằng (phương tiện): 비행기<b>로</b>, 기차<b>로</b>.',
         '<b>걸려요</b> = mất (thời gian): 네 시간 <b>걸려요</b> – mất 4 tiếng.'
+      ]
+    },
+    {
+      id: 'airport', group: 'trip', icon: '✈️', name: 'Ở sân bay', sub: '공항에서',
+      vocab: [
+        { w: '항공편', p: 'hanggongpyeon', vi: 'chuyến bay' },
+        { w: '탑승권', p: 'tapseunggwon', vi: 'thẻ lên máy bay' },
+        { w: '짐', p: 'jim', vi: 'hành lý' },
+        { w: '부치다', p: 'buchida', vi: 'ký gửi, gửi' },
+        { w: '보안 검색', p: 'boan geomsaek', vi: 'kiểm tra an ninh' },
+        { w: '탑승구', p: 'tapseunggu', vi: 'cửa lên máy bay' },
+        { w: '출발', p: 'chulbal', vi: 'khởi hành' },
+        { w: '도착', p: 'dochak', vi: 'đến nơi' },
+        { w: '지연', p: 'jiyeon', vi: 'trễ, hoãn' },
+        { w: '좌석', p: 'jwaseok', vi: 'chỗ ngồi' },
+        { w: '창가', p: 'changga', vi: 'cạnh cửa sổ' },
+        { w: '통로', p: 'tongno', vi: 'lối đi' },
+        { w: '킬로', p: 'killo', vi: 'ki-lô-gam' },
+        { w: '입국 심사', p: 'ipguk simsa', vi: 'kiểm tra nhập cảnh' }
+      ],
+      phrases: [
+        { w: '체크인 어디에서 해요?', p: 'Chekeuin eodieseo haeyo?', vi: 'Làm thủ tục check-in ở đâu?' },
+        { w: '부칠 짐이 하나 있어요.', p: 'Buchil jimi hana isseoyo.', vi: 'Tôi có một kiện hành lý cần ký gửi.' },
+        { w: '창가 자리로 주세요.', p: 'Changga jariro juseyo.', vi: 'Cho tôi chỗ cạnh cửa sổ.' },
+        { w: '탑승구가 어디예요?', p: 'Tapseungguga eodiyeyo?', vi: 'Cửa lên máy bay ở đâu?' },
+        { w: '비행기가 지연됐어요?', p: 'Bihaenggiga jiyeondwaesseoyo?', vi: 'Máy bay bị trễ à?' },
+        { w: '몇 시부터 탑승해요?', p: 'Myeot sibuteo tapseunghaeyo?', vi: 'Mấy giờ bắt đầu lên máy bay?' }
+      ],
+      dialogue: [
+        { s: '직원', w: '안녕하세요. 여권 좀 보여 주세요.', p: 'Annyeonghaseyo. Yeogwon jom boyeo juseyo.', vi: 'Xin chào. Cho tôi xem hộ chiếu ạ.' },
+        { s: '란', w: '여기 있어요. 서울에 가요.', p: 'Yeogi isseoyo. Seoure gayo.', vi: 'Đây ạ. Tôi đi Seoul.' },
+        { s: '직원', w: '부칠 짐이 있어요?', p: 'Buchil jimi isseoyo?', vi: 'Quý khách có hành lý ký gửi không?' },
+        { s: '란', w: '네, 하나 있어요. 이십 킬로예요.', p: 'Ne, hana isseoyo. Isip killoyeyo.', vi: 'Có, một kiện. 20 cân.' },
+        { s: '직원', w: '창가 자리하고 통로 자리 중에 어디가 좋으세요?', p: 'Changga jarihago tongno jari junge eodiga joeuseyo?', vi: 'Quý khách thích ghế cạnh cửa sổ hay cạnh lối đi?' },
+        { s: '란', w: '창가 자리로 주세요.', p: 'Changga jariro juseyo.', vi: 'Cho tôi ghế cạnh cửa sổ.' },
+        { s: '직원', w: '여기 탑승권이에요. 탑승구는 십이 번이고, 아홉 시 반부터 탑승해요.', p: 'Yeogi tapseunggwonieyo. Tapseungguneun sibi beonigo, ahop si banbuteo tapseunghaeyo.', vi: 'Thẻ lên máy bay đây ạ. Cửa số 12, lên máy bay từ 9 rưỡi.' }
+      ],
+      reading: {
+        title: '처음 비행기를 탔어요 – Lần đầu đi máy bay',
+        text: [
+          { w: '지난달에 처음 비행기를 탔어요.', p: 'Jinandare cheoeum bihaenggireul tasseoyo.', vi: 'Tháng trước tôi đi máy bay lần đầu.' },
+          { w: '아침 여섯 시에 공항에 도착해서 짐을 부치고 보안 검색을 받았어요.', p: 'Achim yeoseot sie gonghange dochakaeseo jimeul buchigo boan geomsaegeul badasseoyo.', vi: '6 giờ sáng tôi đến sân bay, gửi hành lý rồi qua kiểm tra an ninh.' },
+          { w: '그런데 비행기가 한 시간 지연됐어요.', p: 'Geureonde bihaenggiga han sigan jiyeondwaesseoyo.', vi: 'Nhưng máy bay bị trễ một tiếng.' },
+          { w: '창가 자리에 앉아서 예쁜 구름을 봤어요.', p: 'Changga jarie anjaseo yeppeun gureumeul bwasseoyo.', vi: 'Tôi ngồi ghế cạnh cửa sổ và ngắm những đám mây đẹp.' }
+        ],
+        qs: [
+          { q: 'Máy bay bị trễ bao lâu?', o: ['30 phút', '1 tiếng', '2 tiếng'], a: 1 },
+          { q: 'Người viết ngồi ghế nào?', o: ['Cạnh cửa sổ', 'Cạnh lối đi', 'Ở giữa'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>A하고 B 중에</b> = trong A và B: 창가 자리<b>하고</b> 통로 자리 <b>중에</b> 어디가 좋으세요?',
+        '<b>N(으)로 주세요</b> = cho tôi (lựa chọn) N: 창가 자리<b>로 주세요</b>.',
+        '<b>-아/어서</b> nối hai hành động theo trình tự: 도착<b>해서</b> 짐을 부쳤어요 – đến <b>rồi</b> gửi hành lý.',
+        '<b>처음</b> = lần đầu: <b>처음</b> 비행기를 탔어요.'
+      ]
+    },
+    {
+      id: 'transport', group: 'trip', icon: '🚇', name: 'Xe buýt, tàu điện & Mua vé', sub: '대중교통',
+      vocab: [
+        { w: '버스', p: 'beoseu', vi: 'xe buýt' },
+        { w: '지하철', p: 'jihacheol', vi: 'tàu điện ngầm' },
+        { w: '기차역', p: 'gichayeok', vi: 'ga tàu hỏa' },
+        { w: '정류장', p: 'jeongnyujang', vi: 'trạm xe buýt' },
+        { w: '편도', p: 'pyeondo', vi: 'một chiều' },
+        { w: '왕복', p: 'wangbok', vi: 'khứ hồi' },
+        { w: '갈아타다', p: 'garatada', vi: 'chuyển tuyến, đổi xe' },
+        { w: '내리다', p: 'naerida', vi: 'xuống (xe)' },
+        { w: '교통카드', p: 'gyotongkadeu', vi: 'thẻ giao thông' },
+        { w: '호선', p: 'hoseon', vi: 'tuyến (tàu điện) số…' },
+        { w: '역', p: 'yeok', vi: 'ga' },
+        { w: '다음 역', p: 'daeum yeok', vi: 'ga tiếp theo' },
+        { w: '장', p: 'jang', vi: 'tờ, tấm (đếm vé, giấy)' },
+        { w: '편리해요', p: 'pyeollihaeyo', vi: 'tiện lợi' }
+      ],
+      phrases: [
+        { w: '공항 가는 버스가 몇 번이에요?', p: 'Gonghang ganeun beoseuga myeot beonieyo?', vi: 'Xe buýt đi sân bay là số mấy?' },
+        { w: '부산 가는 표 한 장 주세요.', p: 'Busan ganeun pyo han jang juseyo.', vi: 'Cho tôi một vé đi Busan.' },
+        { w: '편도예요, 왕복이에요?', p: 'Pyeondoyeyo, wangbogieyo?', vi: 'Một chiều hay khứ hồi ạ?' },
+        { w: '어디에서 갈아타요?', p: 'Eodieseo garatayo?', vi: 'Chuyển tuyến ở đâu?' },
+        { w: '다음 역은 어디예요?', p: 'Daeum yeogeun eodiyeyo?', vi: 'Ga tiếp theo là ga nào?' },
+        { w: '도착하면 알려 주세요.', p: 'Dochakamyeon allyeo juseyo.', vi: 'Đến nơi thì báo giúp tôi.' }
+      ],
+      dialogue: [
+        { s: '란', w: '안녕하세요. 부산 가는 KTX 표 한 장 주세요.', p: 'Annyeonghaseyo. Busan ganeun KTX pyo han jang juseyo.', vi: 'Xin chào. Cho tôi một vé tàu KTX đi Busan.' },
+        { s: '직원', w: '오늘 표요, 내일 표요?', p: 'Oneul pyoyo, naeil pyoyo?', vi: 'Vé hôm nay hay ngày mai ạ?' },
+        { s: '란', w: '내일 오전 표요.', p: 'Naeil ojeon pyoyo.', vi: 'Vé sáng mai ạ.' },
+        { s: '직원', w: '편도예요, 왕복이에요?', p: 'Pyeondoyeyo, wangbogieyo?', vi: 'Một chiều hay khứ hồi ạ?' },
+        { s: '란', w: '편도요. 얼마예요?', p: 'Pyeondoyo. Eolmayeyo?', vi: 'Một chiều. Bao nhiêu tiền ạ?' },
+        { s: '직원', w: '오만 구천팔백 원이에요.', p: 'Oman gucheonpalbaek wonieyo.', vi: '59.800 won ạ.' },
+        { s: '란', w: '카드로 계산할게요.', p: 'Kadeuro gyesanhalgeyo.', vi: 'Tôi trả bằng thẻ.' }
+      ],
+      reading: {
+        title: '지하철 타기 – Đi tàu điện ngầm',
+        text: [
+          { w: '서울 지하철은 아주 편리해요.', p: 'Seoul jihacheoreun aju pyeollihaeyo.', vi: 'Tàu điện ngầm Seoul rất tiện lợi.' },
+          { w: '저는 매일 이호선을 타고 회사에 가요.', p: 'Jeoneun maeil ihoseoneul tago hoesae gayo.', vi: 'Hằng ngày tôi đi tuyến 2 đến công ty.' },
+          { w: '시청역에서 일호선으로 갈아타요.', p: 'Sicheongyeogeseo ilhoseoneuro garatayo.', vi: 'Tôi chuyển sang tuyến 1 ở ga Tòa thị chính (Sicheong).' },
+          { w: '교통카드가 있으면 아주 편해요.', p: 'Gyotongkadeuga isseumyeon aju pyeonhaeyo.', vi: 'Nếu có thẻ giao thông thì rất tiện.' }
+        ],
+        qs: [
+          { q: 'Người viết chuyển tuyến ở ga nào?', o: ['Ga Seoul', 'Ga Sicheong (Tòa thị chính)', 'Ga sân bay'], a: 1 },
+          { q: 'Hằng ngày người viết đi tuyến số mấy?', o: ['Tuyến 1', 'Tuyến 2', 'Tuyến 10'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>V-는 + N</b> (định ngữ): 공항 <b>가는</b> 버스 = xe buýt <b>đi</b> sân bay; 부산 <b>가는</b> 표 = vé đi Busan.',
+        'Đếm vé dùng <b>장</b>: 표 한 <b>장</b> (1 vé), 두 <b>장</b> (2 vé).',
+        '<b>-(으)면</b> = nếu, khi: 도착하<b>면</b> 알려 주세요 – <b>Khi</b> đến thì báo tôi.',
+        'Tuyến tàu điện = số Hán Hàn + <b>호선</b>: 일호선 (tuyến 1), 이호선 (tuyến 2).'
+      ]
+    },
+    {
+      id: 'taxi', group: 'trip', icon: '🚕', name: 'Đi taxi & Gọi xe', sub: '택시 타기',
+      vocab: [
+        { w: '기사님', p: 'gisanim', vi: 'bác tài (cách gọi lịch sự)' },
+        { w: '주소', p: 'juso', vi: 'địa chỉ' },
+        { w: '막히다', p: 'makida', vi: 'tắc (đường)' },
+        { w: '빨리', p: 'ppalli', vi: 'nhanh' },
+        { w: '천천히', p: 'cheoncheonhi', vi: 'chậm rãi, từ từ' },
+        { w: '세우다', p: 'seuda', vi: 'dừng (xe)' },
+        { w: '사거리', p: 'sageori', vi: 'ngã tư' },
+        { w: '얼마나', p: 'eolmana', vi: 'bao lâu, bao nhiêu' },
+        { w: '영수증', p: 'yeongsujeung', vi: 'hóa đơn' },
+        { w: '현금', p: 'hyeongeum', vi: 'tiền mặt' },
+        { w: '카드', p: 'kadeu', vi: 'thẻ' },
+        { w: '트렁크', p: 'teureongkeu', vi: 'cốp xe' },
+        { w: '앱', p: 'aep', vi: 'ứng dụng (app)' },
+        { w: '부르다', p: 'bureuda', vi: 'gọi' }
+      ],
+      phrases: [
+        { w: '기사님, 이 주소로 가 주세요.', p: 'Gisanim, i jusoro ga juseyo.', vi: 'Bác tài, cho tôi đến địa chỉ này.' },
+        { w: '기차역까지 얼마나 걸려요?', p: 'Gichayeokkkaji eolmana geollyeoyo?', vi: 'Đến ga tàu mất bao lâu?' },
+        { w: '천천히 가 주세요.', p: 'Cheoncheonhi ga juseyo.', vi: 'Làm ơn đi chậm thôi.' },
+        { w: '다음 사거리에서 세워 주세요.', p: 'Daeum sageorieseo sewo juseyo.', vi: 'Dừng ở ngã tư tới giúp tôi.' },
+        { w: '카드로 해도 돼요?', p: 'Kadeuro haedo dwaeyo?', vi: 'Trả bằng thẻ được không?' },
+        { w: '영수증 주세요.', p: 'Yeongsujeung juseyo.', vi: 'Cho tôi hóa đơn.' }
+      ],
+      dialogue: [
+        { s: '란', w: '기사님, 서울역으로 가 주세요.', p: 'Gisanim, seoullyeogeuro ga juseyo.', vi: 'Bác tài, cho tôi đến ga Seoul.' },
+        { s: '기사님', w: '네. 기차 시간이 급해요?', p: 'Ne. Gicha sigani geuphaeyo?', vi: 'Vâng. Cô đang gấp giờ tàu à?' },
+        { s: '란', w: '네, 열 시 기차예요. 얼마나 걸려요?', p: 'Ne, yeol si gichayeyo. Eolmana geollyeoyo?', vi: 'Vâng, tàu 10 giờ. Mất bao lâu ạ?' },
+        { s: '기사님', w: '지금 길이 막혀서 삼십 분쯤 걸려요.', p: 'Jigeum giri makyeoseo samsip bunjjeum geollyeoyo.', vi: 'Giờ đường đang tắc nên mất khoảng 30 phút.' },
+        { s: '란', w: '다 왔어요? 얼마예요?', p: 'Da wasseoyo? Eolmayeyo?', vi: 'Đến rồi ạ? Bao nhiêu tiền ạ?' },
+        { s: '기사님', w: '만 이천 원이에요.', p: 'Man icheon wonieyo.', vi: '12.000 won.' },
+        { s: '란', w: '카드로 해도 돼요?', p: 'Kadeuro haedo dwaeyo?', vi: 'Trả bằng thẻ được không ạ?' },
+        { s: '기사님', w: '네, 여기 대 주세요.', p: 'Ne, yeogi dae juseyo.', vi: 'Được, chạm thẻ vào đây nhé.' }
+      ],
+      reading: {
+        title: '한국에서 택시 타기 – Đi taxi ở Hàn Quốc',
+        text: [
+          { w: '한국에서는 많은 사람들이 앱으로 택시를 불러요.', p: 'Hangugeseoneun maneun saramdeuri aebeuro taeksireul bulleoyo.', vi: 'Ở Hàn Quốc, nhiều người gọi taxi bằng ứng dụng.' },
+          { w: '카카오 택시가 제일 유명해요.', p: 'Kakao taeksiga jeil yumyeonghaeyo.', vi: 'Kakao Taxi nổi tiếng nhất.' },
+          { w: '택시에서는 카드나 현금으로 낼 수 있어요.', p: 'Taeksieseoneun kadeuna hyeongeumeuro nael su isseoyo.', vi: 'Trên taxi có thể trả bằng thẻ hoặc tiền mặt.' },
+          { w: '운전기사를 부를 때는 “기사님”이라고 해요.', p: 'Unjeongisareul bureul ttaeneun “gisanim”irago haeyo.', vi: 'Khi gọi tài xế thì nói “gisanim” (bác tài).' }
+        ],
+        qs: [
+          { q: 'Ứng dụng gọi taxi nổi tiếng nhất là gì?', o: ['Grab', 'Kakao Taxi', 'Uber'], a: 1 },
+          { q: 'Gọi tài xế lịch sự thế nào?', o: ['기사님 (gisanim)', '선생님 (seonsaengnim)', '사장님 (sajangnim)'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>N까지 얼마나 걸려요?</b> = Đến N mất bao lâu?',
+        '<b>-아/어서</b> chỉ lý do = vì… nên: 길이 막<b>혀서</b> – vì đường tắc (nên)…',
+        '<b>쯤</b> = khoảng: 삼십 분<b>쯤</b> – khoảng 30 phút.',
+        '<b>-(으)ㄹ 때</b> = khi: 부를 <b>때</b>; <b>N(이)나</b> = hoặc: 카드<b>나</b> 현금.'
+      ]
+    },
+    {
+      id: 'money', group: 'trip', icon: '💱', name: 'Đổi tiền & Thanh toán', sub: '환전과 계산',
+      vocab: [
+        { w: '환전', p: 'hwanjeon', vi: 'đổi tiền' },
+        { w: '환전소', p: 'hwanjeonso', vi: 'quầy đổi tiền' },
+        { w: '은행', p: 'eunhaeng', vi: 'ngân hàng' },
+        { w: '달러', p: 'dalleo', vi: 'đô la' },
+        { w: '환율', p: 'hwannyul', vi: 'tỷ giá' },
+        { w: '지폐', p: 'jipye', vi: 'tiền giấy' },
+        { w: '동전', p: 'dongjeon', vi: 'tiền xu' },
+        { w: '잔돈', p: 'jandon', vi: 'tiền lẻ' },
+        { w: '거스름돈', p: 'geoseureumdon', vi: 'tiền thối lại' },
+        { w: '현금인출기', p: 'hyeongeuminchulgi', vi: 'máy ATM' },
+        { w: '수수료', p: 'susuryo', vi: 'phí (dịch vụ)' },
+        { w: '결제', p: 'gyeolje', vi: 'thanh toán' },
+        { w: '바꾸다', p: 'bakkuda', vi: 'đổi' },
+        { w: '쓰다', p: 'sseuda', vi: 'dùng, tiêu (tiền)' }
+      ],
+      phrases: [
+        { w: '환전소가 어디에 있어요?', p: 'Hwanjeonsoga eodie isseoyo?', vi: 'Quầy đổi tiền ở đâu?' },
+        { w: '오늘 환율이 얼마예요?', p: 'Oneul hwannyuri eolmayeyo?', vi: 'Tỷ giá hôm nay là bao nhiêu?' },
+        { w: '백 달러를 원으로 바꿔 주세요.', p: 'Baek dalleoreul woneuro bakkwo juseyo.', vi: 'Đổi giúp tôi 100 đô sang won.' },
+        { w: '카드로 결제할 수 있어요?', p: 'Kadeuro gyeoljehal su isseoyo?', vi: 'Thanh toán bằng thẻ được không?' },
+        { w: '근처에 현금인출기가 있어요?', p: 'Geuncheoe hyeongeuminchulgiga isseoyo?', vi: 'Gần đây có máy ATM không?' },
+        { w: '거스름돈이 틀렸어요.', p: 'Geoseureumdoni teullyeosseoyo.', vi: 'Tiền thối lại bị sai rồi.' }
+      ],
+      dialogue: [
+        { s: '란', w: '안녕하세요, 환전하고 싶어요.', p: 'Annyeonghaseyo, hwanjeonhago sipeoyo.', vi: 'Xin chào, tôi muốn đổi tiền.' },
+        { s: '직원', w: '어떤 돈을 바꾸실 거예요?', p: 'Eotteon doneul bakkusil geoyeyo?', vi: 'Quý khách muốn đổi tiền gì ạ?' },
+        { s: '란', w: '달러를 원으로 바꿔 주세요. 오늘 환율이 얼마예요?', p: 'Dalleoreul woneuro bakkwo juseyo. Oneul hwannyuri eolmayeyo?', vi: 'Đổi đô la sang won giúp tôi. Tỷ giá hôm nay bao nhiêu ạ?' },
+        { s: '직원', w: '일 달러에 천삼백오십 원이에요.', p: 'Il dalleoe cheonsambaegosip wonieyo.', vi: '1 đô được 1.350 won ạ.' },
+        { s: '란', w: '삼백 달러 바꿔 주세요.', p: 'Sambaek dalleo bakkwo juseyo.', vi: 'Đổi cho tôi 300 đô.' },
+        { s: '직원', w: '여권 좀 보여 주세요. 여기 사십만 오천 원이에요.', p: 'Yeogwon jom boyeo juseyo. Yeogi sasimman ocheon wonieyo.', vi: 'Cho tôi xem hộ chiếu ạ. Đây là 405.000 won.' }
+      ],
+      reading: {
+        title: '한국에서 돈 내기 – Trả tiền ở Hàn Quốc',
+        text: [
+          { w: '한국에서는 카드를 아주 많이 써요.', p: 'Hangugeseoneun kadeureul aju mani sseoyo.', vi: 'Ở Hàn Quốc người ta dùng thẻ rất nhiều.' },
+          { w: '작은 가게에서도 카드로 결제할 수 있어요.', p: 'Jageun gageeseodo kadeuro gyeoljehal su isseoyo.', vi: 'Ngay cả ở cửa hàng nhỏ cũng thanh toán bằng thẻ được.' },
+          { w: '명동에는 환전소가 많고 환율도 좋아요.', p: 'Myeongdongeneun hwanjeonsoga manko hwannyuldo joayo.', vi: 'Ở Myeongdong có nhiều quầy đổi tiền và tỷ giá cũng tốt.' },
+          { w: '그래도 시장에서 쓸 현금을 조금 준비하세요.', p: 'Geuraedo sijangeseo sseul hyeongeumeul jogeum junbihaseyo.', vi: 'Dù vậy, hãy chuẩn bị một ít tiền mặt để tiêu ở chợ.' }
+        ],
+        qs: [
+          { q: 'Ở Hàn Quốc người ta thường trả tiền bằng gì?', o: ['Thẻ', 'Tiền xu', 'Séc'], a: 0 },
+          { q: 'Đổi tiền ở đâu thì tỷ giá tốt?', o: ['Sân bay', 'Myeongdong', 'Khách sạn'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>A을/를 B(으)로 바꿔 주세요</b> = đổi A sang B giúp tôi: 달러<b>를</b> 원<b>으로 바꿔 주세요</b>.',
+        '<b>-고 싶어요</b> = muốn…: 환전하<b>고 싶어요</b> – Tôi muốn đổi tiền.',
+        '<b>N에</b> = mỗi / trên: 일 달러<b>에</b> 천삼백오십 원 – 1 đô ăn 1.350 won.',
+        'Tỷ giá trong bài chỉ là ví dụ – hãy xem tỷ giá thật trước khi đổi tiền.'
+      ]
+    },
+    {
+      id: 'trouble', group: 'trip', icon: '🆘', name: 'Gặp sự cố khi du lịch', sub: '여행 중 문제',
+      vocab: [
+        { w: '잃어버리다', p: 'ireobeorida', vi: 'làm mất' },
+        { w: '지갑', p: 'jigap', vi: 'ví tiền' },
+        { w: '가방', p: 'gabang', vi: 'túi, cặp' },
+        { w: '찾다', p: 'chatda', vi: 'tìm' },
+        { w: '길을 잃다', p: 'gireul ilta', vi: 'lạc đường' },
+        { w: '경찰', p: 'gyeongchal', vi: 'cảnh sát' },
+        { w: '경찰서', p: 'gyeongchalseo', vi: 'đồn cảnh sát' },
+        { w: '대사관', p: 'daesagwan', vi: 'đại sứ quán' },
+        { w: '도둑', p: 'doduk', vi: 'kẻ trộm' },
+        { w: '걱정하다', p: 'geokjeonghada', vi: 'lo lắng' },
+        { w: '도와주다', p: 'dowajuda', vi: 'giúp đỡ' },
+        { w: '연락처', p: 'yeollakcheo', vi: 'thông tin liên lạc' },
+        { w: '분실물 센터', p: 'bunsilmul senteo', vi: 'nơi giữ đồ thất lạc' },
+        { w: '조심하다', p: 'josimhada', vi: 'cẩn thận' }
+      ],
+      phrases: [
+        { w: '지갑을 잃어버렸어요.', p: 'Jigabeul ireobeoryeosseoyo.', vi: 'Tôi làm mất ví rồi.' },
+        { w: '길을 잃었어요.', p: 'Gireul ireosseoyo.', vi: 'Tôi bị lạc đường rồi.' },
+        { w: '좀 도와주시겠어요?', p: 'Jom dowajusigesseoyo?', vi: 'Anh/chị giúp tôi được không ạ?' },
+        { w: '경찰서가 어디예요?', p: 'Gyeongchalseoga eodiyeyo?', vi: 'Đồn cảnh sát ở đâu?' },
+        { w: '잘 못 알아들었어요.', p: 'Jal mot aradeureosseoyo.', vi: 'Tôi nghe không hiểu lắm.' },
+        { w: '천천히 말해 주세요.', p: 'Cheoncheonhi malhae juseyo.', vi: 'Làm ơn nói chậm thôi.' }
+      ],
+      dialogue: [
+        { s: '란', w: '저기요, 가방을 잃어버렸어요!', p: 'Jeogiyo, gabangeul ireobeoryeosseoyo!', vi: 'Anh ơi, tôi làm mất túi rồi!' },
+        { s: '경찰', w: '걱정하지 마세요. 어디에서 잃어버렸어요?', p: 'Geokjeonghaji maseyo. Eodieseo ireobeoryeosseoyo?', vi: 'Đừng lo. Cô làm mất ở đâu?' },
+        { s: '란', w: '지하철에서요.', p: 'Jihacheoreseoyo.', vi: 'Trên tàu điện ngầm ạ.' },
+        { s: '경찰', w: '가방 안에 뭐가 있어요?', p: 'Gabang ane mwoga isseoyo?', vi: 'Trong túi có gì?' },
+        { s: '란', w: '지갑하고 핸드폰하고 여권이 있어요.', p: 'Jigapago haendeuponhago yeogwoni isseoyo.', vi: 'Có ví, điện thoại và hộ chiếu.' },
+        { s: '경찰', w: '이름하고 연락처를 써 주세요. 찾아 볼게요.', p: 'Ireumhago yeollakcheoreul sseo juseyo. Chaja bolgeyo.', vi: 'Cô viết tên và thông tin liên lạc nhé. Chúng tôi sẽ tìm thử.' },
+        { s: '란', w: '정말 감사합니다!', p: 'Jeongmal gamsahamnida!', vi: 'Thật sự cảm ơn anh!' }
+      ],
+      reading: {
+        title: '길을 잃었어요 – Tôi bị lạc',
+        text: [
+          { w: '어젯밤에 혼자 쇼핑하러 나갔다가 길을 잃었어요.', p: 'Eojetbame honja syopinghareo nagatdaga gireul ireosseoyo.', vi: 'Tối qua tôi đi mua sắm một mình và bị lạc đường.' },
+          { w: '핸드폰 배터리도 없었어요.', p: 'Haendeupon baeteorido eopseosseoyo.', vi: 'Điện thoại cũng hết pin.' },
+          { w: '너무 걱정돼서 경찰에게 물어봤어요.', p: 'Neomu geokjeongdwaeseo gyeongchalege mureobwasseoyo.', vi: 'Lo quá nên tôi đã hỏi một anh cảnh sát.' },
+          { w: '경찰이 아주 친절하게 호텔까지 데려다줬어요.', p: 'Gyeongchari aju chinjeolhage hotelkkaji deryeodajwosseoyo.', vi: 'Anh cảnh sát rất tốt bụng, đưa tôi về tận khách sạn.' }
+        ],
+        qs: [
+          { q: 'Điện thoại của người viết làm sao?', o: ['Bị mất', 'Hết pin', 'Bị hỏng'], a: 1 },
+          { q: 'Ai đã giúp người viết?', o: ['Tài xế taxi', 'Một người bạn', 'Một anh cảnh sát'], a: 2 }
+        ]
+      },
+      grammar: [
+        '<b>-아/어 버렸어요</b> = (lỡ) … mất rồi, mang ý tiếc nuối: 잃어<b>버렸어요</b> – làm mất mất rồi.',
+        '<b>-지 마세요</b> = đừng…: 걱정하<b>지 마세요</b> – Đừng lo.',
+        '<b>N하고 N</b> = N và N (khi nói chuyện): 지갑<b>하고</b> 핸드폰.',
+        '🆘 Ở Hàn Quốc: gọi <b>112</b> (cảnh sát), <b>119</b> (cấp cứu). Đường dây du lịch <b>1330</b> hỗ trợ cả tiếng Việt. Mất hộ chiếu: báo cảnh sát rồi liên hệ <b>Đại sứ quán Việt Nam</b>.'
       ]
     }
   ]

@@ -554,7 +554,7 @@ window.LANGS.zh = {
       ]
     },
     {
-      id: 'hotel', group: 'more', icon: '🏨', name: 'Ở khách sạn', sub: '酒店',
+      id: 'hotel', group: 'trip', icon: '🏨', name: 'Ở khách sạn', sub: '酒店',
       vocab: [
         { w: '酒店', p: 'jiǔdiàn', vi: 'khách sạn' },
         { w: '房间', p: 'fángjiān', vi: 'phòng' },
@@ -719,7 +719,7 @@ window.LANGS.zh = {
       ]
     },
     {
-      id: 'travel', group: 'more', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '旅游',
+      id: 'travel', group: 'trip', icon: '🗺️', name: 'Du lịch & Tham quan', sub: '旅游',
       vocab: [
         { w: '门票', p: 'ménpiào', vi: 'vé vào cửa' },
         { w: '票', p: 'piào', vi: 'vé' },
@@ -770,6 +770,282 @@ window.LANGS.zh = {
         '<b>可以</b> = được phép; <b>不能</b> = không được: <b>可以</b>拍照，<b>不能</b>用闪光灯.',
         '<b>从 A 去 B</b> = từ A đi B: <b>从</b>河内<b>去</b>北京.',
         '<b>就 (jiù)</b> nhấn mạnh “sớm, nhanh”: 三个小时<b>就</b>到了 – ba tiếng <b>là</b> đến rồi.'
+      ]
+    },
+    {
+      id: 'airport', group: 'trip', icon: '✈️', name: 'Ở sân bay', sub: '在机场',
+      vocab: [
+        { w: '航班', p: 'hángbān', vi: 'chuyến bay' },
+        { w: '登机牌', p: 'dēngjīpái', vi: 'thẻ lên máy bay' },
+        { w: '行李', p: 'xíngli', vi: 'hành lý' },
+        { w: '托运', p: 'tuōyùn', vi: 'ký gửi (hành lý)' },
+        { w: '安检', p: 'ānjiǎn', vi: 'kiểm tra an ninh' },
+        { w: '登机口', p: 'dēngjīkǒu', vi: 'cửa lên máy bay' },
+        { w: '起飞', p: 'qǐfēi', vi: 'cất cánh' },
+        { w: '到达', p: 'dàodá', vi: 'đến nơi' },
+        { w: '晚点', p: 'wǎndiǎn', vi: 'trễ giờ, delay' },
+        { w: '座位', p: 'zuòwèi', vi: 'chỗ ngồi' },
+        { w: '靠窗', p: 'kào chuāng', vi: 'cạnh cửa sổ' },
+        { w: '过道', p: 'guòdào', vi: 'lối đi' },
+        { w: '公斤', p: 'gōngjīn', vi: 'ki-lô-gam' },
+        { w: '海关', p: 'hǎiguān', vi: 'hải quan' }
+      ],
+      phrases: [
+        { w: '我 要 办 登机 手续。', p: 'Wǒ yào bàn dēngjī shǒuxù.', vi: 'Tôi muốn làm thủ tục lên máy bay.' },
+        { w: '我 有 一 件 行李 要 托运。', p: 'Wǒ yǒu yí jiàn xíngli yào tuōyùn.', vi: 'Tôi có một kiện hành lý cần ký gửi.' },
+        { w: '我 想 要 靠窗 的 座位。', p: 'Wǒ xiǎng yào kào chuāng de zuòwèi.', vi: 'Tôi muốn chỗ ngồi cạnh cửa sổ.' },
+        { w: '登机口 在 哪儿？', p: 'Dēngjīkǒu zài nǎr?', vi: 'Cửa lên máy bay ở đâu?' },
+        { w: '航班 晚点 了 吗？', p: 'Hángbān wǎndiǎn le ma?', vi: 'Chuyến bay bị trễ à?' },
+        { w: '几 点 开始 登机？', p: 'Jǐ diǎn kāishǐ dēngjī?', vi: 'Mấy giờ bắt đầu lên máy bay?' }
+      ],
+      dialogue: [
+        { s: '工作人员', w: '您好，请给我您的护照。', p: 'Nín hǎo, qǐng gěi wǒ nín de hùzhào.', vi: 'Xin chào, cho tôi xin hộ chiếu của quý khách.' },
+        { s: '小兰', w: '给你。我去上海。', p: 'Gěi nǐ. Wǒ qù Shànghǎi.', vi: 'Đây ạ. Tôi đi Thượng Hải.' },
+        { s: '工作人员', w: '您有行李要托运吗？', p: 'Nín yǒu xíngli yào tuōyùn ma?', vi: 'Quý khách có hành lý cần ký gửi không?' },
+        { s: '小兰', w: '有一件，二十公斤。', p: 'Yǒu yí jiàn, èrshí gōngjīn.', vi: 'Có một kiện, 20 cân.' },
+        { s: '工作人员', w: '您要靠窗还是靠过道的座位？', p: 'Nín yào kào chuāng háishi kào guòdào de zuòwèi?', vi: 'Quý khách muốn ghế cạnh cửa sổ hay cạnh lối đi?' },
+        { s: '小兰', w: '靠窗的，谢谢。', p: 'Kào chuāng de, xièxie.', vi: 'Cạnh cửa sổ, cảm ơn.' },
+        { s: '工作人员', w: '这是您的登机牌。登机口是十二号，九点半开始登机。', p: 'Zhè shì nín de dēngjīpái. Dēngjīkǒu shì shí\'èr hào, jiǔ diǎn bàn kāishǐ dēngjī.', vi: 'Đây là thẻ lên máy bay. Cửa số 12, 9 rưỡi bắt đầu lên máy bay.' }
+      ],
+      reading: {
+        title: '第一次坐飞机 – Lần đầu đi máy bay',
+        text: [
+          { w: '上个月我第一次坐飞机。', p: 'Shàng gè yuè wǒ dì yī cì zuò fēijī.', vi: 'Tháng trước tôi đi máy bay lần đầu tiên.' },
+          { w: '我早上六点到机场，先托运行李，然后过安检。', p: 'Wǒ zǎoshang liù diǎn dào jīchǎng, xiān tuōyùn xíngli, ránhòu guò ānjiǎn.', vi: '6 giờ sáng tôi đến sân bay, trước tiên ký gửi hành lý, sau đó qua kiểm tra an ninh.' },
+          { w: '可是航班晚点了一个小时。', p: 'Kěshì hángbān wǎndiǎn le yí gè xiǎoshí.', vi: 'Nhưng chuyến bay bị trễ một tiếng.' },
+          { w: '我坐在靠窗的座位，看到了很美的云。', p: 'Wǒ zuò zài kào chuāng de zuòwèi, kàndào le hěn měi de yún.', vi: 'Tôi ngồi ghế cạnh cửa sổ, nhìn thấy những đám mây rất đẹp.' }
+        ],
+        qs: [
+          { q: 'Chuyến bay bị trễ bao lâu?', o: ['30 phút', '1 tiếng', '2 tiếng'], a: 1 },
+          { q: 'Người viết ngồi ghế nào?', o: ['Cạnh cửa sổ', 'Cạnh lối đi', 'Ở giữa'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>A 还是 B？</b> = A hay B? (câu hỏi lựa chọn): 靠窗<b>还是</b>靠过道？',
+        '<b>先 … 然后 …</b> = trước tiên … sau đó …: <b>先</b>托运行李，<b>然后</b>过安检.',
+        '<b>第一次</b> = lần đầu tiên: 我<b>第一次</b>坐飞机.',
+        '<b>件 (jiàn)</b> là lượng từ cho hành lý, quần áo: 一<b>件</b>行李 – một kiện hành lý.'
+      ]
+    },
+    {
+      id: 'transport', group: 'trip', icon: '🚇', name: 'Xe buýt, tàu điện & Mua vé', sub: '公共交通',
+      vocab: [
+        { w: '公交车', p: 'gōngjiāochē', vi: 'xe buýt' },
+        { w: '地铁', p: 'dìtiě', vi: 'tàu điện ngầm' },
+        { w: '高铁', p: 'gāotiě', vi: 'tàu cao tốc' },
+        { w: '火车站', p: 'huǒchēzhàn', vi: 'ga tàu hỏa' },
+        { w: '车站', p: 'chēzhàn', vi: 'bến xe, trạm xe' },
+        { w: '买票', p: 'mǎi piào', vi: 'mua vé' },
+        { w: '单程', p: 'dānchéng', vi: 'một chiều' },
+        { w: '往返', p: 'wǎngfǎn', vi: 'khứ hồi' },
+        { w: '换车', p: 'huàn chē', vi: 'đổi xe, chuyển tuyến' },
+        { w: '上车', p: 'shàng chē', vi: 'lên xe' },
+        { w: '下车', p: 'xià chē', vi: 'xuống xe' },
+        { w: '号线', p: 'hào xiàn', vi: 'tuyến số…' },
+        { w: '下一站', p: 'xià yí zhàn', vi: 'trạm/ga tiếp theo' },
+        { w: '方便', p: 'fāngbiàn', vi: 'tiện lợi' }
+      ],
+      phrases: [
+        { w: '去 机场 坐 几 路 公交车？', p: 'Qù jīchǎng zuò jǐ lù gōngjiāochē?', vi: 'Đi sân bay thì đi xe buýt số mấy?' },
+        { w: '我 要 一 张 去 上海 的 票。', p: 'Wǒ yào yì zhāng qù Shànghǎi de piào.', vi: 'Tôi muốn một vé đi Thượng Hải.' },
+        { w: '要 单程 还是 往返？', p: 'Yào dānchéng háishi wǎngfǎn?', vi: 'Một chiều hay khứ hồi?' },
+        { w: '在 哪儿 换车？', p: 'Zài nǎr huàn chē?', vi: 'Đổi xe ở đâu?' },
+        { w: '下 一 站 是 哪儿？', p: 'Xià yí zhàn shì nǎr?', vi: 'Trạm tiếp theo là đâu?' },
+        { w: '到 了 请 告诉 我。', p: 'Dào le qǐng gàosu wǒ.', vi: 'Đến nơi xin báo cho tôi.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '你好，我要一张去上海的高铁票。', p: 'Nǐ hǎo, wǒ yào yì zhāng qù Shànghǎi de gāotiě piào.', vi: 'Chào bạn, tôi muốn một vé tàu cao tốc đi Thượng Hải.' },
+        { s: '售票员', w: '今天的还是明天的？', p: 'Jīntiān de háishi míngtiān de?', vi: 'Vé hôm nay hay ngày mai?' },
+        { s: '小兰', w: '明天上午的。', p: 'Míngtiān shàngwǔ de.', vi: 'Sáng mai.' },
+        { s: '售票员', w: '单程还是往返？', p: 'Dānchéng háishi wǎngfǎn?', vi: 'Một chiều hay khứ hồi?' },
+        { s: '小兰', w: '单程。多少钱？', p: 'Dānchéng. Duōshao qián?', vi: 'Một chiều. Bao nhiêu tiền?' },
+        { s: '售票员', w: '五百五十三块。', p: 'Wǔbǎi wǔshísān kuài.', vi: '553 tệ.' },
+        { s: '小兰', w: '可以用手机付吗？', p: 'Kěyǐ yòng shǒujī fù ma?', vi: 'Trả bằng điện thoại được không?' },
+        { s: '售票员', w: '可以。', p: 'Kěyǐ.', vi: 'Được.' }
+      ],
+      reading: {
+        title: '坐地铁 – Đi tàu điện ngầm',
+        text: [
+          { w: '北京的地铁很方便。', p: 'Běijīng de dìtiě hěn fāngbiàn.', vi: 'Tàu điện ngầm ở Bắc Kinh rất tiện lợi.' },
+          { w: '我每天坐一号线去公司，在国贸站换十号线。', p: 'Wǒ měitiān zuò yī hào xiàn qù gōngsī, zài Guómào zhàn huàn shí hào xiàn.', vi: 'Hằng ngày tôi đi tuyến 1 đến công ty, đổi sang tuyến 10 ở ga Quốc Mậu.' },
+          { w: '地铁票不贵，三四块钱。', p: 'Dìtiě piào bú guì, sān sì kuài qián.', vi: 'Vé tàu điện không đắt, khoảng ba bốn tệ.' },
+          { w: '早上人很多，所以我常常没有座位。', p: 'Zǎoshang rén hěn duō, suǒyǐ wǒ chángcháng méiyǒu zuòwèi.', vi: 'Buổi sáng rất đông người, vì vậy tôi thường không có chỗ ngồi.' }
+        ],
+        qs: [
+          { q: 'Người viết đổi tuyến ở ga nào?', o: ['Ga Quốc Mậu', 'Ga Bắc Kinh', 'Ga sân bay'], a: 0 },
+          { q: 'Vì sao người viết thường không có chỗ ngồi?', o: ['Vì tàu nhỏ', 'Vì buổi sáng đông người', 'Vì vé đắt'], a: 1 }
+        ]
+      },
+      grammar: [
+        'Hỏi xe buýt số mấy: <b>几路</b>公交车？ → 一<b>路</b> (tuyến 1), 十五<b>路</b> (tuyến 15). Tàu điện dùng <b>号线</b>: 一<b>号线</b>.',
+        '<b>… 的</b> thay cho danh từ đã biết: 明天上午<b>的</b> = (vé) sáng mai.',
+        '<b>用 + công cụ + động từ</b> = dùng… để…: <b>用</b>手机付 – trả bằng điện thoại.',
+        'Ở Trung Quốc, đi tàu hỏa / tàu cao tốc phải có <b>hộ chiếu</b> khi mua vé và qua cổng.'
+      ]
+    },
+    {
+      id: 'taxi', group: 'trip', icon: '🚕', name: 'Đi taxi & Gọi xe', sub: '打车',
+      vocab: [
+        { w: '打车', p: 'dǎchē', vi: 'bắt taxi, gọi xe' },
+        { w: '司机', p: 'sījī', vi: 'tài xế' },
+        { w: '师傅', p: 'shīfu', vi: 'bác tài (cách gọi lịch sự)' },
+        { w: '地址', p: 'dìzhǐ', vi: 'địa chỉ' },
+        { w: '堵车', p: 'dǔchē', vi: 'tắc đường' },
+        { w: '快', p: 'kuài', vi: 'nhanh' },
+        { w: '慢', p: 'màn', vi: 'chậm' },
+        { w: '停', p: 'tíng', vi: 'dừng' },
+        { w: '拐', p: 'guǎi', vi: 'rẽ' },
+        { w: '路口', p: 'lùkǒu', vi: 'ngã tư, giao lộ' },
+        { w: '到', p: 'dào', vi: 'đến' },
+        { w: '发票', p: 'fāpiào', vi: 'hóa đơn' },
+        { w: '微信', p: 'Wēixìn', vi: 'WeChat' },
+        { w: '支付宝', p: 'Zhīfùbǎo', vi: 'Alipay' }
+      ],
+      phrases: [
+        { w: '师傅，去 这个 地址。', p: 'Shīfu, qù zhège dìzhǐ.', vi: 'Bác tài, cho tôi đến địa chỉ này.' },
+        { w: '去 火车站 要 多 长 时间？', p: 'Qù huǒchēzhàn yào duō cháng shíjiān?', vi: 'Đến ga tàu mất bao lâu?' },
+        { w: '请 开 慢 一点儿。', p: 'Qǐng kāi màn yìdiǎnr.', vi: 'Làm ơn lái chậm một chút.' },
+        { w: '前面 路口 停 一下。', p: 'Qiánmiàn lùkǒu tíng yíxià.', vi: 'Dừng ở ngã tư phía trước nhé.' },
+        { w: '可以 用 微信 付 吗？', p: 'Kěyǐ yòng Wēixìn fù ma?', vi: 'Trả bằng WeChat được không?' },
+        { w: '请 给 我 发票。', p: 'Qǐng gěi wǒ fāpiào.', vi: 'Làm ơn cho tôi hóa đơn.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '师傅，去火车站。', p: 'Shīfu, qù huǒchēzhàn.', vi: 'Bác tài, cho tôi đến ga tàu.' },
+        { s: '司机', w: '好的。你赶火车吗？', p: 'Hǎo de. Nǐ gǎn huǒchē ma?', vi: 'Được. Cô đang vội bắt tàu à?' },
+        { s: '小兰', w: '对，十点的火车。要多长时间？', p: 'Duì, shí diǎn de huǒchē. Yào duō cháng shíjiān?', vi: 'Vâng, tàu 10 giờ. Mất bao lâu ạ?' },
+        { s: '司机', w: '现在堵车，大概三十分钟。', p: 'Xiànzài dǔchē, dàgài sānshí fēnzhōng.', vi: 'Giờ đang tắc đường, khoảng 30 phút.' },
+        { s: '小兰', w: '到了。多少钱？', p: 'Dào le. Duōshao qián?', vi: 'Đến rồi. Bao nhiêu tiền ạ?' },
+        { s: '司机', w: '四十二块。', p: 'Sìshí\'èr kuài.', vi: '42 tệ.' },
+        { s: '小兰', w: '可以用支付宝吗？', p: 'Kěyǐ yòng Zhīfùbǎo ma?', vi: 'Trả bằng Alipay được không?' },
+        { s: '司机', w: '可以，扫这个码。', p: 'Kěyǐ, sǎo zhège mǎ.', vi: 'Được, quét mã này nhé.' }
+      ],
+      reading: {
+        title: '在中国打车 – Gọi xe ở Trung Quốc',
+        text: [
+          { w: '在中国，很多人用手机打车。', p: 'Zài Zhōngguó, hěn duō rén yòng shǒujī dǎchē.', vi: 'Ở Trung Quốc, nhiều người gọi xe bằng điện thoại.' },
+          { w: '上车以后，司机会问你手机号的后四位。', p: 'Shàng chē yǐhòu, sījī huì wèn nǐ shǒujī hào de hòu sì wèi.', vi: 'Sau khi lên xe, tài xế sẽ hỏi bốn số cuối điện thoại của bạn.' },
+          { w: '下车的时候，可以用微信或者支付宝付钱。', p: 'Xià chē de shíhou, kěyǐ yòng Wēixìn huòzhě Zhīfùbǎo fù qián.', vi: 'Khi xuống xe, có thể trả tiền bằng WeChat hoặc Alipay.' },
+          { w: '叫司机的时候，可以说“师傅”。', p: 'Jiào sījī de shíhou, kěyǐ shuō “shīfu”.', vi: 'Khi gọi tài xế, có thể nói “shīfu” (bác tài).' }
+        ],
+        qs: [
+          { q: 'Sau khi lên xe, tài xế thường hỏi gì?', o: ['Tên của bạn', 'Bốn số cuối điện thoại', 'Số hộ chiếu'], a: 1 },
+          { q: 'Gọi tài xế lịch sự thế nào?', o: ['师傅 (shīfu)', '老师 (lǎoshī)', '老板 (lǎobǎn)'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>师傅 (shīfu)</b> = cách gọi lịch sự với tài xế, thợ sửa chữa, đầu bếp…',
+        '<b>多长时间</b> = mất bao lâu: 要<b>多长时间</b>？',
+        '<b>Động từ + 一下</b> = làm một chút (nghe nhẹ nhàng, lịch sự): 停<b>一下</b>.',
+        '<b>… 以后</b> = sau khi…; <b>… 的时候</b> = khi…; <b>或者</b> = hoặc.'
+      ]
+    },
+    {
+      id: 'money', group: 'trip', icon: '💱', name: 'Đổi tiền & Thanh toán', sub: '换钱和付钱',
+      vocab: [
+        { w: '换钱', p: 'huànqián', vi: 'đổi tiền' },
+        { w: '银行', p: 'yínháng', vi: 'ngân hàng' },
+        { w: '人民币', p: 'rénmínbì', vi: 'nhân dân tệ' },
+        { w: '越南盾', p: 'Yuènán dùn', vi: 'đồng Việt Nam' },
+        { w: '美元', p: 'měiyuán', vi: 'đô la Mỹ' },
+        { w: '汇率', p: 'huìlǜ', vi: 'tỷ giá' },
+        { w: '现金', p: 'xiànjīn', vi: 'tiền mặt' },
+        { w: '刷卡', p: 'shuākǎ', vi: 'quẹt thẻ' },
+        { w: '扫码', p: 'sǎomǎ', vi: 'quét mã' },
+        { w: '付钱', p: 'fù qián', vi: 'trả tiền' },
+        { w: '找钱', p: 'zhǎoqián', vi: 'trả lại tiền thừa' },
+        { w: '取钱', p: 'qǔqián', vi: 'rút tiền' },
+        { w: '取款机', p: 'qǔkuǎnjī', vi: 'máy ATM' },
+        { w: '元', p: 'yuán', vi: 'tệ (đơn vị tiền)' }
+      ],
+      phrases: [
+        { w: '哪儿 可以 换钱？', p: 'Nǎr kěyǐ huànqián?', vi: 'Có thể đổi tiền ở đâu?' },
+        { w: '今天 的 汇率 是 多少？', p: 'Jīntiān de huìlǜ shì duōshao?', vi: 'Tỷ giá hôm nay là bao nhiêu?' },
+        { w: '我 想 换 五百 美元。', p: 'Wǒ xiǎng huàn wǔbǎi měiyuán.', vi: 'Tôi muốn đổi 500 đô la.' },
+        { w: '可以 刷卡 吗？', p: 'Kěyǐ shuākǎ ma?', vi: 'Quẹt thẻ được không?' },
+        { w: '附近 有 取款机 吗？', p: 'Fùjìn yǒu qǔkuǎnjī ma?', vi: 'Gần đây có máy ATM không?' },
+        { w: '你 找 错 钱 了。', p: 'Nǐ zhǎo cuò qián le.', vi: 'Bạn trả lại tiền thừa nhầm rồi.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '你好，我想换钱。', p: 'Nǐ hǎo, wǒ xiǎng huànqián.', vi: 'Chào bạn, tôi muốn đổi tiền.' },
+        { s: '职员', w: '您换什么钱？', p: 'Nín huàn shénme qián?', vi: 'Quý khách đổi tiền gì ạ?' },
+        { s: '小兰', w: '我想把美元换成人民币。今天的汇率是多少？', p: 'Wǒ xiǎng bǎ měiyuán huànchéng rénmínbì. Jīntiān de huìlǜ shì duōshao?', vi: 'Tôi muốn đổi đô la sang nhân dân tệ. Tỷ giá hôm nay bao nhiêu?' },
+        { s: '职员', w: '一美元换七块一。', p: 'Yì měiyuán huàn qī kuài yī.', vi: '1 đô đổi được 7,1 tệ.' },
+        { s: '小兰', w: '我换三百美元。', p: 'Wǒ huàn sānbǎi měiyuán.', vi: 'Tôi đổi 300 đô.' },
+        { s: '职员', w: '好的，请给我您的护照。这是两千一百三十块。', p: 'Hǎo de, qǐng gěi wǒ nín de hùzhào. Zhè shì liǎngqiān yìbǎi sānshí kuài.', vi: 'Vâng, cho tôi xin hộ chiếu. Đây là 2.130 tệ.' }
+      ],
+      reading: {
+        title: '在中国付钱 – Trả tiền ở Trung Quốc',
+        text: [
+          { w: '在中国，很多人不用现金。', p: 'Zài Zhōngguó, hěn duō rén bú yòng xiànjīn.', vi: 'Ở Trung Quốc, nhiều người không dùng tiền mặt.' },
+          { w: '买东西的时候，他们用手机扫码付钱。', p: 'Mǎi dōngxi de shíhou, tāmen yòng shǒujī sǎomǎ fù qián.', vi: 'Khi mua đồ, họ dùng điện thoại quét mã để trả tiền.' },
+          { w: '外国游客也可以用支付宝，可以绑定外国的银行卡。', p: 'Wàiguó yóukè yě kěyǐ yòng Zhīfùbǎo, kěyǐ bǎngdìng wàiguó de yínhángkǎ.', vi: 'Khách du lịch nước ngoài cũng có thể dùng Alipay, liên kết được thẻ ngân hàng nước ngoài.' },
+          { w: '可是最好也带一点儿现金。', p: 'Kěshì zuìhǎo yě dài yìdiǎnr xiànjīn.', vi: 'Nhưng tốt nhất cũng nên mang theo một ít tiền mặt.' }
+        ],
+        qs: [
+          { q: 'Người Trung Quốc thường trả tiền bằng cách nào?', o: ['Tiền mặt', 'Quét mã bằng điện thoại', 'Séc'], a: 1 },
+          { q: 'Bài đọc khuyên khách du lịch điều gì?', o: ['Không cần mang tiền mặt', 'Nên mang theo một ít tiền mặt', 'Chỉ dùng thẻ'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>把 A 换成 B</b> = đổi A thành B: <b>把</b>美元<b>换成</b>人民币.',
+        'Nói số tiền lẻ: 七<b>块</b>一 = 7,1 tệ; 三<b>块</b>五 = 3,5 tệ.',
+        '<b>最好</b> = tốt nhất là…: <b>最好</b>带一点儿现金.',
+        'Tỷ giá trong bài chỉ là ví dụ – hãy xem tỷ giá thật trước khi đổi tiền.'
+      ]
+    },
+    {
+      id: 'trouble', group: 'trip', icon: '🆘', name: 'Gặp sự cố khi du lịch', sub: '遇到麻烦',
+      vocab: [
+        { w: '丢', p: 'diū', vi: 'mất, đánh rơi' },
+        { w: '钱包', p: 'qiánbāo', vi: 'ví tiền' },
+        { w: '包', p: 'bāo', vi: 'túi, cặp' },
+        { w: '找', p: 'zhǎo', vi: 'tìm' },
+        { w: '迷路', p: 'mílù', vi: 'lạc đường' },
+        { w: '警察', p: 'jǐngchá', vi: 'cảnh sát' },
+        { w: '派出所', p: 'pàichūsuǒ', vi: 'đồn công an' },
+        { w: '大使馆', p: 'dàshǐguǎn', vi: 'đại sứ quán' },
+        { w: '小偷', p: 'xiǎotōu', vi: 'kẻ trộm' },
+        { w: '着急', p: 'zháojí', vi: 'lo lắng, sốt ruột' },
+        { w: '帮忙', p: 'bāngmáng', vi: 'giúp đỡ' },
+        { w: '电话', p: 'diànhuà', vi: 'điện thoại' },
+        { w: '号码', p: 'hàomǎ', vi: 'số (điện thoại…)' },
+        { w: '小心', p: 'xiǎoxīn', vi: 'cẩn thận' }
+      ],
+      phrases: [
+        { w: '我 的 钱包 丢 了。', p: 'Wǒ de qiánbāo diū le.', vi: 'Tôi bị mất ví rồi.' },
+        { w: '我 迷路 了。', p: 'Wǒ mílù le.', vi: 'Tôi bị lạc đường rồi.' },
+        { w: '你 能 帮 我 一下 吗？', p: 'Nǐ néng bāng wǒ yíxià ma?', vi: 'Bạn có thể giúp tôi một chút không?' },
+        { w: '派出所 在 哪儿？', p: 'Pàichūsuǒ zài nǎr?', vi: 'Đồn công an ở đâu?' },
+        { w: '我 听 不 懂。', p: 'Wǒ tīng bu dǒng.', vi: 'Tôi nghe không hiểu.' },
+        { w: '请 说 慢 一点儿。', p: 'Qǐng shuō màn yìdiǎnr.', vi: 'Làm ơn nói chậm một chút.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '警察先生，我的包丢了！', p: 'Jǐngchá xiānsheng, wǒ de bāo diū le!', vi: 'Anh cảnh sát ơi, tôi bị mất túi rồi!' },
+        { s: '警察', w: '别着急。在哪儿丢的？', p: 'Bié zháojí. Zài nǎr diū de?', vi: 'Đừng lo. Mất ở đâu?' },
+        { s: '小兰', w: '在地铁上。', p: 'Zài dìtiě shang.', vi: 'Trên tàu điện ngầm.' },
+        { s: '警察', w: '包里有什么？', p: 'Bāo li yǒu shénme?', vi: 'Trong túi có gì?' },
+        { s: '小兰', w: '有钱包、手机和护照。', p: 'Yǒu qiánbāo, shǒujī hé hùzhào.', vi: 'Có ví, điện thoại và hộ chiếu.' },
+        { s: '警察', w: '请写一下你的名字和电话号码。我们帮你找。', p: 'Qǐng xiě yíxià nǐ de míngzi hé diànhuà hàomǎ. Wǒmen bāng nǐ zhǎo.', vi: 'Hãy viết tên và số điện thoại của cô. Chúng tôi sẽ giúp tìm.' },
+        { s: '小兰', w: '谢谢您！', p: 'Xièxie nín!', vi: 'Cảm ơn anh!' }
+      ],
+      reading: {
+        title: '我迷路了 – Tôi bị lạc',
+        text: [
+          { w: '昨天晚上我一个人去逛街，迷路了。', p: 'Zuótiān wǎnshang wǒ yí gè rén qù guàngjiē, mílù le.', vi: 'Tối qua tôi đi dạo phố một mình và bị lạc.' },
+          { w: '我的手机也没电了。', p: 'Wǒ de shǒujī yě méi diàn le.', vi: 'Điện thoại của tôi cũng hết pin.' },
+          { w: '我很着急，就问了一个警察。', p: 'Wǒ hěn zháojí, jiù wèn le yí gè jǐngchá.', vi: 'Tôi rất lo, nên đã hỏi một anh cảnh sát.' },
+          { w: '他很热情，把我送回了酒店。', p: 'Tā hěn rèqíng, bǎ wǒ sòng huí le jiǔdiàn.', vi: 'Anh ấy rất nhiệt tình, đưa tôi về tận khách sạn.' }
+        ],
+        qs: [
+          { q: 'Điện thoại của người viết làm sao?', o: ['Bị mất', 'Hết pin', 'Bị hỏng'], a: 1 },
+          { q: 'Ai đã giúp người viết?', o: ['Tài xế taxi', 'Một người bạn', 'Một anh cảnh sát'], a: 2 }
+        ]
+      },
+      grammar: [
+        '<b>别 + động từ</b> = đừng…: <b>别</b>着急 – Đừng lo.',
+        '<b>听不懂</b> = nghe không hiểu; <b>听得懂</b> = nghe hiểu được (bổ ngữ khả năng).',
+        '<b>能 … 吗？</b> = có thể … không?: 你<b>能</b>帮我一下<b>吗</b>？',
+        '🆘 Mất hộ chiếu: báo công an (<b>110</b>) để lấy giấy xác nhận, rồi liên hệ <b>Đại sứ quán / Tổng lãnh sự quán Việt Nam</b> để làm giấy tờ về nước.'
       ]
     }
   ]

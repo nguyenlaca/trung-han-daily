@@ -264,6 +264,10 @@
       <div class="ic">${L.basics.icon}</div><div class="t">${esc(L.basics.name)}</div><div class="s">${esc(L.basics.sub)}</div>
       <div class="dots"><span class="dot ${b.visited ? 'on' : ''}">Học</span><span class="dot ${b.quiz >= 0.7 ? 'on' : ''}">Kiểm tra${b.quiz != null ? ' ' + Math.round(b.quiz * 100) + '%' : ''}</span></div></a>`;
   }
+  // Chủ đề du lịch xếp theo trình tự một chuyến đi
+  const TRIP_ORDER = ['airport', 'transport', 'taxi', 'hotel', 'money', 'travel', 'trouble'];
+  const tripTopics = () => L.topics.filter(t => t.group === 'trip')
+    .sort((a, b) => (TRIP_ORDER.indexOf(a.id) + 1 || 99) - (TRIP_ORDER.indexOf(b.id) + 1 || 99));
   function renderHome() {
     const next = L.topics.find(t => topicPct(t.id) < 1) || L.topics[0];
     const startBasics = !bp().visited;
@@ -311,7 +315,10 @@
     <h2 class="section-title">📚 Chủ đề giao tiếp <span class="pill">Sơ cấp</span></h2>
     <div class="grid">${L.topics.slice(3).filter(t => !t.group).map(topicCard).join('')}</div>
 
-    <h2 class="section-title">🧳 Du lịch & cuộc sống <span class="pill">Mới</span></h2>
+    <h2 class="section-title">✈️ Du lịch & đi lại <span class="pill">Mới</span></h2>
+    <div class="grid">${tripTopics().map(topicCard).join('')}</div>
+
+    <h2 class="section-title">🧳 Cuộc sống hằng ngày</h2>
     <div class="grid">${L.topics.filter(t => t.group === 'more').map(topicCard).join('')}</div>
 
     <section class="card howto" style="margin-top:22px">
