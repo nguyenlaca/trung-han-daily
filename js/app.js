@@ -44,26 +44,49 @@
   const plain = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ü/g, 'u').replace(/v/g, 'u').toLowerCase().replace(/[^a-z]/g, '');
   const hasNative = s => /[㐀-鿿가-힯ᄀ-ᇿ㄰-㆏]/.test(s);
 
-  // Đổi số (0–9999) sang chữ Hán để so sánh khi máy nhận giọng nói trả về chữ số
+  // Đổi số (0–99 999) sang chữ Hán, ví dụ 1010 → 一千零一十, 25000 → 二万五千
   function numZh(n) {
     const d = '零一二三四五六七八九';
+    const sub = r => r >= 10 && r < 20 ? '一' + numZh(r) : numZh(r); // trong số lớn: 一十, không phải 十
     if (n < 10) return d[n];
     if (n < 20) return '十' + (n % 10 ? d[n % 10] : '');
     if (n < 100) return d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : '');
-    if (n < 1000) { const r = n % 100; return d[Math.floor(n / 100)] + '百' + (r ? (r < 10 ? '零' : '') + (r < 20 && r >= 10 ? '一' + numZh(r) : numZh(r)) : ''); }
-    if (n < 10000) { const r = n % 1000; return d[Math.floor(n / 1000)] + '千' + (r ? (r < 100 ? '零' : '') + numZh(r) : ''); }
+    if (n < 1000) { const r = n % 100; return d[Math.floor(n / 100)] + '百' + (r ? (r < 10 ? '零' : '') + sub(r) : ''); }
+    if (n < 10000) { const r = n % 1000; return d[Math.floor(n / 1000)] + '千' + (r ? (r < 100 ? '零' : '') + sub(r) : ''); }
+    if (n < 100000) { const r = n % 10000; return numZh(Math.floor(n / 10000)) + '万' + (r ? (r < 1000 ? '零' : '') + sub(r) : ''); }
     return String(n);
   }
+  // Giá tiền tiếng Trung: 2 块 = 两块, 200 = 两百…
+  const priceZh = n => (n === 2 ? '两' : numZh(n).replace(/^二(?=[百千万])/, '两')) + '块';
+  const PY_NUM = { 零: 'líng', 一: 'yī', 二: 'èr', 两: 'liǎng', 三: 'sān', 四: 'sì', 五: 'wǔ', 六: 'liù', 七: 'qī', 八: 'bā', 九: 'jiǔ', 十: 'shí', 百: 'bǎi', 千: 'qiān', 万: 'wàn', 幺: 'yāo' };
+  const pyNum = s => [...s].map(c => c === '块' ? ' kuài' : c === ' ' ? ' ' : PY_NUM[c] || c).join('');
+  // Số Hán-Hàn (일, 이, 삼…): 10 = 십, 100 = 백, 15 000 = 만 오천
+  function numKo(n) {
+    const d = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    if (n === 0) return d[0];
+    if (n >= 10000) { const w = Math.floor(n / 10000), r = n % 10000; return (w === 1 ? '' : numKo(w)) + '만' + (r ? ' ' + numKo(r) : ''); }
+    return [[1000, '천'], [100, '백'], [10, '십'], [1, '']].map(([u, nm]) => {
+      const k = Math.floor(n / u) % 10;
+      return !k ? '' : (k === 1 && nm ? '' : d[k]) + nm;
+    }).join('');
+  }
+  // Số thuần Hàn (하나, 둘…) 1–99 – dùng đếm đồ vật, tuổi, giờ
+  const KO_TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+  const KO_ONES = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
+  const nativeKo = n => KO_TENS[Math.floor(n / 10)] + KO_ONES[n % 10];
+  const RO_KO = { 영: 'yeong', 일: 'il', 이: 'i', 삼: 'sam', 사: 'sa', 오: 'o', 육: 'yuk', 칠: 'chil', 팔: 'pal', 구: 'gu', 십: 'sip', 백: 'baek', 천: 'cheon', 만: 'man', 원: 'won', 공: 'gong',
+    하: 'ha', 나: 'na', 둘: 'dul', 셋: 'set', 넷: 'net', 다: 'da', 섯: 'seot', 여: 'yeo', 곱: 'gop', 덟: 'deol', 아: 'a', 홉: 'hop', 열: 'yeol', 스: 'seu', 물: 'mul', 서: 'seo', 른: 'reun', 마: 'ma', 흔: 'heun', 쉰: 'swin', 예: 'ye', 순: 'sun' };
+  const roKo = s => s.split(' ').map(w => [...w].map(c => RO_KO[c] || c).join('-')).join(' ');
 
   // ---------------- Lưu tiến độ ----------------
   const KEY = 'trungHanDaily.v1';
-  const fresh = () => ({ xp: 0, streak: 0, lastStudy: null, today: { date: null, xp: 0 }, goal: 50, lang: 'zh', topics: {}, known: {}, half: {}, basics: {}, settings: { rate: 0.85, voice: {}, phon: true } });
+  const fresh = () => ({ xp: 0, streak: 0, lastStudy: null, today: { date: null, xp: 0 }, goal: 50, lang: 'zh', topics: {}, known: {}, half: {}, basics: {}, srs: {}, settings: { rate: 0.85, voice: {}, phon: true } });
   function normalizeState(d) {
     const out = Object.assign(fresh(), d || {});
     out.settings = Object.assign(fresh().settings, (d && d.settings) || {});
     out.settings.voice = Object.assign({}, out.settings.voice);
     out.today = Object.assign({ date: null, xp: 0 }, out.today || {});
-    ['topics', 'known', 'half', 'basics'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
+    ['topics', 'known', 'half', 'basics', 'srs'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
     if (!LANGS[out.lang]) out.lang = CODES[0];
     return out;
   }
@@ -110,6 +133,7 @@
     $('#xp').textContent = S.xp;
     const lb = $('#langBtn'); if (lb) { lb.textContent = L.flag; lb.title = 'Đang học ' + L.name + ' – bấm để đổi'; }
     document.body.dataset.lang = L.id;
+    const pb = $('#pbBtn'); if (pb) pb.href = href('phrasebook');
   }
   let toastTimer;
   function toast(msg, ms = 1600) {
@@ -239,6 +263,10 @@
     if (h[0] === 'topic' && map[h[1]]) renderTopic(map[h[1]], h[2] || 'vocab');
     else if (h[0] === 'basics') (L.id === 'zh' ? renderPinyin : renderHangul)();
     else if (h[0] === 'review') renderReview();
+    else if (h[0] === 'srs') renderSrs();
+    else if (h[0] === 'phrasebook') renderPhrasebook();
+    else if (h[0] === 'numbers') renderNumbers();
+    else if (h[0] === 'grammar') renderGrammar();
     else renderHome();
     window.scrollTo(0, 0);
   }
@@ -269,6 +297,7 @@
   const tripTopics = () => L.topics.filter(t => t.group === 'trip')
     .sort((a, b) => (TRIP_ORDER.indexOf(a.id) + 1 || 99) - (TRIP_ORDER.indexOf(b.id) + 1 || 99));
   function renderHome() {
+    if (srsMigrate()) save();
     const next = L.topics.find(t => topicPct(t.id) < 1) || L.topics[0];
     const startBasics = !bp().visited;
     const tip = dailyPhrase();
@@ -289,7 +318,8 @@
         ${startBasics
           ? `<a class="btn primary" href="${href('basics')}">${L.basics.icon} Bắt đầu: ${esc(L.basics.name)}</a>`
           : `<a class="btn primary" href="${href('topic/' + next.id)}">${next.icon} Học tiếp: ${esc(next.name)}</a>`}
-        <a class="btn" href="${href('review')}">⚡ Ôn tập nhanh</a>
+        ${srsDue().length ? `<a class="btn" href="${href('srs')}">🧠 Ôn ${srsDue().length} từ</a>` : `<a class="btn" href="${href('review')}">⚡ Ôn tập nhanh</a>`}
+        <a class="btn" href="${href('phrasebook')}">🔎 Tra câu</a>
       </div>
     </section>
 
@@ -303,6 +333,8 @@
       <button class="btn round" data-say="${esc(tip.w)}">🔊</button>
     </section>
 
+    ${srsHomeCard()}
+
     ${needBackup() ? `<section class="card backup-reminder">
       <div><b>💾 Đã lâu bạn chưa sao lưu tiến độ</b>
       <div class="muted small">Sao lưu để không mất dữ liệu khi đổi máy hoặc xóa lịch sử trình duyệt.</div></div>
@@ -315,11 +347,14 @@
     <h2 class="section-title">📚 Chủ đề giao tiếp <span class="pill">Sơ cấp</span></h2>
     <div class="grid">${L.topics.slice(3).filter(t => !t.group).map(topicCard).join('')}</div>
 
-    <h2 class="section-title">✈️ Du lịch & đi lại <span class="pill">Mới</span></h2>
+    <h2 class="section-title">✈️ Du lịch & đi lại</h2>
     <div class="grid">${tripTopics().map(topicCard).join('')}</div>
 
     <h2 class="section-title">🧳 Cuộc sống hằng ngày</h2>
     <div class="grid">${L.topics.filter(t => t.group === 'more').map(topicCard).join('')}</div>
+
+    <h2 class="section-title">🧰 Công cụ luyện tập <span class="pill">Mới</span></h2>
+    ${toolsHTML()}
 
     <section class="card howto" style="margin-top:22px">
       <h3>🧭 Cách học mỗi ngày (15 phút)</h3>
@@ -333,6 +368,7 @@
         <li><b>📖 Đọc</b> – đọc bài ngắn có ${L.id === 'zh' ? 'pinyin' : 'phiên âm'}, xem ghi chú ngữ pháp, trả lời câu hỏi.</li>
         <li><b>✍️ Viết</b> – sắp xếp câu, gõ câu và <b>tập viết chữ</b>${L.id === 'zh' ? ' theo đúng thứ tự nét' : ''}.</li>
       </ol>
+      <p class="muted small">🧠 Mỗi từ bạn lật thẻ sẽ tự vào <b>lịch ôn ngắt quãng</b>. Thấy thẻ “Hôm nay cần ôn” thì dành 2–3 phút ôn để nhớ lâu.</p>
       <p class="muted small">💡 Mẹo: bấm 🐢 để nghe chậm. Lúc đầu cứ để hiện ${L.id === 'zh' ? 'pinyin' : 'phiên âm'}; khi đã quen thì tắt đi trong ⚙️ để luyện đọc chữ thật.</p>
       <p class="muted small">🔄 Đổi giữa tiếng Trung và tiếng Hàn bằng nút cờ ở trên cùng. Tiến độ hai thứ tiếng được lưu riêng.</p>
     </section>`;
@@ -409,14 +445,14 @@
           </div>
         </div>${list()}`;
       $('#card').onclick = () => { flipped = !flipped; $('#card').classList.toggle('flipped', flipped); };
-      $('#no').onclick = () => { S.known[wkey(w)] = false; delete S.half[wkey(w)]; save(); i++; flipped = false; draw(); };
+      $('#no').onclick = () => { S.known[wkey(w)] = false; delete S.half[wkey(w)]; srsForgot(wkey(w)); save(); i++; flipped = false; draw(); };
       $('#half').onclick = () => {
-        S.known[wkey(w)] = false; S.half[wkey(w)] = true; save();
+        S.known[wkey(w)] = false; S.half[wkey(w)] = true; srsHalf(wkey(w)); save();
         if (!again.has(w.w)) { again.add(w.w); words = words.concat([w]); toast('🤔 Thẻ này sẽ hiện lại một lần cuối lượt', 1800); }
         i++; flipped = false; draw();
       };
       $('#yes').onclick = () => {
-        delete S.half[wkey(w)];
+        delete S.half[wkey(w)]; srsAdd(wkey(w));
         if (!isKnown(w)) { S.known[wkey(w)] = true; addXP(1); } else save();
         i++; flipped = false; draw();
       };
@@ -497,6 +533,22 @@
           else { lock(); answered(false, '❌ Chưa đúng. ' + tail); }
         };
         const lock = () => { inp.disabled = true; $('#chk', body).disabled = true; $('#hintB', body).disabled = true; };
+        $('#chk', body).onclick = check;
+        inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (inp.disabled) nextBtn.click(); else check(); } };
+      } else if (q.type === 'num') {
+        body.innerHTML = `<input class="text-in num-in" id="tin" inputmode="numeric" autocomplete="off" placeholder="Gõ số bằng chữ số, ví dụ 25">
+          <div class="row center"><button class="btn primary" id="chk">Kiểm tra</button></div>`;
+        const inp = $('#tin', body); setTimeout(() => inp.focus(), 50);
+        let tries = 0;
+        const check = () => {
+          const v = inp.value.replace(/\D/g, ''); if (!v) return inp.focus();
+          const ok = v === String(q.answer);
+          const tail = `<div>Đáp án: <b>${q.answerShow || q.answer}</b> = <b class="cjk">${esc(q.native)}</b> <button class="mini" data-say="${esc(q.say || q.native)}">🔊</button></div><div class="small">${esc(q.phon)}</div>`;
+          if (!ok && tries === 0) { tries++; fb.className = 'feedback bad'; fb.innerHTML = '❌ Chưa đúng, nghe lại và thử lần nữa nhé.'; inp.select(); if (q.audio) speak(q.audio, { slow: true }); return; }
+          inp.disabled = true; $('#chk', body).disabled = true;
+          answered(ok, (ok ? '🎉 Chính xác! ' : '❌ Chưa đúng. ') + tail);
+          if (!q.audio) speak(q.say || q.native);
+        };
         $('#chk', body).onclick = check;
         inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (inp.disabled) nextBtn.click(); else check(); } };
       } else if (q.type === 'order') {
@@ -1063,6 +1115,343 @@
       const c = g[Math.floor(Math.random() * g.length)];
       return { type: 'mcq', prompt: 'Nghe và chọn chữ đúng', audio: c, cjk: true, options: shuffle(g), correct: c };
     }), pct => { const bb = bp(); bb.quiz = Math.max(bb.quiz || 0, pct); save(); if (pct >= 0.7) addXP(10, '🔤 Đọc được Hangul rồi!'); }, '🎯 Nghe và chọn chữ');
+  }
+
+  // ---------------- 🧠 Ôn tập ngắt quãng (SRS) ----------------
+  // Mỗi từ có lịch ôn riêng: nhớ được thì lần sau ôn cách xa hơn (1 → 3 → 7 → 21 → 60 → 120 ngày), quên thì ôn lại ngày mai.
+  const SRS_DAYS = [1, 3, 7, 21, 60, 120];
+  const SRS_MAX = 20; // tối đa số từ mỗi lượt ôn
+  const dayAfter = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+  const fmtDay = iso => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
+  const inDays = n => n <= 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : n < 30 ? `${n} ngày` : n < 365 ? `${Math.round(n / 30)} tháng` : 'hơn 1 năm';
+  const WIDX = {};
+  function wordIndex() { // khóa "zh:你好" → { w, t } của ngôn ngữ đang học
+    if (WIDX[L.id]) return WIDX[L.id];
+    const m = {};
+    L.topics.forEach(t => t.vocab.forEach(w => { const k = wkey(w); if (!m[k]) m[k] = { w, t }; }));
+    return (WIDX[L.id] = m);
+  }
+  // Từ đã thuộc / mang máng từ trước khi có tính năng này: rải đều vào 7 ngày tới để không bị dồn.
+  function srsMigrate() {
+    const W = wordIndex(); let i = 0;
+    Object.keys(W).forEach(k => {
+      if ((S.known[k] || S.half[k]) && !S.srs[k]) { S.srs[k] = { due: dayAfter(i % 7), step: 0, lapses: 0 }; i++; }
+    });
+    return i;
+  }
+  function srsAdd(k) { if (!S.srs[k]) S.srs[k] = { due: dayAfter(1), step: 0, lapses: 0 }; }
+  function srsHalf(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? r.lapses || 0 : 0 }; }
+  function srsForgot(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? (r.lapses || 0) + 1 : 0 }; }
+  const srsNextStep = (r, g) => g === 0 ? 0 : Math.min(SRS_DAYS.length - 1, (r.step || 0) + g);
+  function srsRate(k, g) {
+    const r = S.srs[k] || { step: 0, lapses: 0 }, step = srsNextStep(r, g);
+    S.srs[k] = { due: dayAfter(g === 0 ? 1 : SRS_DAYS[step]), step, lapses: (r.lapses || 0) + (g === 0 ? 1 : 0) };
+  }
+  const srsKeys = () => { const W = wordIndex(); return Object.keys(S.srs).filter(k => W[k]); };
+  function srsDue() {
+    const today = ymd(new Date());
+    return srsKeys().filter(k => S.srs[k].due <= today)
+      .sort((a, b) => S.srs[a].due.localeCompare(S.srs[b].due) || (S.srs[b].lapses || 0) - (S.srs[a].lapses || 0));
+  }
+  function srsNextDate() { const today = ymd(new Date()); return srsKeys().map(k => S.srs[k].due).filter(d => d > today).sort()[0] || null; }
+  function srsHomeCard() {
+    if (srsMigrate()) save();
+    const total = srsKeys().length;
+    if (!total) return '';
+    const due = srsDue().length;
+    if (!due) {
+      const nx = srsNextDate();
+      return `<section class="card srs-card done"><div class="srs-ic">🧠</div>
+        <div class="srs-txt"><b>Hôm nay đã ôn xong! 🎉</b><div class="muted small">${total} từ đang trong lịch ôn${nx ? ` · Lần ôn tới: ${fmtDay(nx)}` : ''}</div></div></section>`;
+    }
+    return `<a class="card srs-card" href="${href('srs')}"><div class="srs-ic">🧠</div>
+      <div class="srs-txt"><b>Hôm nay cần ôn: ${due} từ</b><div class="muted small">Ôn đúng lúc sắp quên giúp nhớ lâu hơn. Mất khoảng ${Math.max(1, Math.round(Math.min(due, SRS_MAX) * 8 / 60))} phút.</div></div>
+      <span class="btn primary small">Ôn ngay →</span></a>`;
+  }
+  function renderSrs() {
+    if (srsMigrate()) save();
+    const head = `<a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🧠</span><div><h1>Ôn tập hôm nay</h1><div class="muted">${L.flag} Nhìn chữ, nhớ nghĩa rồi bấm “Hiện nghĩa” để kiểm tra.</div></div></div>`;
+    const queue = srsDue().slice(0, SRS_MAX);
+    if (!queue.length) {
+      const nx = srsNextDate();
+      app.innerHTML = head + `<div class="card center">
+        <div class="big-emoji">🎉</div><h2>Hôm nay không còn từ nào cần ôn</h2>
+        <p class="muted">${nx ? `Lần ôn tới: <b>${fmtDay(nx)}</b>.` : 'Hãy học từ mới ở phần 📚 Từ vựng. Từ nào bạn đã lật thẻ sẽ tự vào lịch ôn.'}</p>
+        <div class="row center"><a class="btn" href="${href('review')}">⚡ Ôn tập nhanh</a><a class="btn primary" href="#/${L.id}">🏠 Trang chủ</a></div></div>`;
+      return;
+    }
+    const W = wordIndex(), firstTry = new Set(queue), requeued = new Set();
+    let i = 0, shown = false, good = 0, again = 0;
+    const left = srsDue().length - queue.length;
+    function draw() {
+      if (i >= queue.length) return finish();
+      const k = queue[i], { w, t } = W[k], r = S.srs[k] || { step: 0 };
+      const retry = requeued.has(k);
+      const lbl = g => inDays(g === 0 || retry ? 1 : SRS_DAYS[srsNextStep(r, g)]);
+      app.innerHTML = head + `<div class="card srs-box">
+        <div class="q-top"><span class="muted small">${i + 1}/${queue.length}</span><div class="bar thin"><i style="width:${i / queue.length * 100}%"></i></div></div>
+        <div class="srs-word cjk">${esc(w.w)}</div>
+        ${S.settings.phon || shown ? phonHTML(w.p, 'ipa center') : ''}
+        <div class="muted small center">${t.icon} ${esc(t.name)}${S.half[k] ? ' · 🤔 đang nhớ mang máng' : (r.lapses || 0) >= 2 ? ' · <span class="srs-hard">từ hay quên</span>' : ''}</div>
+        <div class="row center">${sayBtns(w.w)}</div>
+        ${shown ? `<div class="srs-mean">${esc(w.vi)}</div>
+          <p class="muted small center">Bạn nhớ từ này thế nào?</p>
+          <div class="srs-grade">
+            <button class="btn warn" data-g="0">😕 Quên<small>${lbl(0)}</small></button>
+            <button class="btn good" data-g="1">🙂 Nhớ<small>${lbl(1)}</small></button>
+            <button class="btn" data-g="2">😎 Dễ<small>${lbl(2)}</small></button>
+          </div>`
+        : `<div class="row center"><button class="btn primary" id="srsShow">👀 Hiện nghĩa</button></div>`}
+      </div>`;
+      if (!shown) { $('#srsShow').onclick = () => { shown = true; draw(); }; speak(w.w); return; }
+      $$('[data-g]').forEach(b => b.onclick = () => {
+        const g = +b.dataset.g;
+        if (g === 0 || !retry) srsRate(k, g);
+        if (g > 0 && !retry && !S.known[k]) { S.known[k] = true; delete S.half[k]; } // nhớ được khi ôn → tính là đã thuộc
+        if (g === 0) {
+          again++;
+          if (!requeued.has(k)) { requeued.add(k); queue.push(k); } // gặp lại 1 lần cuối lượt
+          save();
+        } else if (firstTry.has(k)) { good++; addXP(1); } else save();
+        firstTry.delete(k);
+        i++; shown = false; draw();
+      });
+    }
+    function finish() {
+      addXP(5, '🧠 Ôn tập xong!');
+      const nx = srsNextDate();
+      app.innerHTML = head + `<div class="card center">
+        <div class="big-emoji">🧠✨</div><h2>Xong lượt ôn hôm nay!</h2>
+        <p>Nhớ ngay: <b>${good}</b> từ · Cần ôn lại: <b>${again}</b> lần</p>
+        <p class="muted small">${left > 0 ? `Còn ${left} từ đến hạn — bấm “Ôn tiếp” nếu bạn còn sức.` : nx ? `Lần ôn tới: ${fmtDay(nx)}. Những từ bạn quên sẽ quay lại vào ngày mai.` : ''}</p>
+        <div class="row center">${left > 0 ? '<button class="btn" id="srsMore">🔁 Ôn tiếp</button>' : ''}<a class="btn primary" href="#/${L.id}">🏠 Trang chủ</a></div></div>`;
+      const m = $('#srsMore'); if (m) m.onclick = renderSrs;
+    }
+    draw();
+  }
+
+  // ---------------- 🔎 Sổ tay tra câu ----------------
+  // Gõ tiếng Việt có dấu hay không dấu, gõ pinyin/phiên âm, hoặc gõ thẳng chữ Hán/Hangul đều tìm được.
+  const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd')
+    .replace(/[-'’]/g, '').replace(/[^a-z0-9\u1100-\u11ff\u3130-\u318f\u3400-\u9fff\uac00-\ud7af]+/g, ' ').trim();
+  const PB = {};
+  function pbIndex() {
+    if (PB[L.id]) return PB[L.id];
+    const seen = new Set(), out = [];
+    const add = (kind, t, x) => {
+      const nat = disp(x.w), k = clean(nat); if (seen.has(k)) return; seen.add(k);
+      out.push({ kind, t, w: x.w, nat, p: x.p, vi: x.vi, f: fold(x.vi + ' ' + x.p + ' ' + nat), fv: fold(x.vi), fp: fold(x.p), raw: (x.vi + ' ' + x.p).toLowerCase().normalize('NFC') });
+    };
+    L.topics.forEach(t => t.phrases.forEach(x => add('phrase', t, x)));
+    L.topics.forEach(t => t.dialogue.forEach(x => add('line', t, x)));
+    L.topics.forEach(t => t.vocab.forEach(x => add('word', t, x)));
+    return (PB[L.id] = out);
+  }
+  const PB_SUGGEST = ['bao nhiêu tiền', 'nhà vệ sinh', 'không hiểu', 'nói chậm', 'giúp', 'đau', 'bác sĩ', 'lạc đường', 'phòng', 'tính tiền', 'đắt', 'cay', 'hộ chiếu', 'wifi', 'cảm ơn', 'xin lỗi'];
+  function pbSearch(q, topic) {
+    const all = pbIndex(), fq = fold(q), words = fq.split(' ').filter(Boolean);
+    if (!words.length && !topic) return [];
+    const res = all.filter(x => (!topic || x.t.id === topic) && words.every(w => x.f.includes(w)));
+    // Gõ có dấu ("đau") thì câu đúng dấu xếp trước câu chỉ giống khi bỏ dấu ("đâu")
+    const raw = q.toLowerCase().normalize('NFC').split(/\s+/).filter(Boolean);
+    const exact = x => raw.every(w => x.raw.includes(w) || x.nat.includes(w));
+    const rank = { phrase: 0, line: 1, word: 2 };
+    const score = x => (exact(x) ? 0 : 20) + (fq && (x.fv.includes(fq) || x.fp.includes(fq)) ? 0 : 10) + rank[x.kind] * 3 + x.nat.length / 100;
+    return res.map(x => [score(x), x]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+  }
+  function renderPhrasebook() {
+    const topics = tripTopics().concat(L.topics.filter(t => t.group !== 'trip'));
+    const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch (e) { return ''; } };
+    let q = ss('pbQ_' + L.id), topic = ss('pbT_' + L.id);
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🔎</span><div><h1>Sổ tay tra câu</h1><div class="muted">${L.flag} Gõ tiếng Việt (có dấu hay không dấu đều được), ${L.id === 'zh' ? 'pinyin hoặc chữ Hán' : 'phiên âm hoặc chữ Hàn'}.</div></div></div>
+      <div class="pb-search card">
+        <input id="pbQ" type="search" placeholder="Ví dụ: bao nhiêu tiền, nhà vệ sinh, đau bụng…" autocomplete="off" enterkeyhint="search" value="${esc(q)}">
+        <button class="pb-clear" id="pbClear" aria-label="Xóa" title="Xóa"${q ? '' : ' hidden'}>✕</button>
+      </div>
+      <div class="pb-topics">${topics.map(t => `<button class="chip pb-topic${topic === t.id ? ' on' : ''}" data-t="${t.id}">${t.icon} ${esc(t.name)}</button>`).join('')}</div>
+      <div id="pbRes"></div>
+      <p class="muted small center pb-off">📴 Trang này dùng được cả khi không có mạng (sau khi đã mở web một lần). Bấm 🔍 để phóng to chữ, giơ cho người bản xứ đọc.</p>`;
+    const inp = $('#pbQ');
+    function show() {
+      ss('pbQ_' + L.id, q); ss('pbT_' + L.id, topic);
+      $('#pbClear').hidden = !q;
+      $$('.pb-topic').forEach(b => b.classList.toggle('on', b.dataset.t === topic));
+      const box = $('#pbRes');
+      if (!q.trim() && !topic) {
+        box.innerHTML = `<div class="card"><div class="label">💡 Thử tìm</div><div class="pb-sug">${PB_SUGGEST.map(s => `<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+          <p class="muted small">Hoặc chọn một chủ đề ở trên để xem tất cả câu hay dùng.</p></div>`;
+        $$('[data-q]', box).forEach(b => b.onclick = () => { q = b.dataset.q; inp.value = q; show(); });
+        return;
+      }
+      const res = pbSearch(q, topic).slice(0, 80);
+      if (!res.length) {
+        box.innerHTML = `<div class="card center"><p>Chưa có câu nào khớp với “${esc(q)}”.</p><p class="muted small">Thử từ khóa ngắn hơn, ví dụ “đau”, “tiền”, “phòng”, “xe”.</p></div>`;
+        return;
+      }
+      const kindName = { phrase: 'Câu', line: 'Hội thoại', word: 'Từ' };
+      box.innerHTML = `<p class="muted small">${res.length} kết quả</p>` + res.map((x, k) => `
+        <div class="pb-item ${x.kind}">
+          <div class="pb-en cjk">${esc(x.nat)}</div>
+          ${S.settings.phon ? phonHTML(x.p, 'pb-ph') : ''}
+          <div class="pb-vi">${esc(x.vi)}</div>
+          <div class="pb-foot">
+            <div class="pb-meta">${kindName[x.kind]} · ${x.t.icon} ${esc(x.t.name)}</div>
+            <div class="pb-act">
+              <button class="btn round" data-say="${esc(x.w)}" title="Nghe">🔊</button>
+              <button class="btn round" data-say="${esc(x.w)}" data-slow="1" title="Nghe chậm">🐢</button>
+              <button class="btn round" data-big="${k}" title="Phóng to cho người bản xứ xem">🔍</button>
+            </div>
+          </div>
+        </div>`).join('');
+      $$('[data-big]', box).forEach(b => b.onclick = () => showBig(res[+b.dataset.big]));
+    }
+    let tm;
+    inp.oninput = () => { q = inp.value; clearTimeout(tm); tm = setTimeout(show, 120); };
+    $('#pbClear').onclick = () => { q = ''; inp.value = ''; show(); inp.focus(); };
+    $$('.pb-topic').forEach(b => b.onclick = () => { topic = topic === b.dataset.t ? '' : b.dataset.t; show(); });
+    show();
+    if (!q && matchMedia('(hover: hover)').matches) inp.focus();
+  }
+  // Màn hình chữ to để giơ cho người bản xứ đọc
+  function showBig(x) {
+    const ov = document.createElement('div');
+    ov.className = 'big-view';
+    ov.innerHTML = `<button class="sheet-x big-x" aria-label="Đóng">✕</button>
+      <div class="big-en cjk">${esc(x.nat)}</div>
+      <div class="big-ph">${esc(x.p)}</div>
+      <div class="big-vi">${esc(x.vi)}</div>
+      <div class="row center"><button class="btn round big" data-say="${esc(x.w)}">🔊</button><button class="btn round" data-say="${esc(x.w)}" data-slow="1">🐢</button></div>
+      <p class="muted small">Chạm ra ngoài hoặc ✕ để đóng</p>`;
+    const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); window.removeEventListener('hashchange', close); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    ov.onclick = e => { if (!e.target.closest('[data-say]')) close(); };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('hashchange', close);
+    document.body.appendChild(ov);
+  }
+
+  // ---------------- 🔢 Luyện nghe số & giá tiền ----------------
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const grp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const NUM_MODES = {
+    zh: [
+      { id: 'n100', ic: '🔢', name: 'Số 0–100', sub: 'Nghe và gõ số' },
+      { id: 'price', ic: '💴', name: 'Giá tiền', sub: 'Nghe “… 块” khi mua bán' },
+      { id: 'big', ic: '🧮', name: 'Số lớn', sub: '百 · 千 · 万' },
+      { id: 'read', ic: '👀', name: 'Đọc số', sub: 'Nhìn chữ Hán, gõ số' },
+      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 1 đọc là yāo' }
+    ],
+    ko: [
+      { id: 'n100', ic: '🔢', name: 'Số 0–100', sub: 'Số Hán-Hàn: 일, 이, 삼…' },
+      { id: 'native', ic: '🖐️', name: 'Số thuần Hàn', sub: '하나, 둘, 셋… (1–99)' },
+      { id: 'price', ic: '💴', name: 'Giá tiền', sub: 'Nghe “… 원” khi mua bán' },
+      { id: 'read', ic: '👀', name: 'Đọc số', sub: 'Nhìn chữ Hàn, gõ số' },
+      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 0 đọc là 공' }
+    ]
+  };
+  function numQ(mode) {
+    const zh = L.id === 'zh';
+    const make = (n, native, extra = {}) => ({ type: 'num', prompt: '🎧 Nghe và gõ số bạn nghe được', audio: native, native, say: native, answer: n, phon: zh ? pyNum(native) : roKo(native), ...extra });
+    if (mode === 'n100') { const n = rnd(0, 100); return make(n, zh ? numZh(n) : numKo(n)); }
+    if (mode === 'native') { const n = rnd(1, 99); return make(n, nativeKo(n), { prompt: '🎧 Nghe số thuần Hàn và gõ số' }); }
+    if (mode === 'price') {
+      if (zh) { const n = Math.random() < 0.7 ? rnd(1, 100) : rnd(10, 99) * 10 + (Math.random() < 0.5 ? 0 : rnd(1, 9)); return make(n, priceZh(n), { prompt: '🎧 Món này giá bao nhiêu tệ (块)?', answerShow: n + ' tệ' }); }
+      const n = rnd(5, 999) * 100; return make(n, numKo(n) + ' 원', { prompt: '🎧 Món này giá bao nhiêu won (원)?', answerShow: grp(n) + ' won' });
+    }
+    if (mode === 'big') { const n = [rnd(100, 999), rnd(100, 999) * 10, rnd(100, 999) * 100][rnd(0, 2)]; return make(n, numZh(n), { answerShow: grp(n) }); }
+    if (mode === 'read') {
+      const n = [rnd(0, 99), rnd(100, 999), rnd(10, 999) * 10, rnd(10, 999) * 100][rnd(0, 3)];
+      const native = zh ? numZh(n) : numKo(n);
+      return { type: 'num', prompt: '👀 Số này là bao nhiêu?', text: native, textCjk: true, native, say: native, answer: n, answerShow: grp(n), phon: zh ? pyNum(native) : roKo(native) };
+    }
+    // phone
+    const D = zh ? '零幺二三四五六七八九' : ['공', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    const digits = zh ? '1' + rnd(3, 9) + Array.from({ length: 9 }, () => rnd(0, 9)).join('') : '010' + Array.from({ length: 8 }, () => rnd(0, 9)).join('');
+    const parts = [digits.slice(0, 3), digits.slice(3, 7), digits.slice(7)];
+    const native = parts.map(p => [...p].map(c => D[+c]).join('')).join(' ');
+    return { type: 'num', prompt: '🎧 Nghe và gõ số điện thoại', audio: native, native, say: native, answer: digits, answerShow: parts.join(zh ? ' ' : '-'), phon: zh ? pyNum(native) : roKo(native) };
+  }
+  function renderNumbers() {
+    const zh = L.id === 'zh', modes = NUM_MODES[L.id];
+    let mode = modes[0].id;
+    const base = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000, 10000];
+    const tile = n => { const nat = zh ? numZh(n) : numKo(n); return `<button class="abc-tile" data-say="${esc(nat)}"><div class="abc-L">${grp(n)}</div><div class="abc-ex cjk">${esc(nat)}</div><div class="abc-ipa">${esc(zh ? pyNum(nat) : roKo(nat))}</div></button>`; };
+    const ntile = n => `<button class="abc-tile" data-say="${esc(nativeKo(n))}"><div class="abc-L">${n}</div><div class="abc-ex cjk">${esc(nativeKo(n))}</div><div class="abc-ipa">${esc(roKo(nativeKo(n)))}</div></button>`;
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🔢</span><div><h1>Luyện nghe số & giá tiền</h1><div class="muted">${L.flag} Nghe người bán nói giá, đọc số điện thoại, số phòng… không còn bối rối!</div></div></div>
+      <details class="card num-ref">
+        <summary><b>📋 Bảng số cơ bản</b> <span class="muted small">(chạm để mở · chạm từng ô để nghe)</span></summary>
+        <div class="abc-grid" style="margin-top:12px">${base.map(tile).join('')}</div>
+        ${zh ? `<ul class="g-points">
+          <li>Số 11–99 ghép như tiếng Việt: <b class="cjk">十一</b> = mười một, <b class="cjk">三十五</b> = ba mươi lăm.</li>
+          <li>Số có số 0 ở giữa thêm <b class="cjk">零</b>: 105 = <b class="cjk">一百零五</b>. Trong số lớn, 10 đọc là <b class="cjk">一十</b>: 110 = <b class="cjk">一百一十</b>.</li>
+          <li>Tiếng Trung đếm theo <b>vạn</b>: 10.000 = <b class="cjk">一万</b>, 50.000 = <b class="cjk">五万</b>.</li>
+          <li>Khi nói số lượng/tiền, 2 thường là <b class="cjk">两</b> (liǎng): <b class="cjk">两块</b> = 2 tệ, <b class="cjk">两百</b> = 200.</li>
+          <li>Đọc số điện thoại, số phòng: đọc từng chữ số, số 1 đọc là <b class="cjk">幺</b> (yāo) cho khỏi nhầm với 7.</li></ul>`
+        : `<ul class="g-points">
+          <li>Tiếng Hàn có <b>2 hệ số</b>: <b>Hán-Hàn</b> (일, 이, 삼…) dùng cho tiền, số điện thoại, ngày tháng, phút; <b>thuần Hàn</b> (하나, 둘, 셋…) dùng đếm đồ vật, tuổi, giờ.</li>
+          <li>10, 100, 1000, 10.000 không cần “một” phía trước: <b class="cjk">십, 백, 천, 만</b>. 15.000 = <b class="cjk">만 오천</b>.</li>
+          <li>Tiếng Hàn đếm theo <b>vạn</b> (만): 50.000 = <b class="cjk">오만</b>, 120.000 = <b class="cjk">십이만</b>.</li>
+          <li>Số điện thoại đọc từng chữ số, số 0 đọc là <b class="cjk">공</b>: 010 = <b class="cjk">공일공</b>.</li></ul>
+          <h3>🖐️ Số thuần Hàn</h3><div class="abc-grid">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30].map(ntile).join('')}</div>
+          <p class="muted small">Trước danh từ, 하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네, 스물 → 스무: <b class="cjk">한 개</b> (1 cái), <b class="cjk">두 명</b> (2 người).</p>`}
+      </details>
+      <div class="rv-modes num-modes">${modes.map(m => `<button class="rv-mode${m.id === mode ? ' on' : ''}" data-m="${m.id}"><span class="rv-ic">${m.ic}</span><b>${m.name}</b><small>${m.sub}</small></button>`).join('')}</div>
+      <div class="card" id="nq"></div>`;
+    const start = () => {
+      $$('.rv-mode').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const m = modes.find(x => x.id === mode);
+      runQuiz($('#nq'), () => { const seen = new Set(), out = []; let g = 0; while (out.length < 10 && g++ < 200) { const q = numQ(mode); if (!seen.has(q.answer)) { seen.add(q.answer); out.push(q); } } return out; },
+        pct => { if (pct >= 0.8) addXP(5, '🔢 Tai nghe số tốt lắm!'); }, `${m.ic} ${m.name}`);
+    };
+    $$('.rv-mode').forEach(b => b.onclick = () => { mode = b.dataset.m; start(); });
+    start();
+  }
+
+  // ---------------- 📐 Sổ tay ngữ pháp ----------------
+  function renderGrammar() {
+    const list = L.topics.filter(t => !t.group).concat(L.topics.filter(t => t.group === 'more'), tripTopics());
+    const items = list.filter(t => (t.grammar || []).length);
+    const strip = h => fold(h.replace(/<[^>]+>/g, ' '));
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">📐</span><div><h1>Sổ tay ngữ pháp</h1><div class="muted">${L.flag} Toàn bộ ghi chú ngữ pháp của ${items.length} chủ đề – xem lại nhanh trước khi học bài mới.</div></div></div>
+      <div class="pb-search card"><input id="gQ" type="search" placeholder="Tìm mẫu câu, ví dụ: phủ định, câu hỏi, ${L.id === 'zh' ? '了, 吗, 的' : '이에요, 있어요, 주세요'}…" autocomplete="off"></div>
+      <div id="gList">${items.map(t => `
+        <section class="card gram-card" data-id="${t.id}">
+          <h3>${t.icon} ${esc(t.name)} <a class="small" href="${href('topic/' + t.id + '/read')}">Mở bài đọc →</a></h3>
+          <ul class="g-points">${t.grammar.map((g, k) => `<li data-k="${k}">${g}</li>`).join('')}</ul>
+        </section>`).join('')}</div>
+      <p class="muted center" id="gNone" hidden>Không tìm thấy ghi chú nào phù hợp.</p>`;
+    const idx = items.map(t => ({ t, lines: t.grammar.map(g => strip(g) + ' ' + fold(t.name)), raw: t.grammar.map(g => g.replace(/<[^>]+>/g, ' ')) }));
+    $('#gQ').oninput = e => {
+      const q = e.target.value.trim(), fq = fold(q), words = fq.split(' ').filter(Boolean), nat = hasNative(q);
+      let any = false;
+      idx.forEach(({ t, lines, raw }) => {
+        const sec = $(`.gram-card[data-id="${t.id}"]`);
+        let n = 0;
+        lines.forEach((l, k) => { const ok = !q || (nat ? raw[k].includes(q) : words.every(w => l.includes(w))); $(`li[data-k="${k}"]`, sec).hidden = !ok; if (ok) n++; });
+        sec.hidden = !n; if (n) any = true;
+      });
+      $('#gNone').hidden = any;
+    };
+  }
+
+  // ---------------- 🧰 Công cụ (trang chủ) ----------------
+  function toolsHTML() {
+    const due = srsDue().length;
+    const tool = (path, ic, name, sub, badge) => `<a class="topic-card tool-card" href="${href(path)}"><div class="ic">${ic}</div><div class="t">${name}${badge ? ` <span class="pill">${badge}</span>` : ''}</div><div class="s">${sub}</div></a>`;
+    return `<div class="grid">
+      ${tool('srs', '🧠', 'Ôn tập ngắt quãng', 'Ôn đúng lúc sắp quên – nhớ lâu', due ? due + ' từ' : '')}
+      ${tool('phrasebook', '🔎', 'Sổ tay tra câu', 'Tìm nhanh câu cần nói, phóng to cho người bản xứ xem')}
+      ${tool('numbers', '🔢', 'Nghe số & giá tiền', L.id === 'zh' ? 'Số đếm, giá “块”, số điện thoại' : 'Số Hán-Hàn, thuần Hàn, giá “원”')}
+      ${tool('grammar', '📐', 'Sổ tay ngữ pháp', 'Mọi ghi chú ngữ pháp ở một chỗ')}
+      ${tool('review', '⚡', 'Ôn tập nhanh', '10 câu trắc nghiệm trộn')}
+    </div>`;
   }
 
   // ---------------- Cài đặt & sao lưu ----------------

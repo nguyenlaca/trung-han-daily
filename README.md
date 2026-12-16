@@ -14,6 +14,11 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
 - 🗣️ Nói: nói theo câu mẫu, máy chấm phát âm từng chữ; nhập vai hội thoại
 - 📖 Đọc: bài đọc ngắn + ghi chú ngữ pháp + câu hỏi đọc hiểu
 - ✍️ Viết: sắp xếp câu, gõ câu (chấp nhận cả pinyin/phiên âm), **tập viết chữ Hán theo thứ tự nét** (máy chấm nét) và tô chữ Hangul
+- 🧰 Công cụ luyện tập:
+  - 🧠 **Ôn tập ngắt quãng (SRS)**: từ đã lật thẻ tự vào lịch ôn 1 → 3 → 7 → 21 → 60 → 120 ngày; quên thì ôn lại ngày mai
+  - 🔎 **Sổ tay tra câu**: gõ tiếng Việt (có/không dấu), pinyin/phiên âm hoặc chữ Hán/Hàn; nghe, nghe chậm, phóng to chữ cho người bản xứ đọc
+  - 🔢 **Luyện nghe số & giá tiền**: số 0–100, giá “块”/“원”, số lớn (百·千·万), đọc số, số điện thoại; tiếng Hàn có thêm số thuần Hàn (하나, 둘…)
+  - 📐 **Sổ tay ngữ pháp**: mọi ghi chú ngữ pháp ở một chỗ, có ô tìm kiếm
 - ⚡ Ôn tập nhanh, 🔥 chuỗi ngày học, ⭐ XP, mục tiêu mỗi ngày, 💾 sao lưu/khôi phục, 📲 cài lên màn hình chính & dùng không cần mạng
 
 ## Đưa lên GitHub Pages

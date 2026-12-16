@@ -97,3 +97,21 @@ body[data-lang='ko'] .hero::after { content: '🌸'; }
   .say-en.cjk { font-size: 1.5rem; }
   #bOut { font-size: 3.2rem; }
 }
+
+/* ---------- v4: Ôn tập SRS, Sổ tay tra câu, Luyện số, Ngữ pháp ---------- */
+.srs-word.cjk { font-size: 3rem; }
+.pb-en.cjk { font-size: 1.3rem; }
+.pb-ph { color: var(--primary-2, #b07a43); font-size: .9rem; margin: 2px 0; }
+.big-en.cjk { font-size: clamp(2.4rem, 12vw, 5rem); }
+.big-ph { font-size: 1.2rem; color: var(--primary); margin-top: 10px; }
+.tool-card { background: linear-gradient(180deg, var(--card) 70%, #f5e8d5); }
+.tool-card .t .pill { font-size: .7rem; padding: 1px 8px; margin-left: 2px; }
+.num-in { font-size: 1.6rem; text-align: center; letter-spacing: .06em; max-width: 320px; display: block; margin: 0 auto 6px; }
+.num-ref summary { cursor: pointer; list-style: none; }
+.num-ref summary::-webkit-details-marker { display: none; }
+.num-ref summary::before { content: '▸ '; color: var(--primary); }
+.num-ref[open] summary::before { content: '▾ '; }
+.num-ref h3 { margin-top: 18px; }
+.gram-card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.gram-card h3 a { font-weight: 600; color: var(--primary); text-decoration: none; }
+a.icon-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
