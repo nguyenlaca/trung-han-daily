@@ -59,7 +59,8 @@
   // Giá tiền tiếng Trung: 2 块 = 两块, 200 = 两百…
   const priceZh = n => (n === 2 ? '两' : numZh(n).replace(/^二(?=[百千万])/, '两')) + '块';
   const PY_NUM = { 零: 'líng', 一: 'yī', 二: 'èr', 两: 'liǎng', 三: 'sān', 四: 'sì', 五: 'wǔ', 六: 'liù', 七: 'qī', 八: 'bā', 九: 'jiǔ', 十: 'shí', 百: 'bǎi', 千: 'qiān', 万: 'wàn', 幺: 'yāo' };
-  const pyNum = s => [...s].map(c => c === '块' ? ' kuài' : c === ' ' ? ' ' : PY_NUM[c] || c).join('');
+  const PY_UNIT = { 块: 'kuài', 点: 'diǎn', 分: 'fēn', 半: 'bàn', 月: 'yuè', 号: 'hào' };
+  const pyNum = s => [...s].map(c => PY_UNIT[c] ? ` ${PY_UNIT[c]} ` : PY_NUM[c] || c).join('').replace(/\s+/g, ' ').trim();
   // Số Hán-Hàn (일, 이, 삼…): 10 = 십, 100 = 백, 15 000 = 만 오천
   function numKo(n) {
     const d = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
@@ -74,20 +75,24 @@
   const KO_TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
   const KO_ONES = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
   const nativeKo = n => KO_TENS[Math.floor(n / 10)] + KO_ONES[n % 10];
-  const RO_KO = { 영: 'yeong', 일: 'il', 이: 'i', 삼: 'sam', 사: 'sa', 오: 'o', 육: 'yuk', 칠: 'chil', 팔: 'pal', 구: 'gu', 십: 'sip', 백: 'baek', 천: 'cheon', 만: 'man', 원: 'won', 공: 'gong',
+  const RO_KO = { 영: 'yeong', 일: 'il', 이: 'i', 삼: 'sam', 사: 'sa', 오: 'o', 육: 'yuk', 칠: 'chil', 팔: 'pal', 구: 'gu', 십: 'sip', 백: 'baek', 천: 'cheon', 만: 'man', 원: 'won', 공: 'gong', 시: 'si', 분: 'bun', 반: 'ban', 월: 'wol', 유: 'yu', 한: 'han', 두: 'du', 세: 'se', 네: 'ne',
     하: 'ha', 나: 'na', 둘: 'dul', 셋: 'set', 넷: 'net', 다: 'da', 섯: 'seot', 여: 'yeo', 곱: 'gop', 덟: 'deol', 아: 'a', 홉: 'hop', 열: 'yeol', 스: 'seu', 물: 'mul', 서: 'seo', 른: 'reun', 마: 'ma', 흔: 'heun', 쉰: 'swin', 예: 'ye', 순: 'sun' };
+  const KO_HOUR = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+  const monthKo = m => m === 6 ? '유월' : m === 10 ? '시월' : numKo(m) + '월';
   const roKo = s => s.split(' ').map(w => [...w].map(c => RO_KO[c] || c).join('-')).join(' ');
 
   // ---------------- Lưu tiến độ ----------------
   const KEY = 'trungHanDaily.v1';
-  const fresh = () => ({ xp: 0, streak: 0, lastStudy: null, today: { date: null, xp: 0 }, goal: 50, lang: 'zh', topics: {}, known: {}, half: {}, basics: {}, srs: {}, settings: { rate: 0.85, voice: {}, phon: true } });
+  const fresh = () => ({ xp: 0, streak: 0, lastStudy: null, today: { date: null, xp: 0 }, goal: 50, lang: 'zh', topics: {}, known: {}, half: {}, basics: {}, srs: {}, days: {}, badges: {}, bestStreak: 0, settings: { rate: 0.85, voice: {}, phon: true } });
   function normalizeState(d) {
     const out = Object.assign(fresh(), d || {});
     out.settings = Object.assign(fresh().settings, (d && d.settings) || {});
     out.settings.voice = Object.assign({}, out.settings.voice);
     out.today = Object.assign({ date: null, xp: 0 }, out.today || {});
-    ['topics', 'known', 'half', 'basics', 'srs'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
+    ['topics', 'known', 'half', 'basics', 'srs', 'days', 'badges'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
     if (!LANGS[out.lang]) out.lang = CODES[0];
+    if (out.today.date && out.today.xp && !out.days[out.today.date]) out.days[out.today.date] = out.today.xp; // dữ liệu cũ
+    out.bestStreak = Math.max(out.bestStreak || 0, out.streak || 0);
     return out;
   }
   let S = (() => { try { return normalizeState(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return fresh(); } })();
@@ -117,7 +122,10 @@
       S.streak = S.lastStudy === ymd(y) ? S.streak + 1 : 1;
       S.lastStudy = t;
     }
-    S.xp += n; S.today.xp += n; save(); updateHeader();
+    S.xp += n; S.today.xp += n; S.days[t] = S.today.xp;
+    S.bestStreak = Math.max(S.bestStreak || 0, S.streak);
+    const ks = Object.keys(S.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(k => delete S.days[k]);
+    save(); updateHeader(); checkBadges();
     if (before < S.goal && S.today.xp >= S.goal) toast('🎯 Hoàn thành mục tiêu hôm nay! Giỏi lắm!', 3000);
     else toast(msg ? `${msg} +${n} XP` : `+${n} XP`);
   }
@@ -267,6 +275,8 @@
     else if (h[0] === 'phrasebook') renderPhrasebook();
     else if (h[0] === 'numbers') renderNumbers();
     else if (h[0] === 'grammar') renderGrammar();
+    else if (h[0] === 'stats') renderStats();
+    else if (h[0] === 'words') renderWords();
     else renderHome();
     window.scrollTo(0, 0);
   }
@@ -296,9 +306,11 @@
   const TRIP_ORDER = ['airport', 'transport', 'taxi', 'hotel', 'money', 'travel', 'trouble'];
   const tripTopics = () => L.topics.filter(t => t.group === 'trip')
     .sort((a, b) => (TRIP_ORDER.indexOf(a.id) + 1 || 99) - (TRIP_ORDER.indexOf(b.id) + 1 || 99));
+  // Thứ tự hiển thị giống trang chủ: cơ bản → du lịch → cuộc sống → bạn bè
+  const orderedTopics = () => L.topics.filter(t => !t.group).concat(tripTopics(), L.topics.filter(t => t.group === 'more'), L.topics.filter(t => t.group === 'social'));
   function renderHome() {
     if (srsMigrate()) save();
-    const next = L.topics.find(t => topicPct(t.id) < 1) || L.topics[0];
+    const next = orderedTopics().find(t => topicPct(t.id) < 1) || L.topics[0];
     const startBasics = !bp().visited;
     const tip = dailyPhrase();
     const goalPct = Math.min(100, todayXP() / S.goal * 100);
@@ -353,7 +365,10 @@
     <h2 class="section-title">🧳 Cuộc sống hằng ngày</h2>
     <div class="grid">${L.topics.filter(t => t.group === 'more').map(topicCard).join('')}</div>
 
-    <h2 class="section-title">🧰 Công cụ luyện tập <span class="pill">Mới</span></h2>
+    <h2 class="section-title">💞 Bạn bè & Cảm xúc <span class="pill">Mới</span></h2>
+    <div class="grid">${L.topics.filter(t => t.group === 'social').map(topicCard).join('')}</div>
+
+    <h2 class="section-title">🧰 Công cụ luyện tập</h2>
     ${toolsHTML()}
 
     <section class="card howto" style="margin-top:22px">
@@ -407,7 +422,7 @@
   const nextSkillLink = (t, sk) => {
     const i = SKILLS.findIndex(s => s.id === sk), n = SKILLS[i + 1];
     if (n) return `<a class="btn primary" href="${href('topic/' + t.id + '/' + n.id)}">Tiếp: ${n.icon} ${n.name} →</a>`;
-    const nt = L.topics[L.topics.indexOf(t) + 1];
+    const ord = orderedTopics(), nt = ord[ord.indexOf(t) + 1];
     return nt ? `<a class="btn primary" href="${href('topic/' + nt.id)}">Chủ đề tiếp: ${nt.icon} ${esc(nt.name)} →</a>` : `<a class="btn primary" href="#/${L.id}">🏠 Về trang chủ</a>`;
   };
 
@@ -443,6 +458,7 @@
             <button class="btn half" id="half">🤔 Mang máng<small>xem lại cuối lượt</small></button>
             <button class="btn good" id="yes">✅ Đã thuộc<small>nhớ rồi</small></button>
           </div>
+          ${kbdTip('Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> chấm thẻ')}
         </div>${list()}`;
       $('#card').onclick = () => { flipped = !flipped; $('#card').classList.toggle('flipped', flipped); };
       $('#no').onclick = () => { S.known[wkey(w)] = false; delete S.half[wkey(w)]; srsForgot(wkey(w)); save(); i++; flipped = false; draw(); };
@@ -526,7 +542,7 @@
           const native = hasNative(v);
           const a = native ? clean(v) : plain(v), b = native ? clean(disp(q.answer)) : plain(q.phon);
           const s = sim(a, b);
-          const tail = `<div>Đáp án: <b class="cjk">${esc(disp(q.answer))}</b> <button class="mini" data-say="${esc(q.answer)}">🔊</button></div><div class="small">${esc(q.phon)}</div>`;
+          const tail = `<div>Đáp án: <b class="cjk">${esc(disp(q.answer))}</b> <button class="mini" data-say="${esc(q.answer)}">🔊</button></div><div class="small">${esc(q.phon)}</div>${q.after ? `<div class="small">= ${esc(q.after)}</div>` : ''}`;
           if (s === 1) { lock(); answered(true, '🎉 Chính xác! ' + tail); speak(q.answer); }
           else if (s >= 0.85) { lock(); answered(true, '👌 Gần đúng – chú ý chính tả nhé. ' + tail, 'near'); }
           else if (tries === 0) { tries++; fb.className = 'feedback bad'; fb.innerHTML = '❌ Chưa đúng, thử lại một lần nữa (có thể bấm 💡 Gợi ý).'; inp.select(); }
@@ -536,13 +552,19 @@
         $('#chk', body).onclick = check;
         inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (inp.disabled) nextBtn.click(); else check(); } };
       } else if (q.type === 'num') {
-        body.innerHTML = `<input class="text-in num-in" id="tin" inputmode="numeric" autocomplete="off" placeholder="Gõ số bằng chữ số, ví dụ 25">
+        body.innerHTML = `<input class="text-in num-in" id="tin" inputmode="${q.parts ? 'text' : 'numeric'}" autocomplete="off" placeholder="${esc(q.ph || 'Gõ số bằng chữ số, ví dụ 25')}">
           <div class="row center"><button class="btn primary" id="chk">Kiểm tra</button></div>`;
         const inp = $('#tin', body); setTimeout(() => inp.focus(), 50);
         let tries = 0;
         const check = () => {
           const v = inp.value.replace(/\D/g, ''); if (!v) return inp.focus();
-          const ok = v === String(q.answer);
+          let ok = v === String(q.answer);
+          if (q.parts) { // giờ "7:30" / ngày "15/3": so từng phần
+            let n = (inp.value.match(/\d+/g) || []).map(Number);
+            if (q.kind === 'time' && n.length === 1 && n[0] >= 100) n = [Math.floor(n[0] / 100), n[0] % 100];
+            if (q.kind === 'time' && n.length === 1) n.push(0);
+            ok = n.length === q.parts.length && n.every((x, k) => x === q.parts[k]);
+          }
           const tail = `<div>Đáp án: <b>${q.answerShow || q.answer}</b> = <b class="cjk">${esc(q.native)}</b> <button class="mini" data-say="${esc(q.say || q.native)}">🔊</button></div><div class="small">${esc(q.phon)}</div>`;
           if (!ok && tries === 0) { tries++; fb.className = 'feedback bad'; fb.innerHTML = '❌ Chưa đúng, nghe lại và thử lần nữa nhé.'; inp.select(); if (q.audio) speak(q.audio, { slow: true }); return; }
           inp.disabled = true; $('#chk', body).disabled = true;
@@ -813,7 +835,7 @@
   // ----- ✍️ Viết -----
   function paneWrite(t, pane) {
     pane.innerHTML = `
-      <div class="seg"><button class="seg-btn active" data-m="order">🧩 Sắp xếp câu</button><button class="seg-btn" data-m="type">⌨️ Gõ câu</button><button class="seg-btn" data-m="hand">🖌️ Tập viết chữ</button></div>
+      <div class="seg write-seg"><button class="seg-btn active" data-m="order">🧩 Sắp xếp</button><button class="seg-btn" data-m="dict">🎧 Nghe – chép</button><button class="seg-btn" data-m="type">⌨️ Dịch câu</button><button class="seg-btn" data-m="hand">🖌️ Viết chữ</button></div>
       <div class="card" id="wbox"></div>`;
     const box = $('#wbox');
     const modes = {
@@ -830,6 +852,16 @@
         $('#go').onclick = () => runQuiz(box, () => sample(t.phrases, 5).map(p => ({
           type: 'type', prompt: 'Viết câu này bằng ' + L.name.toLowerCase(), text: p.vi, answer: p.w, phon: p.p,
           ph: L.id === 'zh' ? 'Gõ chữ Hán hoặc pinyin…' : 'Gõ Hangul hoặc phiên âm…'
+        })), (pct, after) => { if (pct >= 0.6) markDone(t, 'write'); after.innerHTML = nextSkillLink(t, 'write'); });
+      },
+      dict() {
+        box.innerHTML = `<h3>🎧 Nghe – chép chính tả</h3>
+          <p class="muted">Nghe câu ${L.name.toLowerCase()} rồi gõ lại. Gõ bằng ${L.id === 'zh' ? '<b>chữ Hán</b> hoặc <b>pinyin không dấu</b>' : '<b>Hangul</b> hoặc <b>phiên âm La-tinh</b>'} đều được. Bấm 🐢 để nghe chậm.</p>
+          <button class="btn primary" id="go">▶ Bắt đầu (5 câu)</button>`;
+        const pool = t.phrases.concat(t.dialogue.filter(d => d.w.length <= 16));
+        $('#go').onclick = () => runQuiz(box, () => sample(pool, 5).map(p => ({
+          type: 'type', prompt: '🎧 Nghe và viết lại câu bạn nghe được', audio: p.w, answer: p.w, phon: p.p, sub: '',
+          ph: L.id === 'zh' ? 'Gõ chữ Hán hoặc pinyin…' : 'Gõ Hangul hoặc phiên âm…', after: p.vi
         })), (pct, after) => { if (pct >= 0.6) markDone(t, 'write'); after.innerHTML = nextSkillLink(t, 'write'); });
       },
       hand() { handwriting(t, box); }
@@ -1203,6 +1235,7 @@
             <button class="btn" data-g="2">😎 Dễ<small>${lbl(2)}</small></button>
           </div>`
         : `<div class="row center"><button class="btn primary" id="srsShow">👀 Hiện nghĩa</button></div>`}
+        ${kbdTip('Phím tắt: <kbd>Space</kbd> hiện nghĩa · <kbd>1</kbd> Quên · <kbd>2</kbd> Nhớ · <kbd>3</kbd> Dễ')}
       </div>`;
       if (!shown) { $('#srsShow').onclick = () => { shown = true; draw(); }; speak(w.w); return; }
       $$('[data-g]').forEach(b => b.onclick = () => {
@@ -1342,14 +1375,18 @@
       { id: 'price', ic: '💴', name: 'Giá tiền', sub: 'Nghe “… 块” khi mua bán' },
       { id: 'big', ic: '🧮', name: 'Số lớn', sub: '百 · 千 · 万' },
       { id: 'read', ic: '👀', name: 'Đọc số', sub: 'Nhìn chữ Hán, gõ số' },
-      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 1 đọc là yāo' }
+      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 1 đọc là yāo' },
+      { id: 'time', ic: '🕒', name: 'Giờ giấc', sub: '… 点 … 分' },
+      { id: 'date', ic: '📅', name: 'Ngày tháng', sub: '… 月 … 号' }
     ],
     ko: [
       { id: 'n100', ic: '🔢', name: 'Số 0–100', sub: 'Số Hán-Hàn: 일, 이, 삼…' },
       { id: 'native', ic: '🖐️', name: 'Số thuần Hàn', sub: '하나, 둘, 셋… (1–99)' },
       { id: 'price', ic: '💴', name: 'Giá tiền', sub: 'Nghe “… 원” khi mua bán' },
       { id: 'read', ic: '👀', name: 'Đọc số', sub: 'Nhìn chữ Hàn, gõ số' },
-      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 0 đọc là 공' }
+      { id: 'phone', ic: '📱', name: 'Số điện thoại', sub: 'Số 0 đọc là 공' },
+      { id: 'time', ic: '🕒', name: 'Giờ giấc', sub: '… 시 … 분' },
+      { id: 'date', ic: '📅', name: 'Ngày tháng', sub: '… 월 … 일' }
     ]
   };
   function numQ(mode) {
@@ -1366,6 +1403,18 @@
       const n = [rnd(0, 99), rnd(100, 999), rnd(10, 999) * 10, rnd(10, 999) * 100][rnd(0, 3)];
       const native = zh ? numZh(n) : numKo(n);
       return { type: 'num', prompt: '👀 Số này là bao nhiêu?', text: native, textCjk: true, native, say: native, answer: n, answerShow: grp(n), phon: zh ? pyNum(native) : roKo(native) };
+    }
+    if (mode === 'time') {
+      const h = rnd(1, 12), r = Math.random(), m = r < 0.3 ? 0 : r < 0.5 ? 30 : r < 0.85 ? rnd(1, 11) * 5 : rnd(1, 59);
+      const half = m === 30 && Math.random() < 0.5;
+      const native = zh ? (h === 2 ? '两' : numZh(h)) + '点' + (!m ? '' : half ? '半' : (m < 10 ? '零' : '') + numZh(m) + '分')
+        : KO_HOUR[h] + ' 시' + (!m ? '' : half ? ' 반' : ' ' + numKo(m) + ' 분');
+      return { type: 'num', kind: 'time', prompt: '🎧 Mấy giờ? Gõ giờ:phút', ph: 'Ví dụ 7:30', audio: native, native, say: native, answer: '' + h + String(m).padStart(2, '0'), parts: [h, m], answerShow: h + ':' + String(m).padStart(2, '0'), phon: zh ? pyNum(native) : roKo(native) };
+    }
+    if (mode === 'date') {
+      const mo = rnd(1, 12), d = rnd(1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]);
+      const native = zh ? numZh(mo) + '月' + numZh(d) + '号' : monthKo(mo) + ' ' + numKo(d) + '일';
+      return { type: 'num', kind: 'date', prompt: '🎧 Ngày mấy tháng mấy? Gõ ngày/tháng', ph: 'Ví dụ 15/3', audio: native, native, say: native, answer: '' + d + mo, parts: [d, mo], answerShow: d + '/' + mo, phon: zh ? pyNum(native) : roKo(native) };
     }
     // phone
     const D = zh ? '零幺二三四五六七八九' : ['공', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
@@ -1391,12 +1440,16 @@
           <li>Số có số 0 ở giữa thêm <b class="cjk">零</b>: 105 = <b class="cjk">一百零五</b>. Trong số lớn, 10 đọc là <b class="cjk">一十</b>: 110 = <b class="cjk">一百一十</b>.</li>
           <li>Tiếng Trung đếm theo <b>vạn</b>: 10.000 = <b class="cjk">一万</b>, 50.000 = <b class="cjk">五万</b>.</li>
           <li>Khi nói số lượng/tiền, 2 thường là <b class="cjk">两</b> (liǎng): <b class="cjk">两块</b> = 2 tệ, <b class="cjk">两百</b> = 200.</li>
-          <li>Đọc số điện thoại, số phòng: đọc từng chữ số, số 1 đọc là <b class="cjk">幺</b> (yāo) cho khỏi nhầm với 7.</li></ul>`
+          <li>Đọc số điện thoại, số phòng: đọc từng chữ số, số 1 đọc là <b class="cjk">幺</b> (yāo) cho khỏi nhầm với 7.</li>
+          <li>🕒 Giờ: <b class="cjk">点</b> = giờ, <b class="cjk">分</b> = phút, <b class="cjk">半</b> = rưỡi: 7:30 = <b class="cjk">七点半</b>, 2:05 = <b class="cjk">两点零五分</b>.</li>
+          <li>📅 Ngày tháng: tháng trước, ngày sau: 15/3 = <b class="cjk">三月十五号</b> (văn viết dùng <b class="cjk">日</b> thay cho 号).</li></ul>`
         : `<ul class="g-points">
           <li>Tiếng Hàn có <b>2 hệ số</b>: <b>Hán-Hàn</b> (일, 이, 삼…) dùng cho tiền, số điện thoại, ngày tháng, phút; <b>thuần Hàn</b> (하나, 둘, 셋…) dùng đếm đồ vật, tuổi, giờ.</li>
           <li>10, 100, 1000, 10.000 không cần “một” phía trước: <b class="cjk">십, 백, 천, 만</b>. 15.000 = <b class="cjk">만 오천</b>.</li>
           <li>Tiếng Hàn đếm theo <b>vạn</b> (만): 50.000 = <b class="cjk">오만</b>, 120.000 = <b class="cjk">십이만</b>.</li>
-          <li>Số điện thoại đọc từng chữ số, số 0 đọc là <b class="cjk">공</b>: 010 = <b class="cjk">공일공</b>.</li></ul>
+          <li>Số điện thoại đọc từng chữ số, số 0 đọc là <b class="cjk">공</b>: 010 = <b class="cjk">공일공</b>.</li>
+          <li>🕒 Giờ dùng <b>số thuần Hàn</b>, phút dùng <b>số Hán-Hàn</b>: 3:20 = <b class="cjk">세 시 이십 분</b>, 7:30 = <b class="cjk">일곱 시 반</b>.</li>
+          <li>📅 Ngày tháng dùng số Hán-Hàn, tháng trước ngày sau: 15/3 = <b class="cjk">삼월 십오일</b>. Chú ý: tháng 6 = <b class="cjk">유월</b>, tháng 10 = <b class="cjk">시월</b>.</li></ul>
           <h3>🖐️ Số thuần Hàn</h3><div class="abc-grid">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30].map(ntile).join('')}</div>
           <p class="muted small">Trước danh từ, 하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네, 스물 → 스무: <b class="cjk">한 개</b> (1 cái), <b class="cjk">두 명</b> (2 người).</p>`}
       </details>
@@ -1414,7 +1467,7 @@
 
   // ---------------- 📐 Sổ tay ngữ pháp ----------------
   function renderGrammar() {
-    const list = L.topics.filter(t => !t.group).concat(L.topics.filter(t => t.group === 'more'), tripTopics());
+    const list = orderedTopics();
     const items = list.filter(t => (t.grammar || []).length);
     const strip = h => fold(h.replace(/<[^>]+>/g, ' '));
     app.innerHTML = `
@@ -1441,6 +1494,157 @@
     };
   }
 
+  // ---------------- 🏅 Huy hiệu ----------------
+  // per: true = tính riêng cho từng thứ tiếng. val() trả về tiến độ hiện tại, so với need.
+  const knownCount = () => L.topics.flatMap(t => t.vocab).filter(isKnown).length;
+  const doneTopicCount = () => L.topics.filter(t => topicPct(t.id) === 1).length;
+  const skillCount = sk => L.topics.filter(t => skillDone(t.id, sk)).length;
+  const goalDays = () => Object.values(S.days).filter(x => x >= S.goal).length;
+  const longMemory = () => srsKeys().filter(k => (S.srs[k].step || 0) >= 3).length;
+  const BADGES = [
+    { id: 'first', ic: '🌱', name: 'Khởi đầu', desc: 'Kiếm được điểm XP đầu tiên', val: () => S.xp, need: 1 },
+    { id: 'basics', per: true, ic: '🔤', name: 'Biết đọc chữ', desc: () => L.id === 'zh' ? 'Đạt 70% bài kiểm tra pinyin' : 'Đạt 70% bài kiểm tra Hangul', val: () => (bp().quiz || 0) >= 0.7 ? 1 : 0, need: 1 },
+    { id: 'streak3', ic: '🔥', name: 'Giữ lửa', desc: 'Học 3 ngày liên tiếp', val: () => S.bestStreak, need: 3 },
+    { id: 'streak7', ic: '🔥', name: 'Một tuần chăm chỉ', desc: 'Học 7 ngày liên tiếp', val: () => S.bestStreak, need: 7 },
+    { id: 'streak30', ic: '🏅', name: 'Thói quen thép', desc: 'Học 30 ngày liên tiếp', val: () => S.bestStreak, need: 30 },
+    { id: 'goal7', ic: '🎯', name: 'Đúng mục tiêu', desc: 'Đạt mục tiêu ngày 7 lần', val: goalDays, need: 7 },
+    { id: 'w50', per: true, ic: '📚', name: '50 từ đầu tiên', desc: 'Thuộc 50 từ', val: knownCount, need: 50 },
+    { id: 'w150', per: true, ic: '📖', name: 'Vốn từ khá', desc: 'Thuộc 150 từ', val: knownCount, need: 150 },
+    { id: 'wall', per: true, ic: '🧠', name: 'Từ điển sống', desc: () => `Thuộc toàn bộ ${L.topics.flatMap(t => t.vocab).length} từ`, val: knownCount, need: () => L.topics.flatMap(t => t.vocab).length },
+    { id: 't1', per: true, ic: '✅', name: 'Chủ đề đầu tiên', desc: 'Hoàn thành đủ 5 kỹ năng của 1 chủ đề', val: doneTopicCount, need: 1 },
+    { id: 't5', per: true, ic: '🏆', name: 'Năm chủ đề', desc: 'Hoàn thành 5 chủ đề', val: doneTopicCount, need: 5 },
+    { id: 'tall', per: true, ic: '👑', name: 'Tốt nghiệp sơ cấp', desc: () => `Hoàn thành cả ${L.topics.length} chủ đề`, val: doneTopicCount, need: () => L.topics.length },
+    { id: 'speak5', per: true, ic: '🗣️', name: 'Mạnh dạn nói', desc: 'Xong phần Nói ở 5 chủ đề', val: () => skillCount('speak'), need: 5 },
+    { id: 'write5', per: true, ic: '✍️', name: 'Chăm viết', desc: 'Xong phần Viết ở 5 chủ đề', val: () => skillCount('write'), need: 5 },
+    { id: 'mem20', per: true, ic: '💎', name: 'Trí nhớ dài hạn', desc: '20 từ nhớ được ít nhất 3 tuần (ôn tập ngắt quãng)', val: longMemory, need: 20 },
+    { id: 'xp1000', ic: '⭐', name: 'Nghìn sao', desc: 'Đạt 1000 XP', val: () => S.xp, need: 1000 }
+  ];
+  const bKey = b => b.per ? L.id + ':' + b.id : b.id;
+  const bNeed = b => typeof b.need === 'function' ? b.need() : b.need;
+  const bDesc = b => typeof b.desc === 'function' ? b.desc() : b.desc;
+  let badgeTimer;
+  function checkBadges() {
+    const fresh = BADGES.filter(b => !S.badges[bKey(b)] && b.val() >= bNeed(b));
+    if (!fresh.length) return;
+    fresh.forEach(b => { S.badges[bKey(b)] = ymd(new Date()); });
+    save();
+    clearTimeout(badgeTimer);
+    badgeTimer = setTimeout(() => toast(`🏅 Huy hiệu mới: ${fresh[0].ic} ${fresh[0].name}${fresh.length > 1 ? ` (+${fresh.length - 1})` : ''}`, 3200), 1700);
+  }
+
+  // ---------------- 📊 Tiến độ của tôi ----------------
+  const HEAT = ['#eee3d2', '#e2c9a6', '#c99a65', '#a26b39', '#6f4520']; // một tông nâu: nhạt → đậm
+  function heatLevel(xp) { return !xp ? 0 : xp < S.goal / 2 ? 1 : xp < S.goal ? 2 : xp < S.goal * 2 ? 3 : 4; }
+  function renderStats() {
+    if (srsMigrate()) save();
+    const days = S.days, today = new Date();
+    // 12 tuần, cột = tuần (Thứ Hai → Chủ Nhật)
+    const start = new Date(today); start.setDate(start.getDate() - ((today.getDay() + 6) % 7) - 7 * 11);
+    const cells = [];
+    for (let k = 0; k < 84; k++) { const d = new Date(start); d.setDate(start.getDate() + k); cells.push(d); }
+    const studied = Object.keys(days).filter(k => days[k] > 0);
+    const last84 = cells.filter(d => d <= today).map(d => days[ymd(d)] || 0);
+    const xp84 = last84.reduce((a, b) => a + b, 0), act84 = last84.filter(Boolean).length;
+    const fmt = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+    const vocab = L.topics.flatMap(t => t.vocab);
+    const known = knownCount();
+    const STEPS = [['Mới học', 'ôn lại sau 1 ngày'], ['1–3 ngày', ''], ['1 tuần', ''], ['3 tuần', ''], ['2 tháng', ''], ['4 tháng+', '']];
+    const dist = STEPS.map(() => 0); srsKeys().forEach(k => dist[Math.min(5, S.srs[k].step || 0)]++);
+    const maxD = Math.max(1, ...dist);
+    const tile = (ic, v, l) => `<div class="st-tile"><div class="st-ic">${ic}</div><div class="st-v">${v}</div><div class="st-l">${l}</div></div>`;
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">📊</span><div><h1>Tiến độ của tôi</h1><div class="muted">${L.flag} ${esc(L.name)} · XP và chuỗi ngày tính chung cho cả hai thứ tiếng</div></div></div>
+      <div class="st-tiles">
+        ${tile('⭐', S.xp, 'Tổng XP')}
+        ${tile('🔥', shownStreak(), 'Chuỗi hiện tại')}
+        ${tile('🏅', S.bestStreak, 'Chuỗi dài nhất')}
+        ${tile('📅', studied.length, 'Ngày đã học')}
+        ${tile('📚', `${known}<small>/${vocab.length}</small>`, 'Từ đã thuộc')}
+        ${tile('✅', `${doneTopicCount()}<small>/${L.topics.length}</small>`, 'Chủ đề xong')}
+      </div>
+
+      <section class="card">
+        <h3>🗓️ Lịch học 12 tuần</h3>
+        <p class="muted small">${act84 ? `Bạn đã học <b>${act84}</b> ngày, được <b>${xp84}</b> XP trong 12 tuần qua.` : 'Chưa có ngày học nào trong 12 tuần qua — bắt đầu hôm nay nhé!'} Chạm vào một ô để xem chi tiết.</p>
+        <div class="heat-wrap">
+          <div class="heat-days"><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span></div>
+          <div class="heat" role="grid" aria-label="Lịch học 12 tuần">${cells.map(d => {
+            const k = ymd(d), xp = days[k] || 0, fut = d > today;
+            const lbl = `${fmt(d)}: ${fut ? 'chưa tới' : xp ? xp + ' XP' : 'không học'}`;
+            return `<button class="hc${fut ? ' fut' : ''}${k === ymd(today) ? ' today' : ''}" style="background:${fut ? 'transparent' : HEAT[heatLevel(xp)]}" data-l="${lbl}" title="${lbl}" aria-label="${lbl}"${fut ? ' disabled' : ''}></button>`;
+          }).join('')}</div>
+        </div>
+        <div class="heat-foot"><span id="heatRead" class="small">Hôm nay: ${todayXP()} XP</span>
+          <span class="heat-legend small">Ít ${HEAT.map((c, i) => `<i style="background:${c}" title="${['Không học', 'Dưới nửa mục tiêu', 'Gần đạt mục tiêu', 'Đạt mục tiêu', 'Gấp đôi mục tiêu'][i]}"></i>`).join('')} Nhiều</span></div>
+      </section>
+
+      <section class="card">
+        <h3>🧠 Độ bền trí nhớ</h3>
+        <p class="muted small">${srsKeys().length ? `${srsKeys().length} từ đang trong lịch ôn. Cột càng về bên phải thì càng nhớ lâu.` : 'Chưa có từ nào trong lịch ôn. Lật thẻ ở phần 📚 Từ vựng để bắt đầu.'}</p>
+        <div class="mem-bars">${STEPS.map((s, i) => `<div class="mem-row"><span class="mem-l">${s[0]}</span><span class="mem-track"><i style="width:${dist[i] / maxD * 100}%;background:${HEAT[Math.min(4, i)] === HEAT[0] ? HEAT[1] : HEAT[Math.min(4, i)]}"></i></span><b class="mem-n">${dist[i]}</b></div>`).join('')}</div>
+        ${srsDue().length ? `<div class="row"><a class="btn primary small" href="${href('srs')}">🧠 Ôn ${srsDue().length} từ đến hạn</a></div>` : ''}
+      </section>
+
+      <section class="card">
+        <h3>🏅 Huy hiệu <span class="muted small">${BADGES.filter(b => S.badges[bKey(b)]).length}/${BADGES.length}</span></h3>
+        <div class="badges">${BADGES.map(b => {
+          const got = S.badges[bKey(b)], v = Math.min(b.val(), bNeed(b));
+          return `<div class="badge${got ? ' got' : ''}" title="${esc(bDesc(b))}"><div class="b-ic">${b.ic}</div><b>${esc(b.name)}</b><small>${esc(bDesc(b))}</small>
+            ${got ? `<small class="b-date">✓ ${got.split('-').reverse().slice(0, 2).join('/')}</small>` : bNeed(b) > 1 ? `<div class="bar thin"><i style="width:${v / bNeed(b) * 100}%"></i></div><small>${v}/${bNeed(b)}</small>` : ''}</div>`;
+        }).join('')}</div>
+      </section>
+
+      <section class="card">
+        <h3>📚 Từ đã thuộc theo chủ đề</h3>
+        <div class="tp-list">${orderedTopics().map(t => {
+          const k = t.vocab.filter(isKnown).length;
+          return `<a class="tp-row" href="${href('topic/' + t.id)}"><span class="tp-ic">${t.icon}</span><span class="tp-name">${esc(t.name)}</span>
+            <span class="tp-dots">${SKILLS.map(s => `<i class="${skillDone(t.id, s.id) ? 'on' : ''}" title="${s.name}"></i>`).join('')}</span>
+            <span class="tp-bar"><i style="width:${k / t.vocab.length * 100}%"></i></span><span class="tp-n">${k}/${t.vocab.length}</span></a>`;
+        }).join('')}</div>
+        <p class="muted small">Chấm tròn = 5 kỹ năng (Từ vựng · Nghe · Nói · Đọc · Viết). <a href="${href('words')}">📒 Xem kho từ vựng →</a></p>
+      </section>`;
+    $$('.hc').forEach(c => c.onclick = () => { $('#heatRead').textContent = c.dataset.l; $$('.hc.sel').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); });
+  }
+
+  // ---------------- 📒 Kho từ vựng ----------------
+  function renderWords() {
+    const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch (e) { return ''; } };
+    let filter = ss('wF') || 'all', q = '';
+    const all = orderedTopics().flatMap(t => t.vocab.map(w => ({ w, t })));
+    const status = w => isKnown(w) ? 'known' : isHalf(w) ? 'half' : S.srs[wkey(w)] ? 'seen' : 'new';
+    const FILTERS = [['all', 'Tất cả'], ['known', '✅ Đã thuộc'], ['half', '🤔 Mang máng'], ['new', '🆕 Chưa học']];
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">📒</span><div><h1>Kho từ vựng</h1><div class="muted">${L.flag} ${all.length} từ trong ${L.topics.length} chủ đề · chạm 🔊 để nghe</div></div></div>
+      <div class="pb-search card"><input id="wQ" type="search" placeholder="Tìm từ: tiếng Việt, ${L.id === 'zh' ? 'pinyin hoặc chữ Hán' : 'phiên âm hoặc chữ Hàn'}…" autocomplete="off"></div>
+      <div class="pb-topics" id="wF">${FILTERS.map(([k, n]) => `<button class="chip${k === filter ? ' on' : ''}" data-f="${k}">${n} <small>${k === 'all' ? all.length : all.filter(x => k === 'new' ? ['new', 'seen'].includes(status(x.w)) : status(x.w) === k).length}</small></button>`).join('')}</div>
+      <div id="wList"></div>`;
+    function show() {
+      const fq = fold(q), words = fq.split(' ').filter(Boolean), nat = hasNative(q);
+      const rows = all.filter(({ w }) => {
+        const st = status(w);
+        if (filter === 'known' && st !== 'known') return false;
+        if (filter === 'half' && st !== 'half') return false;
+        if (filter === 'new' && !(st === 'new' || st === 'seen')) return false;
+        if (!q.trim()) return true;
+        return nat ? w.w.includes(q.trim()) : words.every(x => fold(w.vi + ' ' + w.p).includes(x));
+      });
+      const groups = [];
+      rows.forEach(r => { const g = groups[groups.length - 1]; if (g && g.t === r.t) g.items.push(r.w); else groups.push({ t: r.t, items: [r.w] }); });
+      $('#wList').innerHTML = groups.length ? groups.map(g => `
+        <section class="card wgroup"><h3><a href="${href('topic/' + g.t.id)}">${g.t.icon} ${esc(g.t.name)}</a></h3>
+        <table class="vlist">${g.items.map(w => { const st = status(w); return `
+          <tr><td><span class="cjk vw">${esc(w.w)}</span> ${st === 'known' ? '<span class="known-mark" title="Đã thuộc">✓</span>' : st === 'half' ? '<span class="half-mark" title="Nhớ mang máng">🤔</span>' : ''}<div class="ipa">${esc(w.p)}</div></td>
+          <td>${esc(w.vi)}</td><td style="text-align:right"><button class="mini" data-say="${esc(w.w)}">🔊</button></td></tr>`; }).join('')}</table></section>`).join('')
+        : `<div class="card center muted">${filter === 'known' ? 'Chưa có từ nào đã thuộc. Lật thẻ và bấm “✅ Đã thuộc” nhé!' : filter === 'half' ? 'Không có từ nào đang nhớ mang máng.' : 'Không tìm thấy từ nào.'}</div>`;
+    }
+    $$('#wF .chip').forEach(b => b.onclick = () => { filter = b.dataset.f; ss('wF', filter); $$('#wF .chip').forEach(x => x.classList.toggle('on', x === b)); show(); });
+    let tm; $('#wQ').oninput = e => { q = e.target.value; clearTimeout(tm); tm = setTimeout(show, 120); };
+    show();
+  }
+
   // ---------------- 🧰 Công cụ (trang chủ) ----------------
   function toolsHTML() {
     const due = srsDue().length;
@@ -1451,6 +1655,8 @@
       ${tool('numbers', '🔢', 'Nghe số & giá tiền', L.id === 'zh' ? 'Số đếm, giá “块”, số điện thoại' : 'Số Hán-Hàn, thuần Hàn, giá “원”')}
       ${tool('grammar', '📐', 'Sổ tay ngữ pháp', 'Mọi ghi chú ngữ pháp ở một chỗ')}
       ${tool('review', '⚡', 'Ôn tập nhanh', '10 câu trắc nghiệm trộn')}
+      ${tool('stats', '📊', 'Tiến độ & Huy hiệu', 'Lịch học 12 tuần, độ bền trí nhớ, ' + BADGES.length + ' huy hiệu', BADGES.filter(b => S.badges[bKey(b)]).length + '🏅')}
+      ${tool('words', '📒', 'Kho từ vựng', 'Mọi từ đã học, lọc theo đã thuộc / chưa thuộc')}
     </div>`;
   }
 
@@ -1521,6 +1727,25 @@
     $('#settings').addEventListener('click', e => { if (e.target.id === 'settings') $('#settings').close(); });
     $('#settings').addEventListener('close', () => { if (phonAtOpen !== S.settings.phon) route(); });
   }
+
+  // ---------------- ⌨️ Phím tắt (máy tính) ----------------
+  // Space: lật thẻ / hiện nghĩa · 1 2 3: chấm thẻ · 1–4: chọn đáp án · Enter: câu tiếp
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]') || $('#settings').open || $('.big-view')) return;
+    const click = el => { if (el && !el.disabled && el.offsetParent !== null) { e.preventDefault(); el.click(); return true; } return false; };
+    const k = e.key;
+    if (k === ' ' || k === 'Spacebar') { if (click($('#srsShow')) || click($('#card'))) return; }
+    if (/^[1-4]$/.test(k)) {
+      const n = +k;
+      if ($('[data-g]') && n <= 3 && click($(`[data-g="${n - 1}"]`))) return;
+      if ($('#card') && n <= 3 && click($(['#no', '#half', '#yes'][n - 1]))) return;
+      const opts = $$('.opt');
+      if (opts.length && !opts[0].disabled && click(opts[n - 1])) return;
+    }
+    if (k === 'Enter' && click($('#qNext:not(.hidden)'))) return;
+  });
+  const kbdTip = txt => matchMedia('(hover: hover) and (pointer: fine)').matches ? `<p class="muted small center kbd-tip">⌨️ ${txt}</p>` : '';
 
   // ---------------- Khởi động ----------------
   initSettings();
