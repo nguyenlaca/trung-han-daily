@@ -125,7 +125,7 @@
     S.xp += n; S.today.xp += n; S.days[t] = S.today.xp;
     S.bestStreak = Math.max(S.bestStreak || 0, S.streak);
     const ks = Object.keys(S.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(k => delete S.days[k]);
-    save(); updateHeader(); checkBadges();
+    save(); updateHeader(); checkBadges(); checkQuests();
     if (before < S.goal && S.today.xp >= S.goal) toast('🎯 Hoàn thành mục tiêu hôm nay! Giỏi lắm!', 3000);
     else toast(msg ? `${msg} +${n} XP` : `+${n} XP`);
   }
@@ -133,7 +133,7 @@
   const topicPct = id => SKILLS.filter(s => skillDone(id, s.id)).length / SKILLS.length;
   function markDone(t, sk) {
     const p = tp(t.id);
-    if (!p[sk + 'Done']) { p[sk + 'Done'] = true; save(); addXP(20, '✅ Hoàn thành kỹ năng!'); refreshTabs(t); }
+    if (!p[sk + 'Done']) { p[sk + 'Done'] = true; daily().skills++; save(); addXP(20, '✅ Hoàn thành kỹ năng!'); refreshTabs(t); }
   }
 
   function updateHeader() {
@@ -278,6 +278,7 @@
     else if (h[0] === 'stats') renderStats();
     else if (h[0] === 'words') renderWords();
     else if (h[0] === 'exam') renderExam();
+    else if (h[0] === 'ear') renderEar();
     else renderHome();
     window.scrollTo(0, 0);
   }
@@ -347,6 +348,8 @@
     </section>
 
     ${srsHomeCard()}
+
+    ${questCard()}
 
     ${needBackup() ? `<section class="card backup-reminder">
       <div><b>💾 Đã lâu bạn chưa sao lưu tiến độ</b>
@@ -470,7 +473,7 @@
       };
       $('#yes').onclick = () => {
         delete S.half[wkey(w)]; srsAdd(wkey(w));
-        if (!isKnown(w)) { S.known[wkey(w)] = true; addXP(1); } else save();
+        if (!isKnown(w)) { S.known[wkey(w)] = true; daily().words++; addXP(1); } else save();
         i++; flipped = false; draw();
       };
       speak(w.w);
@@ -969,7 +972,7 @@
       if (kind === 0) return { type: 'mcq', prompt: 'Chữ này nghĩa là gì?', text: w.w, textCjk: true, sub: S.settings.phon ? w.p : '', options: wordOpts(w, allW, 'vi'), correct: w.vi, sayAfter: w.w, reveal: `${esc(w.p)}` };
       if (kind === 1) return { type: 'mcq', prompt: 'Nghe và chọn chữ đúng', audio: w.w, cjk: true, options: wordOpts(w, allW, 'w'), correct: w.w, reveal: `${esc(w.p)} = ${esc(w.vi)}` };
       return { type: 'mcq', prompt: `“${esc(w.vi)}” trong ${esc(L.name.toLowerCase())} là:`, cjk: true, options: wordOpts(w, allW, 'w'), correct: w.w, sayAfter: w.w, reveal: `${esc(w.p)}` };
-    }), (pct) => { if (pct >= 0.8) addXP(5, '⚡ Ôn tập giỏi!'); }, '⚡ Ôn tập nhanh');
+    }), (pct) => { bumpDaily('drills'); if (pct >= 0.8) addXP(5, '⚡ Ôn tập giỏi!'); else checkQuests(); }, '⚡ Ôn tập nhanh');
   }
 
   // ---------------- 🎵 Pinyin & thanh điệu (tiếng Trung) ----------------
@@ -1476,7 +1479,7 @@
       $$('.rv-mode').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
       const m = modes.find(x => x.id === mode);
       runQuiz($('#nq'), () => { const seen = new Set(), out = []; let g = 0; while (out.length < 10 && g++ < 200) { const q = numQ(mode); if (!seen.has(q.answer)) { seen.add(q.answer); out.push(q); } } return out; },
-        pct => { if (pct >= 0.8) addXP(5, '🔢 Tai nghe số tốt lắm!'); }, `${m.ic} ${m.name}`);
+        pct => { bumpDaily('drills'); if (pct >= 0.8) addXP(5, '🔢 Tai nghe số tốt lắm!'); else checkQuests(); }, `${m.ic} ${m.name}`);
     };
     $$('.rv-mode').forEach(b => b.onclick = () => { mode = b.dataset.m; start(); });
     start();
@@ -1800,6 +1803,7 @@
       runQuiz(box, () => examQuestions(topics), (pct, after, wrong) => {
         clearInterval(tick);
         const sec = Math.round((Date.now() - t0) / 1000);
+        daily().drills++;
         hist.push({ date: ymd(new Date()), pct, sec, scope: sc.name.replace(/^\S+\s/, '') }); if (hist.length > 30) hist.shift();
         save();
         if (pct >= 0.8) addXP(10, '🎓 Đạt bài kiểm tra!'); else checkBadges();
@@ -1817,6 +1821,100 @@
     };
   }
 
+  // ---------------- 🎯 Nhiệm vụ hôm nay ----------------
+  function daily() {
+    const t = ymd(new Date());
+    if (!S.daily || S.daily.date !== t) S.daily = { date: t, words: 0, skills: 0, drills: 0, bonus: false, dueStart: srsDue().length };
+    return S.daily;
+  }
+  const bumpDaily = k => { daily()[k]++; save(); };
+  function quests() {
+    const d = daily(), next = orderedTopics().find(t => topicPct(t.id) < 1) || L.topics[0];
+    const due = srsDue().length;
+    const q = [
+      { ic: '📚', name: 'Thuộc 5 từ mới', done: d.words >= 5, prog: `${Math.min(d.words, 5)}/5`, href: href('topic/' + next.id + '/vocab') },
+      { ic: '✅', name: 'Hoàn thành 1 kỹ năng của chủ đề', done: d.skills >= 1, prog: `${Math.min(d.skills, 1)}/1`, href: href('topic/' + next.id) }
+    ];
+    if (d.dueStart > 0) q.push({ ic: '🧠', name: 'Ôn hết từ đến hạn', done: due === 0, prog: due ? `còn ${due}` : 'xong', href: href('srs') });
+    else q.push({ ic: '🏋️', name: 'Làm 1 bài luyện tập (luyện tai, nghe số, ôn nhanh, kiểm tra)', done: d.drills >= 1, prog: `${Math.min(d.drills, 1)}/1`, href: href('ear') });
+    q.push({ ic: '🎯', name: `Đạt mục tiêu ${S.goal} XP`, done: todayXP() >= S.goal, prog: `${Math.min(todayXP(), S.goal)}/${S.goal}` });
+    return q;
+  }
+  let questTimer;
+  function checkQuests() {
+    const d = daily();
+    if (d.bonus || !quests().every(q => q.done)) return;
+    d.bonus = true; save();
+    clearTimeout(questTimer);
+    questTimer = setTimeout(() => addXP(10, '🎁 Xong cả 4 nhiệm vụ hôm nay!'), 1900);
+  }
+  function questCard() {
+    const q = quests(), n = q.filter(x => x.done).length;
+    return `<section class="card quest-card${n === q.length ? ' all' : ''}">
+      <div class="quest-head"><b>🎯 Nhiệm vụ hôm nay</b><span class="pill">${n}/${q.length}</span></div>
+      <ul class="quests">${q.map(x => `<li class="${x.done ? 'done' : ''}">
+        ${x.href && !x.done ? `<a href="${x.href}">` : '<span>'}<span class="q-ic">${x.done ? '✔' : x.ic}</span><span class="q-name">${esc(x.name)}</span><span class="q-prog">${x.prog}</span>${x.href && !x.done ? '</a>' : '</span>'}
+      </li>`).join('')}</ul>
+      <p class="muted small">${n === q.length ? (daily().bonus ? '🎁 Tuyệt vời! Bạn đã nhận +10 XP thưởng hôm nay.' : '🎁 Đang cộng +10 XP thưởng…') : 'Xong cả 4 nhiệm vụ được thưởng <b>+10 XP</b>.'}</p>
+    </section>`;
+  }
+
+  // ---------------- 👂 Luyện tai ----------------
+  // Tiếng Trung: nghe từ thật, chọn pinyin đúng thanh điệu. Tiếng Hàn: phân biệt phụ âm thường/bật hơi/căng, ㅓ/ㅗ, n/ng/m cuối.
+  const TONE_V = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' };
+  const MARK = {}; Object.entries(TONE_V).forEach(([b, s]) => [...s].forEach((c, k) => { MARK[c] = [b, k]; MARK[c.toUpperCase()] = [b.toUpperCase(), k]; }));
+  function toneVariants(p) {
+    const ch = [...p], pos = ch.map((c, i) => MARK[c] ? i : -1).filter(i => i >= 0), out = new Set();
+    pos.forEach(i => { const [b, t] = MARK[ch[i]]; const set = TONE_V[b.toLowerCase()]; for (let k = 0; k < 4; k++) if (k !== t) { const c2 = ch.slice(); const m = set[k]; c2[i] = b === b.toUpperCase() && b !== b.toLowerCase() ? m.toUpperCase() : m; out.add(c2.join('')); } });
+    out.delete(p);
+    return [...out];
+  }
+  const tones = p => [...p].filter(c => MARK[c]).map(c => MARK[c][1] + 1);
+  const KO_L = [[0, 1, 15], [3, 4, 16], [7, 8, 17], [12, 13, 14], [9, 10]], KO_V = [[4, 8], [18, 13], [6, 12]], KO_T = [[4, 21, 16]];
+  function hangulVariants(w) {
+    const ch = [...w], out = new Set();
+    ch.forEach((c, i) => {
+      const code = c.charCodeAt(0) - 0xAC00; if (code < 0 || code > 11171) return;
+      const l = Math.floor(code / 588), v = Math.floor(code % 588 / 28), t = code % 28;
+      const put = (L2, V2, T2) => { const c2 = ch.slice(); c2[i] = compose(L2, V2, T2); out.add(c2.join('')); };
+      KO_L.forEach(g => { if (g.includes(l)) g.forEach(x => x !== l && put(x, v, t)); });
+      KO_V.forEach(g => { if (g.includes(v)) g.forEach(x => x !== v && put(l, x, t)); });
+      KO_T.forEach(g => { if (g.includes(t)) g.forEach(x => x !== t && put(l, v, x)); });
+    });
+    out.delete(w);
+    return [...out];
+  }
+  function earQuestions() {
+    const words = uniq(L.topics.flatMap(t => t.vocab).map(w => w.w)).map(w => L.topics.flatMap(t => t.vocab).find(x => x.w === w));
+    if (L.id === 'zh') {
+      const ok = words.filter(w => { const t = tones(w.p); return t.length >= 1 && t.length <= 3 && !t.some((x, i) => x === 3 && t[i + 1] === 3) && !/\s/.test(w.w); });
+      return sample(ok, 10).map(w => ({ type: 'mcq', prompt: '👂 Nghe và chọn pinyin <b>đúng thanh điệu</b>', audio: w.w, options: shuffle([w.p, ...sample(toneVariants(w.p), 3)]), correct: w.p, reveal: `<span class="cjk">${esc(w.w)}</span> = ${esc(w.vi)}`, sayAfter: w.w, ex: w }));
+    }
+    const ok = words.filter(w => !/\s/.test(w.w) && [...w.w].length <= 4 && hangulVariants(w.w).length >= 3);
+    return sample(ok, 10).map(w => ({ type: 'mcq', prompt: '👂 Nghe và chọn <b>cách viết đúng</b>', audio: w.w, cjk: true, options: shuffle([w.w, ...sample(hangulVariants(w.w), 3)]), correct: w.w, reveal: `${esc(w.p)} = ${esc(w.vi)}`, sayAfter: w.w, ex: w }));
+  }
+  function renderEar() {
+    const zh = L.id === 'zh';
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">👂</span><div><h1>Luyện tai</h1><div class="muted">${L.flag} ${zh ? 'Phân biệt 4 thanh điệu qua từ thật – điểm khó nhất của tiếng Trung.' : 'Phân biệt những âm người Việt hay nghe nhầm.'}</div></div></div>
+      <section class="card">
+        ${zh ? `<p>Mỗi câu: nghe một từ, chọn pinyin có <b>dấu thanh</b> đúng. Các đáp án chỉ khác nhau ở thanh điệu.</p>
+          <ul class="g-points"><li><b>ā</b> thanh 1: cao, ngang · <b>á</b> thanh 2: đi lên (như dấu sắc) · <b>ǎ</b> thanh 3: xuống rồi lên (như dấu hỏi) · <b>à</b> thanh 4: rơi mạnh (như dấu huyền nhưng dứt khoát).</li>
+          <li>Chưa chắc? Ôn lại ở <a href="${href('basics')}">🎵 Pinyin & 4 thanh điệu</a>.</li></ul>`
+        : `<p>Mỗi câu: nghe một từ, chọn cách viết đúng. Các đáp án khác nhau ở một âm dễ nhầm:</p>
+          <ul class="g-points"><li>Phụ âm <b>thường – bật hơi – căng</b>: ㄱ/ㅋ/ㄲ, ㄷ/ㅌ/ㄸ, ㅂ/ㅍ/ㅃ, ㅈ/ㅊ/ㅉ, ㅅ/ㅆ.</li>
+          <li>Nguyên âm <b>ㅓ (ơ) / ㅗ (ô)</b>, <b>ㅡ (ư) / ㅜ (u)</b>, <b>ㅕ / ㅛ</b>.</li>
+          <li>Âm cuối <b>ㄴ (n) / ㅇ (ng) / ㅁ (m)</b>.</li></ul>`}
+      </section>
+      <div class="card" id="earBox"><button class="btn primary" id="earGo">▶ Bắt đầu (10 câu)</button></div>`;
+    $('#earGo').onclick = () => runQuiz($('#earBox'), earQuestions, (pct, after, wrong) => {
+      bumpDaily('drills');
+      if (pct >= 0.8) addXP(5, '👂 Tai thính quá!'); else checkQuests();
+      if (wrong.length) after.insertAdjacentHTML('afterend', `<div class="ex-wrong"><h3>📝 Nghe lại ${wrong.length} từ sai</h3><table class="vlist">${wrong.map(q => `<tr><td><span class="cjk vw">${esc(q.ex.w)}</span><div class="ipa">${esc(q.ex.p)}</div></td><td>${esc(q.ex.vi)}</td><td style="text-align:right"><button class="mini" data-say="${esc(q.ex.w)}">🔊</button><button class="mini" data-say="${esc(q.ex.w)}" data-slow="1">🐢</button></td></tr>`).join('')}</table></div>`);
+    }, '👂 Luyện tai');
+  }
+
   // ---------------- 🧰 Công cụ (trang chủ) ----------------
   function toolsHTML() {
     const due = srsDue().length;
@@ -1824,6 +1922,7 @@
     return `<div class="grid">
       ${tool('srs', '🧠', 'Ôn tập ngắt quãng', 'Ôn đúng lúc sắp quên – nhớ lâu', due ? due + ' từ' : '')}
       ${tool('phrasebook', '🔎', 'Sổ tay tra câu', 'Tìm nhanh câu cần nói, phóng to cho người bản xứ xem')}
+      ${tool('ear', '👂', 'Luyện tai', L.id === 'zh' ? 'Phân biệt 4 thanh điệu qua từ thật' : 'Phân biệt ㄱ/ㅋ/ㄲ, ㅓ/ㅗ, n/ng/m')}
       ${tool('numbers', '🔢', 'Nghe số & giá tiền', L.id === 'zh' ? 'Số đếm, giá “块”, số điện thoại' : 'Số Hán-Hàn, thuần Hàn, giá “원”')}
       ${tool('grammar', '📐', 'Sổ tay ngữ pháp', 'Mọi ghi chú ngữ pháp ở một chỗ')}
       ${tool('exam', '🎓', 'Kiểm tra tổng hợp', '20 câu nghe – đọc – viết, có tính giờ')}

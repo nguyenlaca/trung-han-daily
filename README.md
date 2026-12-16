@@ -20,9 +20,11 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
   - 🔎 **Sổ tay tra câu**: gõ tiếng Việt (có/không dấu), pinyin/phiên âm hoặc chữ Hán/Hàn; nghe, nghe chậm, phóng to chữ cho người bản xứ đọc
   - 🔢 **Luyện nghe số & giá tiền**: số 0–100, giá “块”/“원”, số lớn (百·千·万), đọc số, số điện thoại, giờ giấc, ngày tháng; tiếng Hàn có thêm số thuần Hàn (하나, 둘…)
   - 📐 **Sổ tay ngữ pháp**: bảng tra nhanh (lượng từ, trợ từ, đuôi câu, từ để hỏi) + mọi ghi chú ngữ pháp, có ô tìm kiếm
-  - 📊 **Tiến độ & huy hiệu**: lịch học 12 tuần, độ bền trí nhớ, 16 huy hiệu, tiến độ từng chủ đề
+  - 📊 **Tiến độ & huy hiệu**: lịch học 12 tuần, độ bền trí nhớ, 17 huy hiệu, tiến độ từng chủ đề
   - 📒 **Kho từ vựng**: toàn bộ từ, lọc đã thuộc / mang máng / chưa học
   - 🎓 **Kiểm tra tổng hợp**: 20 câu nghe – đọc – viết theo phạm vi tự chọn, có tính giờ, lưu lịch sử và xem lại câu sai
+  - 👂 **Luyện tai**: tiếng Trung nghe phân biệt thanh điệu; tiếng Hàn nghe phân biệt phụ âm thường/bật hơi/căng, nguyên âm và âm cuối dễ nhầm
+- 🎯 **Nhiệm vụ hôm nay**: 4 nhiệm vụ nhỏ mỗi ngày trên trang chủ (thuộc từ mới, xong 1 kỹ năng, ôn từ đến hạn hoặc 1 bài luyện, đạt mục tiêu XP), xong hết được thưởng +10 XP
 - ✍️ Viết có thêm **Nghe – chép chính tả**; ⌨️ phím tắt trên máy tính (Space lật thẻ, 1–3 chấm thẻ, 1–4 chọn đáp án)
 - 🌙 Chế độ tối (tự động theo máy hoặc chọn trong ⚙️)
 - 🆕 Tự báo khi có bản cập nhật mới; 📲 nút cài lên màn hình chính trong ⚙️
