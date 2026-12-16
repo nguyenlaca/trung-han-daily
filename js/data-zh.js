@@ -1375,6 +1375,224 @@ window.LANGS.zh = {
         '<b>因为 …</b> = vì …: 我很开心，<b>因为</b>天气很好 – tôi rất vui vì trời đẹp.',
         '<b>Tính từ + 多了</b> = … hơn nhiều rồi: 开心<b>多了</b> – vui hơn nhiều.'
       ]
+    },
+    {
+      id: 'class', group: 'more', icon: '🏫', name: 'Lớp học tiếng', sub: '在课堂上',
+      vocab: [
+        { w: '老师', p: 'lǎoshī', vi: 'giáo viên' },
+        { w: '学生', p: 'xuésheng', vi: 'học sinh' },
+        { w: '同学', p: 'tóngxué', vi: 'bạn học' },
+        { w: '上课', p: 'shàngkè', vi: 'vào học' },
+        { w: '下课', p: 'xiàkè', vi: 'tan học' },
+        { w: '问题', p: 'wèntí', vi: 'câu hỏi; vấn đề' },
+        { w: '回答', p: 'huídá', vi: 'trả lời' },
+        { w: '意思', p: 'yìsi', vi: 'nghĩa, ý nghĩa' },
+        { w: '懂', p: 'dǒng', vi: 'hiểu' },
+        { w: '再', p: 'zài', vi: 'lại, lần nữa' },
+        { w: '慢', p: 'màn', vi: 'chậm' },
+        { w: '汉字', p: 'Hànzì', vi: 'chữ Hán' },
+        { w: '作业', p: 'zuòyè', vi: 'bài tập về nhà' },
+        { w: '考试', p: 'kǎoshì', vi: 'thi, bài thi' }
+      ],
+      phrases: [
+        { w: '老师，我 有 一 个 问题。', p: 'Lǎoshī, wǒ yǒu yí ge wèntí.', vi: 'Thưa thầy/cô, em có một câu hỏi.' },
+        { w: '这 个 字 是 什么 意思？', p: 'Zhège zì shì shénme yìsi?', vi: 'Chữ này nghĩa là gì?' },
+        { w: '请 再 说 一 遍。', p: 'Qǐng zài shuō yí biàn.', vi: 'Xin nói lại một lần nữa.' },
+        { w: '请 说 慢 一点儿。', p: 'Qǐng shuō màn yìdiǎnr.', vi: 'Xin nói chậm một chút.' },
+        { w: '我 听 不 懂。', p: 'Wǒ tīng bu dǒng.', vi: 'Tôi nghe không hiểu.' },
+        { w: '用 汉语 怎么 说？', p: 'Yòng Hànyǔ zěnme shuō?', vi: 'Nói bằng tiếng Trung thế nào?' }
+      ],
+      dialogue: [
+        { s: '老师', w: '同学们好！现在上课。', p: 'Tóngxuémen hǎo! Xiànzài shàngkè.', vi: 'Chào các em! Bây giờ vào học.' },
+        { s: '小兰', w: '老师，我有一个问题。', p: 'Lǎoshī, wǒ yǒu yí ge wèntí.', vi: 'Thưa cô, em có một câu hỏi.' },
+        { s: '老师', w: '请说。', p: 'Qǐng shuō.', vi: 'Em nói đi.' },
+        { s: '小兰', w: '这个字是什么意思？', p: 'Zhège zì shì shénme yìsi?', vi: 'Chữ này nghĩa là gì ạ?' },
+        { s: '老师', w: '这个字是“冷”，意思是天气不热。', p: 'Zhège zì shì “lěng”, yìsi shì tiānqì bú rè.', vi: 'Chữ này là “lěng”, nghĩa là trời không nóng – lạnh.' },
+        { s: '小兰', w: '我懂了，谢谢老师！', p: 'Wǒ dǒng le, xièxie lǎoshī!', vi: 'Em hiểu rồi, cảm ơn cô!' },
+        { s: '老师', w: '不客气。今天的作业是写汉字。', p: 'Bú kèqi. Jīntiān de zuòyè shì xiě Hànzì.', vi: 'Không có gì. Bài tập hôm nay là viết chữ Hán.' }
+      ],
+      reading: {
+        title: '我的汉语课 – Lớp tiếng Trung của tôi',
+        text: [
+          { w: '我每个星期上三次汉语课。', p: 'Wǒ měi ge xīngqī shàng sān cì Hànyǔ kè.', vi: 'Mỗi tuần tôi học 3 buổi tiếng Trung.' },
+          { w: '我们的老师很热情，她说得很慢。', p: 'Wǒmen de lǎoshī hěn rèqíng, tā shuō de hěn màn.', vi: 'Cô giáo chúng tôi rất nhiệt tình, cô nói rất chậm.' },
+          { w: '我觉得汉字很难，可是很有意思。', p: 'Wǒ juéde Hànzì hěn nán, kěshì hěn yǒu yìsi.', vi: 'Tôi thấy chữ Hán khó nhưng rất thú vị.' },
+          { w: '下个月有考试，我要好好复习。', p: 'Xià ge yuè yǒu kǎoshì, wǒ yào hǎohāo fùxí.', vi: 'Tháng sau có bài thi, tôi phải ôn tập thật tốt.' }
+        ],
+        qs: [
+          { q: 'Mỗi tuần người viết học mấy buổi?', o: ['Hai buổi', 'Ba buổi', 'Năm buổi'], a: 1 },
+          { q: 'Người viết thấy chữ Hán thế nào?', o: ['Dễ và vui', 'Khó nhưng thú vị', 'Khó và chán'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>Động từ + 不懂 / 懂了</b>: 听<b>不懂</b> – nghe không hiểu; 看<b>懂了</b> – đọc hiểu rồi.',
+        '<b>请 + động từ</b> = xin mời / làm ơn …: <b>请</b>再说一遍 – xin nói lại một lần.',
+        '<b>用 + ngôn ngữ + 怎么说?</b> = nói bằng … thế nào?: <b>用</b>汉语<b>怎么说</b>?',
+        '<b>觉得</b> = cảm thấy, thấy rằng: 我<b>觉得</b>汉字很难 – tôi thấy chữ Hán khó.'
+      ]
+    },
+    {
+      id: 'body', group: 'more', icon: '🧍', name: 'Cơ thể & Ngoại hình', sub: '身体',
+      vocab: [
+        { w: '身体', p: 'shēntǐ', vi: 'cơ thể; sức khỏe' },
+        { w: '头', p: 'tóu', vi: 'đầu' },
+        { w: '头发', p: 'tóufa', vi: 'tóc' },
+        { w: '眼睛', p: 'yǎnjing', vi: 'mắt' },
+        { w: '耳朵', p: 'ěrduo', vi: 'tai' },
+        { w: '鼻子', p: 'bízi', vi: 'mũi' },
+        { w: '嘴', p: 'zuǐ', vi: 'miệng' },
+        { w: '手', p: 'shǒu', vi: 'tay' },
+        { w: '脚', p: 'jiǎo', vi: 'bàn chân' },
+        { w: '腿', p: 'tuǐ', vi: 'chân (cẳng chân)' },
+        { w: '高', p: 'gāo', vi: 'cao' },
+        { w: '矮', p: 'ǎi', vi: 'thấp' },
+        { w: '胖', p: 'pàng', vi: 'béo' },
+        { w: '瘦', p: 'shòu', vi: 'gầy' },
+        { w: '长', p: 'cháng', vi: 'dài' }
+      ],
+      phrases: [
+        { w: '他 个子 很 高。', p: 'Tā gèzi hěn gāo.', vi: 'Anh ấy dáng người rất cao.' },
+        { w: '她 的 眼睛 很 大。', p: 'Tā de yǎnjing hěn dà.', vi: 'Mắt cô ấy rất to.' },
+        { w: '你 的 头发 真 漂亮！', p: 'Nǐ de tóufa zhēn piàoliang!', vi: 'Tóc bạn đẹp thật!' },
+        { w: '我 的 腿 很 疼。', p: 'Wǒ de tuǐ hěn téng.', vi: 'Chân tôi đau lắm.' },
+        { w: '你 最近 瘦 了！', p: 'Nǐ zuìjìn shòu le!', vi: 'Dạo này bạn gầy đi rồi!' },
+        { w: '多 运动，身体 好。', p: 'Duō yùndòng, shēntǐ hǎo.', vi: 'Vận động nhiều thì khỏe.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '你的新同事长什么样？', p: 'Nǐ de xīn tóngshì zhǎng shénme yàng?', vi: 'Đồng nghiệp mới của bạn trông thế nào?' },
+        { s: '王明', w: '他个子很高，有点儿瘦。', p: 'Tā gèzi hěn gāo, yǒudiǎnr shòu.', vi: 'Anh ấy cao, hơi gầy.' },
+        { s: '小兰', w: '头发长吗？', p: 'Tóufa cháng ma?', vi: 'Tóc dài không?' },
+        { s: '王明', w: '不长，他是短头发，眼睛很大。', p: 'Bù cháng, tā shì duǎn tóufa, yǎnjing hěn dà.', vi: 'Không dài, anh ấy tóc ngắn, mắt rất to.' },
+        { s: '小兰', w: '是不是那个穿蓝衣服的人？', p: 'Shì bu shì nàge chuān lán yīfu de rén?', vi: 'Có phải người mặc áo xanh kia không?' },
+        { s: '王明', w: '对，就是他！', p: 'Duì, jiù shì tā!', vi: 'Đúng, chính là anh ấy!' }
+      ],
+      reading: {
+        title: '我的爸爸 – Bố tôi',
+        text: [
+          { w: '我爸爸今年五十岁。', p: 'Wǒ bàba jīnnián wǔshí suì.', vi: 'Bố tôi năm nay 50 tuổi.' },
+          { w: '他个子不高，有点儿胖。', p: 'Tā gèzi bù gāo, yǒudiǎnr pàng.', vi: 'Bố không cao, hơi béo.' },
+          { w: '他每天早上去跑步，身体很好。', p: 'Tā měitiān zǎoshang qù pǎobù, shēntǐ hěn hǎo.', vi: 'Sáng nào bố cũng đi chạy bộ, sức khỏe rất tốt.' },
+          { w: '他的眼睛跟我的一样，都很大。', p: 'Tā de yǎnjing gēn wǒ de yíyàng, dōu hěn dà.', vi: 'Mắt bố giống mắt tôi, đều rất to.' }
+        ],
+        qs: [
+          { q: 'Bố người viết bao nhiêu tuổi?', o: ['40 tuổi', '50 tuổi', '60 tuổi'], a: 1 },
+          { q: 'Mỗi sáng bố làm gì?', o: ['Đi bơi', 'Chạy bộ', 'Đọc báo'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>长什么样?</b> (zhǎng shénme yàng) = trông thế nào? – hỏi về ngoại hình.',
+        'Tả người: <b>个子 + 高 / 矮</b> (dáng cao / thấp), <b>头发 + 长 / 短</b> (tóc dài / ngắn).',
+        '<b>Tính từ + 了</b> = đã trở nên …: 瘦<b>了</b> – gầy đi rồi, 胖<b>了</b> – béo lên rồi.',
+        '<b>A 跟 B 一样</b> = A giống B: 他的眼睛<b>跟</b>我的<b>一样</b>.'
+      ]
+    },
+    {
+      id: 'market', group: 'more', icon: '🍎', name: 'Chợ & Trái cây', sub: '买水果',
+      vocab: [
+        { w: '水果', p: 'shuǐguǒ', vi: 'hoa quả' },
+        { w: '苹果', p: 'píngguǒ', vi: 'táo' },
+        { w: '香蕉', p: 'xiāngjiāo', vi: 'chuối' },
+        { w: '西瓜', p: 'xīguā', vi: 'dưa hấu' },
+        { w: '葡萄', p: 'pútao', vi: 'nho' },
+        { w: '橙子', p: 'chéngzi', vi: 'cam' },
+        { w: '菜', p: 'cài', vi: 'rau; món ăn' },
+        { w: '鸡蛋', p: 'jīdàn', vi: 'trứng gà' },
+        { w: '斤', p: 'jīn', vi: 'cân (= 500g)' },
+        { w: '新鲜', p: 'xīnxiān', vi: 'tươi' },
+        { w: '超市', p: 'chāoshì', vi: 'siêu thị' },
+        { w: '市场', p: 'shìchǎng', vi: 'chợ' },
+        { w: '一共', p: 'yígòng', vi: 'tổng cộng' },
+        { w: '找', p: 'zhǎo', vi: 'trả lại (tiền thừa); tìm' }
+      ],
+      phrases: [
+        { w: '苹果 怎么 卖？', p: 'Píngguǒ zěnme mài?', vi: 'Táo bán thế nào?' },
+        { w: '一 斤 多少 钱？', p: 'Yì jīn duōshao qián?', vi: 'Một cân bao nhiêu tiền?' },
+        { w: '我 要 两 斤 香蕉。', p: 'Wǒ yào liǎng jīn xiāngjiāo.', vi: 'Tôi lấy hai cân chuối.' },
+        { w: '这些 葡萄 新鲜 吗？', p: 'Zhèxiē pútao xīnxiān ma?', vi: 'Chỗ nho này tươi không?' },
+        { w: '一共 多少 钱？', p: 'Yígòng duōshao qián?', vi: 'Tổng cộng bao nhiêu tiền?' },
+        { w: '找 你 五 块。', p: 'Zhǎo nǐ wǔ kuài.', vi: 'Trả lại bạn 5 tệ.' }
+      ],
+      dialogue: [
+        { s: '小兰', w: '老板，苹果怎么卖？', p: 'Lǎobǎn, píngguǒ zěnme mài?', vi: 'Chủ quán ơi, táo bán thế nào?' },
+        { s: '老板', w: '八块一斤，很新鲜！', p: 'Bā kuài yì jīn, hěn xīnxiān!', vi: '8 tệ một cân, tươi lắm!' },
+        { s: '小兰', w: '我要两斤。西瓜呢？', p: 'Wǒ yào liǎng jīn. Xīguā ne?', vi: 'Tôi lấy hai cân. Còn dưa hấu?' },
+        { s: '老板', w: '这个大的十二块。', p: 'Zhège dà de shí’èr kuài.', vi: 'Quả to này 12 tệ.' },
+        { s: '小兰', w: '好，也要这个。一共多少钱？', p: 'Hǎo, yě yào zhège. Yígòng duōshao qián?', vi: 'Được, lấy cả quả này. Tổng cộng bao nhiêu?' },
+        { s: '老板', w: '一共二十八块。', p: 'Yígòng èrshíbā kuài.', vi: 'Tổng cộng 28 tệ.' }
+      ],
+      reading: {
+        title: '去市场 – Đi chợ',
+        text: [
+          { w: '周末我常常跟妈妈去市场买菜。', p: 'Zhōumò wǒ chángcháng gēn māma qù shìchǎng mǎi cài.', vi: 'Cuối tuần tôi thường cùng mẹ đi chợ mua thức ăn.' },
+          { w: '市场的水果和菜都很新鲜，也比超市便宜。', p: 'Shìchǎng de shuǐguǒ hé cài dōu hěn xīnxiān, yě bǐ chāoshì piányi.', vi: 'Rau quả ở chợ đều rất tươi, lại rẻ hơn siêu thị.' },
+          { w: '妈妈喜欢买葡萄，我喜欢吃西瓜。', p: 'Māma xǐhuan mǎi pútao, wǒ xǐhuan chī xīguā.', vi: 'Mẹ thích mua nho, tôi thích ăn dưa hấu.' },
+          { w: '今天我们买了三斤苹果和十个鸡蛋。', p: 'Jīntiān wǒmen mǎi le sān jīn píngguǒ hé shí ge jīdàn.', vi: 'Hôm nay chúng tôi mua 3 cân táo và 10 quả trứng.' }
+        ],
+        qs: [
+          { q: 'Vì sao hai mẹ con đi chợ?', o: ['Tươi và rẻ hơn siêu thị', 'Vì gần nhà', 'Vì có nhiều đồ ăn vặt'], a: 0 },
+          { q: 'Hôm nay họ mua gì?', o: ['3 cân táo và 10 quả trứng', '2 cân nho', 'Một quả dưa hấu'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>… 怎么卖?</b> = … bán thế nào? – cách hỏi giá quen thuộc ở chợ.',
+        '<b>Giá + 一斤</b>: 八块<b>一斤</b> – 8 tệ một cân. Ở Trung Quốc <b>1 斤 = 500g</b>, 1 公斤 (gōngjīn) = 1kg.',
+        '<b>A 比 B + tính từ</b> = A … hơn B: 市场<b>比</b>超市便宜 – chợ rẻ hơn siêu thị.',
+        '<b>这些 / 那些</b> = những … này / những … kia: <b>这些</b>葡萄.'
+      ]
+    },
+    {
+      id: 'festival', group: 'social', icon: '🧧', name: 'Lễ Tết & Chúc mừng', sub: '节日',
+      vocab: [
+        { w: '节日', p: 'jiérì', vi: 'ngày lễ' },
+        { w: '春节', p: 'Chūnjié', vi: 'Tết Nguyên đán' },
+        { w: '中秋节', p: 'Zhōngqiūjié', vi: 'Tết Trung thu' },
+        { w: '生日', p: 'shēngrì', vi: 'sinh nhật' },
+        { w: '快乐', p: 'kuàilè', vi: 'vui vẻ' },
+        { w: '新年', p: 'xīnnián', vi: 'năm mới' },
+        { w: '礼物', p: 'lǐwù', vi: 'quà' },
+        { w: '红包', p: 'hóngbāo', vi: 'bao lì xì' },
+        { w: '月饼', p: 'yuèbing', vi: 'bánh trung thu' },
+        { w: '饺子', p: 'jiǎozi', vi: 'sủi cảo' },
+        { w: '祝', p: 'zhù', vi: 'chúc' },
+        { w: '送', p: 'sòng', vi: 'tặng' },
+        { w: '家人', p: 'jiārén', vi: 'người nhà' },
+        { w: '放假', p: 'fàngjià', vi: 'được nghỉ' }
+      ],
+      phrases: [
+        { w: '新年 快乐！', p: 'Xīnnián kuàilè!', vi: 'Chúc mừng năm mới!' },
+        { w: '生日 快乐！', p: 'Shēngrì kuàilè!', vi: 'Chúc mừng sinh nhật!' },
+        { w: '祝 你 身体 健康！', p: 'Zhù nǐ shēntǐ jiànkāng!', vi: 'Chúc bạn mạnh khỏe!' },
+        { w: '恭喜 发财！', p: 'Gōngxǐ fācái!', vi: 'Chúc phát tài!' },
+        { w: '这 是 送 给 你 的 礼物。', p: 'Zhè shì sòng gěi nǐ de lǐwù.', vi: 'Đây là quà tặng bạn.' },
+        { w: '春节 放 几 天 假？', p: 'Chūnjié fàng jǐ tiān jià?', vi: 'Tết được nghỉ mấy ngày?' }
+      ],
+      dialogue: [
+        { s: '王明', w: '小兰，春节你回越南吗？', p: 'Xiǎo Lán, Chūnjié nǐ huí Yuènán ma?', vi: 'Tiểu Lan, Tết bạn có về Việt Nam không?' },
+        { s: '小兰', w: '回！越南也过春节。', p: 'Huí! Yuènán yě guò Chūnjié.', vi: 'Có! Việt Nam cũng ăn Tết.' },
+        { s: '王明', w: '你们春节吃什么？', p: 'Nǐmen Chūnjié chī shénme?', vi: 'Tết các bạn ăn gì?' },
+        { s: '小兰', w: '我们吃粽子。你们呢？', p: 'Wǒmen chī zòngzi. Nǐmen ne?', vi: 'Bọn mình ăn bánh chưng. Còn các bạn?' },
+        { s: '王明', w: '我们吃饺子，还给孩子红包。', p: 'Wǒmen chī jiǎozi, hái gěi háizi hóngbāo.', vi: 'Bọn mình ăn sủi cảo, còn lì xì cho trẻ con.' },
+        { s: '小兰', w: '越南也有红包！新年快乐！', p: 'Yuènán yě yǒu hóngbāo! Xīnnián kuàilè!', vi: 'Việt Nam cũng lì xì! Chúc mừng năm mới!' }
+      ],
+      reading: {
+        title: '中秋节 – Tết Trung thu',
+        text: [
+          { w: '中秋节是农历八月十五。', p: 'Zhōngqiūjié shì nónglì bā yuè shíwǔ.', vi: 'Tết Trung thu là ngày 15 tháng 8 âm lịch.' },
+          { w: '这天晚上的月亮又大又圆。', p: 'Zhè tiān wǎnshang de yuèliang yòu dà yòu yuán.', vi: 'Tối hôm đó trăng vừa to vừa tròn.' },
+          { w: '家人在一起吃月饼、看月亮。', p: 'Jiārén zài yìqǐ chī yuèbing, kàn yuèliang.', vi: 'Cả nhà quây quần ăn bánh trung thu, ngắm trăng.' },
+          { w: '越南的孩子们还喜欢玩灯笼。', p: 'Yuènán de háizimen hái xǐhuan wán dēnglong.', vi: 'Trẻ em Việt Nam còn thích chơi đèn lồng.' }
+        ],
+        qs: [
+          { q: 'Tết Trung thu là ngày nào?', o: ['15/8 âm lịch', '1/1 âm lịch', '15/1 âm lịch'], a: 0 },
+          { q: 'Cả nhà cùng nhau làm gì?', o: ['Ăn sủi cảo', 'Ăn bánh trung thu, ngắm trăng', 'Đi du lịch'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>… 快乐!</b> = Chúc … vui vẻ: 新年<b>快乐</b>!, 生日<b>快乐</b>!',
+        '<b>祝 + người + lời chúc</b>: <b>祝</b>你身体健康! – Chúc bạn mạnh khỏe!',
+        '<b>又 A 又 B</b> = vừa A vừa B: 月亮<b>又</b>大<b>又</b>圆 – trăng vừa to vừa tròn.',
+        '<b>送给 + người</b> = tặng cho ai: 这是<b>送给</b>你的礼物.'
+      ]
     }
   ]
 };

@@ -5,11 +5,11 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
 ## Có gì bên trong
 - 🎵 **Pinyin & 4 thanh điệu** (tiếng Trung): biểu đồ thanh điệu, 23 thanh mẫu, 30 vận mẫu, quy tắc biến điệu, bài kiểm tra nghe thanh điệu
 - 🔤 **Bảng chữ Hangul** (tiếng Hàn): 21 nguyên âm, 19 phụ âm, công cụ tự ghép chữ, 7 âm patchim, 6 quy tắc biến âm, bài kiểm tra nghe chọn chữ
-- 25 chủ đề cho mỗi thứ tiếng:
+- 29 chủ đề cho mỗi thứ tiếng (415 từ vựng mỗi thứ tiếng):
   - Giao tiếp cơ bản: Chào hỏi, Số đếm, Gia đình, Thời gian, Ăn uống, Mua sắm, Hỏi đường, Sinh hoạt hằng ngày
   - ✈️ Du lịch & đi lại: Ở sân bay, Xe buýt – tàu điện & mua vé, Đi taxi & gọi xe, Ở khách sạn, Đổi tiền & thanh toán, Du lịch & tham quan, Gặp sự cố khi du lịch
-  - 🧳 Cuộc sống: Thời tiết, Sở thích, Đi khám bệnh & khẩn cấp, Công việc & học tập, Quán cà phê & trà sữa, Quần áo & màu sắc, Nhà cửa & thuê nhà
-  - 💞 Bạn bè & cảm xúc: Điện thoại & Internet, Kết bạn & hẹn gặp, Cảm xúc & tâm trạng
+  - 🧳 Cuộc sống: Thời tiết, Sở thích, Đi khám bệnh & khẩn cấp, Công việc & học tập, Quán cà phê & trà sữa, Quần áo & màu sắc, Nhà cửa & thuê nhà, Lớp học tiếng, Cơ thể & ngoại hình, Chợ & trái cây
+  - 💞 Bạn bè & cảm xúc: Điện thoại & Internet, Kết bạn & hẹn gặp, Cảm xúc & tâm trạng, Lễ Tết & chúc mừng
 - 📚 Từ vựng: thẻ lật có pinyin/phiên âm và giọng đọc
 - 🎧 Nghe: hội thoại (ẩn chữ / hiện phiên âm / dịch) + bài nghe 8 câu
 - 🗣️ Nói: nói theo câu mẫu, máy chấm phát âm từng chữ; nhập vai hội thoại
@@ -25,6 +25,7 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
   - 🎓 **Kiểm tra tổng hợp**: 20 câu nghe – đọc – viết theo phạm vi tự chọn, có tính giờ, lưu lịch sử và xem lại câu sai
 - ✍️ Viết có thêm **Nghe – chép chính tả**; ⌨️ phím tắt trên máy tính (Space lật thẻ, 1–3 chấm thẻ, 1–4 chọn đáp án)
 - 🌙 Chế độ tối (tự động theo máy hoặc chọn trong ⚙️)
+- 🆕 Tự báo khi có bản cập nhật mới; 📲 nút cài lên màn hình chính trong ⚙️
 - ⚡ Ôn tập nhanh, 🔥 chuỗi ngày học, ⭐ XP, mục tiêu mỗi ngày, 💾 sao lưu/khôi phục, 📲 cài lên màn hình chính & dùng không cần mạng
 
 ## Đưa lên GitHub Pages

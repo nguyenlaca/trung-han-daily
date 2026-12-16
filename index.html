@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trung Hàn Daily – Học tiếng Trung & tiếng Hàn từ con số 0</title>
-  <meta name="claude:search" content="Ứng dụng học tiếng Trung và tiếng Hàn cho người mới bắt đầu, giao diện tiếng Việt tông nâu ấm. Người học xem pinyin và thanh điệu, bảng chữ Hangul, lật thẻ từ vựng, nghe hội thoại, luyện nói, đọc bài ngắn và tập viết chữ theo 25 chủ đề giao tiếp, du lịch và cuộc sống, ôn tập ngắt quãng, tra câu nhanh, luyện nghe số, giá tiền, giờ và ngày tháng, xem lịch học và huy hiệu. Giống các app học ngoại ngữ kiểu flashcard có XP và chuỗi ngày học.">
+  <meta name="claude:search" content="Ứng dụng học tiếng Trung và tiếng Hàn cho người mới bắt đầu, giao diện tiếng Việt tông nâu ấm. Người học xem pinyin và thanh điệu, bảng chữ Hangul, lật thẻ từ vựng, nghe hội thoại, luyện nói, đọc bài ngắn và tập viết chữ theo 29 chủ đề giao tiếp, du lịch và cuộc sống, ôn tập ngắt quãng, tra câu nhanh, luyện nghe số, giá tiền, giờ và ngày tháng, xem lịch học và huy hiệu. Giống các app học ngoại ngữ kiểu flashcard có XP và chuỗi ngày học.">
   <meta name="description" content="Học tiếng Trung và tiếng Hàn cho người mới bắt đầu: pinyin, Hangul, từ vựng, nghe, nói, đọc, viết theo chủ đề.">
   <meta name="theme-color" content="#8b5a2b">
+  <meta name="app-version" content="dev">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,6 +81,13 @@
             <option value="50">50 XP – Vừa phải (~15 phút)</option>
             <option value="100">100 XP – Chăm chỉ (~30 phút)</option>
           </select>
+        </section>
+
+        <section class="set-card">
+          <h3>📲 Cài lên màn hình chính & dùng không cần mạng</h3>
+          <p class="small install-info" id="installInfo"></p>
+          <button type="button" class="btn primary small" id="installBtn" hidden>📲 Cài Trung Hàn Daily</button>
+          <div class="ver-row"><span class="muted small" id="verInfo"></span><button type="button" class="btn small" id="checkUpd">🔄 Kiểm tra cập nhật</button></div>
         </section>
 
         <div class="backup-box">

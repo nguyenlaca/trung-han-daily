@@ -1940,4 +1940,84 @@
   updateHeader();
   route();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  // ---------------- 🆕 Tự báo khi có bản cập nhật mới ----------------
+  // Mỗi lần đăng web, GitHub ghi mã phiên bản vào version.json; web so với mã của mình.
+  const APP_VER = (document.querySelector('meta[name="app-version"]') || {}).content || 'dev';
+  let newVer = null, lastCheck = 0;
+  if (/[?&]u=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  function applyUpdate(hash) {
+    try { sessionStorage.setItem('thdUpdTo', newVer || ''); } catch (e) { /* ignore */ }
+    if (typeof hash !== 'string') hash = location.hash;
+    location.replace(location.pathname + '?u=' + encodeURIComponent(newVer || Date.now()) + hash);
+  }
+  // Đang làm bài thì không tự tải lại, chỉ hiện thanh thông báo
+  const busy = () => !(!location.hash || /^#\/?(zh|ko)?\/?$/.test(location.hash)) || $('#settings').open || $('.big-view');
+  function showUpdateBar() {
+    if ($('#updBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'updBar'; bar.className = 'upd-bar';
+    bar.innerHTML = '<span>🆕 Đã có bản cập nhật mới</span><button class="btn small primary" id="updNow">Cập nhật</button><button class="upd-x" aria-label="Để sau">✕</button>';
+    document.body.appendChild(bar);
+    $('#updNow').onclick = () => applyUpdate();
+    $('.upd-x', bar).onclick = () => bar.remove();
+  }
+  async function checkUpdate(force) {
+    if (APP_VER === 'dev' || !navigator.onLine) return null;
+    if (!force && Date.now() - lastCheck < 60000) return null;
+    lastCheck = Date.now();
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const v = (await r.json()).v;
+      if (!v || v === APP_VER) return v;
+      newVer = v;
+      let tried = false; try { tried = sessionStorage.getItem('thdUpdTo') === v; } catch (e) { /* ignore */ }
+      if (!busy() && !tried) applyUpdate(); else showUpdateBar();
+      return v;
+    } catch (e) { return null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) checkUpdate(true); });
+  window.addEventListener('online', () => checkUpdate(true));
+  setTimeout(() => checkUpdate(true), 2500);
+  setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(); }, 30 * 60000);
+  $('.brand').addEventListener('click', e => { if (newVer) { e.preventDefault(); applyUpdate('#/' + L.id); } });
+
+  // ---------------- 📲 Cài lên màn hình chính ----------------
+  let installEvt = null;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function installInfo() {
+    const box = $('#installInfo'), btn = $('#installBtn'); if (!box) return;
+    let html;
+    if (!('serviceWorker' in navigator)) html = 'Trình duyệt này chưa hỗ trợ dùng khi không có mạng.';
+    else if (navigator.serviceWorker.controller) html = '✅ Web đã được lưu sẵn trên máy: mất mạng vẫn mở và học được.';
+    else html = '⏳ Đang lưu web vào máy để dùng khi không có mạng (tải lại trang một lần là xong).';
+    if (isStandalone()) html += '<br>📲 Bạn đang dùng bản đã cài trên màn hình chính.';
+    else if (isIOS) html += '<br>📲 <b>Cài trên iPhone:</b> mở web bằng <b>Safari</b> → bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên ↑) → chọn <b>“Thêm vào MH chính”</b> → <b>Thêm</b>.';
+    else if (!installEvt) html += '<br>📲 Để cài: mở menu trình duyệt (⋮) → <b>“Cài đặt ứng dụng”</b> hoặc <b>“Thêm vào màn hình chính”</b>.';
+    box.innerHTML = html;
+    btn.hidden = !installEvt || isStandalone();
+    $('#verInfo').textContent = APP_VER === 'dev' ? 'Phiên bản thử nghiệm' : `Phiên bản: ${APP_VER}`;
+  }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installInfo(); });
+  window.addEventListener('appinstalled', () => { installEvt = null; installInfo(); toast('📲 Đã cài Trung Hàn Daily lên máy!', 2600); });
+  $('#installBtn').onclick = async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch (e) { /* ignore */ }
+    installEvt = null; installInfo();
+  };
+  $('#checkUpd').onclick = async () => {
+    const b = $('#checkUpd'); b.disabled = true; b.textContent = '⏳ Đang kiểm tra…';
+    const v = await checkUpdate(true);
+    b.disabled = false; b.textContent = '🔄 Kiểm tra cập nhật';
+    if (!navigator.onLine) toast('📴 Đang không có mạng');
+    else if (APP_VER === 'dev') toast('Đây là bản thử nghiệm trên máy', 2200);
+    else if (v && v === APP_VER) toast('✅ Bạn đang dùng bản mới nhất', 2200);
+    else if (!v) toast('Chưa kiểm tra được, thử lại sau nhé', 2200);
+  };
+  $('#openSettings').addEventListener('click', installInfo);
+  window.addEventListener('offline', () => toast('📴 Mất mạng – bạn vẫn học tiếp được, tiến độ lưu trên máy.', 3200));
 })();

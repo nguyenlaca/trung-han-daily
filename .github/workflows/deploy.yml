@@ -31,6 +31,10 @@ jobs:
           V="${GITHUB_SHA::7}"
           sed -i -E "s/\?v=[0-9a-z]+/?v=$V/g" _site/index.html _site/sw.js
           sed -i -E "s/thd-v[0-9a-z]+/thd-$V/" _site/sw.js
+          # Web tự kiểm tra version.json để báo "Đã có bản cập nhật mới"
+          sed -i "s/name=\"app-version\" content=\"dev\"/name=\"app-version\" content=\"$V\"/" _site/index.html
+          printf '{"v":"%s","time":"%s"}\n' "$V" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/version.json
+          grep -c "$V" _site/index.html _site/sw.js
 
       - uses: actions/configure-pages@v5
 

@@ -12,6 +12,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.url.includes('version.json')) return; // luôn hỏi mạng, không lưu
   e.respondWith(fetch(req).then(res => {
     if (res.ok && (new URL(req.url).origin === location.origin || /fonts\.(googleapis|gstatic)\.com/.test(req.url))) {
       const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy));

@@ -1375,6 +1375,224 @@ window.LANGS.ko = {
         '<b>-지만</b> = nhưng: 피곤했<b>지만</b> 행복했어요 – mệt nhưng hạnh phúc.',
         '<b>-아/어졌어요</b> = đã trở nên …: 좋<b>아졌어요</b> – đã tốt lên.'
       ]
+    },
+    {
+      id: 'class', group: 'more', icon: '🏫', name: 'Lớp học tiếng', sub: '한국어 수업',
+      vocab: [
+        { w: '선생님', p: 'seonsaengnim', vi: 'giáo viên' },
+        { w: '학생', p: 'haksaeng', vi: 'học sinh' },
+        { w: '수업', p: 'sueop', vi: 'buổi học, giờ học' },
+        { w: '질문', p: 'jilmun', vi: 'câu hỏi' },
+        { w: '대답하다', p: 'daedapada', vi: 'trả lời' },
+        { w: '뜻', p: 'tteut', vi: 'nghĩa' },
+        { w: '알다', p: 'alda', vi: 'biết' },
+        { w: '모르다', p: 'moreuda', vi: 'không biết' },
+        { w: '이해하다', p: 'ihaehada', vi: 'hiểu' },
+        { w: '다시', p: 'dasi', vi: 'lại, lần nữa' },
+        { w: '천천히', p: 'cheoncheonhi', vi: 'chậm rãi' },
+        { w: '숙제', p: 'sukje', vi: 'bài tập về nhà' },
+        { w: '시험', p: 'siheom', vi: 'bài thi' },
+        { w: '단어', p: 'daneo', vi: 'từ vựng' }
+      ],
+      phrases: [
+        { w: '선생님, 질문이 있어요.', p: 'Seonsaengnim, jilmuni isseoyo.', vi: 'Thưa cô, em có câu hỏi.' },
+        { w: '이 단어는 무슨 뜻이에요?', p: 'I daneoneun museun tteusieyo?', vi: 'Từ này nghĩa là gì?' },
+        { w: '다시 한번 말해 주세요.', p: 'Dasi hanbeon malhae juseyo.', vi: 'Xin nói lại một lần nữa.' },
+        { w: '천천히 말해 주세요.', p: 'Cheoncheonhi malhae juseyo.', vi: 'Xin nói chậm thôi.' },
+        { w: '잘 모르겠어요.', p: 'Jal moreugesseoyo.', vi: 'Tôi không rõ lắm.' },
+        { w: '한국어로 뭐라고 해요?', p: 'Hangugeoro mworago haeyo?', vi: 'Tiếng Hàn nói là gì?' }
+      ],
+      dialogue: [
+        { s: '선생님', w: '여러분, 안녕하세요! 수업을 시작할게요.', p: 'Yeoreobun, annyeonghaseyo! Sueobeul sijakhalgeyo.', vi: 'Chào các em! Cô bắt đầu buổi học nhé.' },
+        { s: '란', w: '선생님, 질문이 있어요.', p: 'Seonsaengnim, jilmuni isseoyo.', vi: 'Thưa cô, em có câu hỏi.' },
+        { s: '선생님', w: '네, 말해 보세요.', p: 'Ne, malhae boseyo.', vi: 'Ừ, em nói đi.' },
+        { s: '란', w: '이 단어는 무슨 뜻이에요?', p: 'I daneoneun museun tteusieyo?', vi: 'Từ này nghĩa là gì ạ?' },
+        { s: '선생님', w: '‘춥다’는 ‘덥다’의 반대말이에요.', p: '‘Chupda’neun ‘deopda’ui bandaemarieyo.', vi: '“춥다” là từ trái nghĩa của “덥다” (nóng) – tức là lạnh.' },
+        { s: '란', w: '아, 이해했어요. 감사합니다!', p: 'A, ihaehaesseoyo. Gamsahamnida!', vi: 'À, em hiểu rồi. Cảm ơn cô!' },
+        { s: '선생님', w: '오늘 숙제는 단어 열 개 쓰기예요.', p: 'Oneul sukjeneun daneo yeol gae sseugiyeyo.', vi: 'Bài tập hôm nay là viết 10 từ.' }
+      ],
+      reading: {
+        title: '한국어 수업 – Lớp tiếng Hàn',
+        text: [
+          { w: '저는 일주일에 세 번 한국어 수업을 들어요.', p: 'Jeoneun iljuire se beon hangugeo sueobeul deureoyo.', vi: 'Mỗi tuần tôi học 3 buổi tiếng Hàn.' },
+          { w: '우리 선생님은 친절하시고 천천히 말씀하세요.', p: 'Uri seonsaengnimeun chinjeolhasigo cheoncheonhi malsseumhaseyo.', vi: 'Cô giáo chúng tôi tốt bụng và nói chậm rãi.' },
+          { w: '한국어 문법은 어렵지만 재미있어요.', p: 'Hangugeo munbeobeun eoryeopjiman jaemiisseoyo.', vi: 'Ngữ pháp tiếng Hàn khó nhưng thú vị.' },
+          { w: '다음 달에 시험이 있어서 열심히 공부해야 해요.', p: 'Daeum dare siheomi isseoseo yeolsimhi gongbuhaeya haeyo.', vi: 'Tháng sau có bài thi nên tôi phải học chăm chỉ.' }
+        ],
+        qs: [
+          { q: 'Mỗi tuần người viết học mấy buổi?', o: ['Hai buổi', 'Ba buổi', 'Năm buổi'], a: 1 },
+          { q: 'Người viết thấy ngữ pháp tiếng Hàn thế nào?', o: ['Dễ và vui', 'Khó nhưng thú vị', 'Khó và chán'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>-아/어 주세요</b> = làm ơn … giúp tôi: 천천히 말해 <b>주세요</b>.',
+        '<b>무슨 뜻이에요?</b> = nghĩa là gì?: 이 단어는 <b>무슨 뜻이에요</b>?',
+        '<b>-(으)로 뭐라고 해요?</b> = nói bằng … là gì?: 한국어<b>로 뭐라고 해요</b>?',
+        '<b>-아/어야 해요</b> = phải …: 공부<b>해야 해요</b> – phải học.'
+      ]
+    },
+    {
+      id: 'body', group: 'more', icon: '🧍', name: 'Cơ thể & Ngoại hình', sub: '몸과 외모',
+      vocab: [
+        { w: '몸', p: 'mom', vi: 'cơ thể' },
+        { w: '머리', p: 'meori', vi: 'đầu; tóc' },
+        { w: '눈', p: 'nun', vi: 'mắt' },
+        { w: '귀', p: 'gwi', vi: 'tai' },
+        { w: '코', p: 'ko', vi: 'mũi' },
+        { w: '입', p: 'ip', vi: 'miệng' },
+        { w: '손', p: 'son', vi: 'bàn tay' },
+        { w: '발', p: 'bal', vi: 'bàn chân' },
+        { w: '다리', p: 'dari', vi: 'chân (cẳng chân)' },
+        { w: '키', p: 'ki', vi: 'chiều cao' },
+        { w: '크다', p: 'keuda', vi: 'to, cao' },
+        { w: '짧다', p: 'jjalda', vi: 'ngắn' },
+        { w: '길다', p: 'gilda', vi: 'dài' },
+        { w: '날씬하다', p: 'nalssinhada', vi: 'thon thả' },
+        { w: '마르다', p: 'mareuda', vi: 'gầy' }
+      ],
+      phrases: [
+        { w: '그 사람은 키가 커요.', p: 'Geu sarameun kiga keoyo.', vi: 'Người đó cao.' },
+        { w: '눈이 정말 예뻐요.', p: 'Nuni jeongmal yeppeoyo.', vi: 'Mắt đẹp thật.' },
+        { w: '머리가 길어요.', p: 'Meoriga gireoyo.', vi: 'Tóc dài.' },
+        { w: '다리가 아파요.', p: 'Dariga apayo.', vi: 'Chân tôi đau.' },
+        { w: '요즘 살이 빠졌어요?', p: 'Yojeum sari ppajyeosseoyo?', vi: 'Dạo này bạn giảm cân à?' },
+        { w: '운동을 많이 하면 건강해요.', p: 'Undongeul mani hamyeon geonganghaeyo.', vi: 'Vận động nhiều thì khỏe.' }
+      ],
+      dialogue: [
+        { s: '란', w: '새 동료는 어떻게 생겼어요?', p: 'Sae dongnyoneun eotteoke saenggyeosseoyo?', vi: 'Đồng nghiệp mới trông thế nào?' },
+        { s: '민수', w: '키가 크고 좀 말랐어요.', p: 'Kiga keugo jom mallasseoyo.', vi: 'Cao và hơi gầy.' },
+        { s: '란', w: '머리가 길어요?', p: 'Meoriga gireoyo?', vi: 'Tóc dài không?' },
+        { s: '민수', w: '아니요, 머리가 짧고 눈이 커요.', p: 'Aniyo, meoriga jjalgo nuni keoyo.', vi: 'Không, tóc ngắn và mắt to.' },
+        { s: '란', w: '저기 파란 옷 입은 사람이에요?', p: 'Jeogi paran ot ibeun saramieyo?', vi: 'Có phải người mặc áo xanh đằng kia không?' },
+        { s: '민수', w: '네, 맞아요!', p: 'Ne, majayo!', vi: 'Đúng rồi!' }
+      ],
+      reading: {
+        title: '우리 아버지 – Bố tôi',
+        text: [
+          { w: '우리 아버지는 올해 쉰 살이세요.', p: 'Uri abeojineun olhae swin sariseyo.', vi: 'Bố tôi năm nay 50 tuổi.' },
+          { w: '키가 크지 않고 조금 뚱뚱하세요.', p: 'Kiga keuji anko jogeum ttungttunghaseyo.', vi: 'Bố không cao và hơi béo.' },
+          { w: '매일 아침 달리기를 하셔서 건강하세요.', p: 'Maeil achim dalligireul hasyeoseo geonganghaseyo.', vi: 'Sáng nào bố cũng chạy bộ nên rất khỏe.' },
+          { w: '아버지 눈은 제 눈하고 똑같이 커요.', p: 'Abeoji nuneun je nunhago ttokgachi keoyo.', vi: 'Mắt bố to giống hệt mắt tôi.' }
+        ],
+        qs: [
+          { q: 'Bố người viết bao nhiêu tuổi?', o: ['40 tuổi', '50 tuổi', '60 tuổi'], a: 1 },
+          { q: 'Mỗi sáng bố làm gì?', o: ['Đi bơi', 'Chạy bộ', 'Đọc báo'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>어떻게 생겼어요?</b> = trông thế nào? – hỏi về ngoại hình.',
+        'Tả người: <b>키가 크다 / 작다</b> (cao / thấp), <b>머리가 길다 / 짧다</b> (tóc dài / ngắn).',
+        '<b>-고</b> = và (nối hai đặc điểm): 키가 크<b>고</b> 말랐어요.',
+        '<b>-(으)시-</b> là kính ngữ, dùng khi nói về người lớn tuổi: 아버지는 건강하<b>세요</b>.'
+      ]
+    },
+    {
+      id: 'market', group: 'more', icon: '🍎', name: 'Chợ & Trái cây', sub: '시장과 과일',
+      vocab: [
+        { w: '과일', p: 'gwail', vi: 'hoa quả' },
+        { w: '사과', p: 'sagwa', vi: 'táo' },
+        { w: '바나나', p: 'banana', vi: 'chuối' },
+        { w: '수박', p: 'subak', vi: 'dưa hấu' },
+        { w: '포도', p: 'podo', vi: 'nho' },
+        { w: '귤', p: 'gyul', vi: 'quýt' },
+        { w: '채소', p: 'chaeso', vi: 'rau' },
+        { w: '계란', p: 'gyeran', vi: 'trứng gà' },
+        { w: '개', p: 'gae', vi: 'cái, quả (đơn vị đếm)' },
+        { w: '신선하다', p: 'sinseonhada', vi: 'tươi' },
+        { w: '마트', p: 'mateu', vi: 'siêu thị' },
+        { w: '시장', p: 'sijang', vi: 'chợ' },
+        { w: '전부', p: 'jeonbu', vi: 'tất cả, tổng cộng' },
+        { w: '깎다', p: 'kkakda', vi: 'bớt giá; gọt' }
+      ],
+      phrases: [
+        { w: '사과 얼마예요?', p: 'Sagwa eolmayeyo?', vi: 'Táo bao nhiêu tiền?' },
+        { w: '한 개에 얼마예요?', p: 'Han gaee eolmayeyo?', vi: 'Một quả bao nhiêu?' },
+        { w: '바나나 한 송이 주세요.', p: 'Banana han songi juseyo.', vi: 'Cho tôi một nải chuối.' },
+        { w: '이 포도 신선해요?', p: 'I podo sinseonhaeyo?', vi: 'Nho này tươi không?' },
+        { w: '전부 얼마예요?', p: 'Jeonbu eolmayeyo?', vi: 'Tất cả bao nhiêu tiền?' },
+        { w: '좀 깎아 주세요.', p: 'Jom kkakka juseyo.', vi: 'Bớt cho tôi chút đi.' }
+      ],
+      dialogue: [
+        { s: '란', w: '사장님, 사과 얼마예요?', p: 'Sajangnim, sagwa eolmayeyo?', vi: 'Ông chủ ơi, táo bao nhiêu ạ?' },
+        { s: '주인', w: '다섯 개에 만 원이에요. 아주 신선해요!', p: 'Daseot gaee man wonieyo. Aju sinseonhaeyo!', vi: '5 quả 10.000 won. Tươi lắm!' },
+        { s: '란', w: '다섯 개 주세요. 수박은요?', p: 'Daseot gae juseyo. Subageunyo?', vi: 'Cho tôi 5 quả. Còn dưa hấu?' },
+        { s: '주인', w: '수박은 한 통에 이만 원이에요.', p: 'Subageun han tonge iman wonieyo.', vi: 'Dưa hấu 20.000 won một quả.' },
+        { s: '란', w: '좀 깎아 주세요.', p: 'Jom kkakka juseyo.', vi: 'Bớt cho tôi chút đi.' },
+        { s: '주인', w: '그럼 전부 이만 오천 원만 주세요.', p: 'Geureom jeonbu iman ocheon wonman juseyo.', vi: 'Vậy tất cả đưa tôi 25.000 won thôi.' }
+      ],
+      reading: {
+        title: '시장에 가요 – Đi chợ',
+        text: [
+          { w: '주말에 저는 엄마하고 시장에 자주 가요.', p: 'Jumare jeoneun eommahago sijange jaju gayo.', vi: 'Cuối tuần tôi hay đi chợ với mẹ.' },
+          { w: '시장 과일과 채소는 신선하고 마트보다 싸요.', p: 'Sijang gwailgwa chaesoneun sinseonhago mateuboda ssayo.', vi: 'Rau quả ở chợ tươi và rẻ hơn siêu thị.' },
+          { w: '엄마는 포도를 좋아하시고 저는 수박을 좋아해요.', p: 'Eommaneun podoreul joahasigo jeoneun subageul joahaeyo.', vi: 'Mẹ thích nho, còn tôi thích dưa hấu.' },
+          { w: '오늘은 사과 다섯 개하고 계란 열 개를 샀어요.', p: 'Oneureun sagwa daseot gaehago gyeran yeol gaereul sasseoyo.', vi: 'Hôm nay chúng tôi mua 5 quả táo và 10 quả trứng.' }
+        ],
+        qs: [
+          { q: 'Vì sao hai mẹ con đi chợ?', o: ['Tươi và rẻ hơn siêu thị', 'Vì gần nhà', 'Vì có nhiều đồ ăn vặt'], a: 0 },
+          { q: 'Hôm nay họ mua gì?', o: ['5 quả táo và 10 quả trứng', '2 chùm nho', 'Một quả dưa hấu'], a: 0 }
+        ]
+      },
+      grammar: [
+        '<b>Số lượng + 에 + giá</b>: 다섯 개<b>에</b> 만 원 – 5 quả 10.000 won.',
+        'Đếm đồ vật: <b>số thuần Hàn + 개</b>: 한 개, 두 개, 다섯 개, 열 개.',
+        '<b>A보다 + tính từ</b> = … hơn A: 마트<b>보다</b> 싸요 – rẻ hơn siêu thị.',
+        '<b>깎아 주세요</b> = bớt giá cho tôi – câu trả giá quen thuộc ở chợ Hàn Quốc.'
+      ]
+    },
+    {
+      id: 'festival', group: 'social', icon: '🧧', name: 'Lễ Tết & Chúc mừng', sub: '명절과 축하',
+      vocab: [
+        { w: '명절', p: 'myeongjeol', vi: 'ngày lễ truyền thống' },
+        { w: '설날', p: 'seollal', vi: 'Tết Nguyên đán' },
+        { w: '추석', p: 'chuseok', vi: 'Tết Trung thu (Chuseok)' },
+        { w: '생일', p: 'saengil', vi: 'sinh nhật' },
+        { w: '축하하다', p: 'chukahada', vi: 'chúc mừng' },
+        { w: '새해', p: 'saehae', vi: 'năm mới' },
+        { w: '선물', p: 'seonmul', vi: 'quà' },
+        { w: '세뱃돈', p: 'sebaetdon', vi: 'tiền mừng tuổi' },
+        { w: '떡국', p: 'tteokguk', vi: 'canh bánh gạo' },
+        { w: '송편', p: 'songpyeon', vi: 'bánh songpyeon (Chuseok)' },
+        { w: '가족', p: 'gajok', vi: 'gia đình' },
+        { w: '고향', p: 'gohyang', vi: 'quê hương' },
+        { w: '휴가', p: 'hyuga', vi: 'kỳ nghỉ' },
+        { w: '파티', p: 'pati', vi: 'bữa tiệc' }
+      ],
+      phrases: [
+        { w: '새해 복 많이 받으세요!', p: 'Saehae bok mani badeuseyo!', vi: 'Chúc mừng năm mới!' },
+        { w: '생일 축하해요!', p: 'Saengil chukahaeyo!', vi: 'Chúc mừng sinh nhật!' },
+        { w: '건강하세요!', p: 'Geonganghaseyo!', vi: 'Chúc bạn mạnh khỏe!' },
+        { w: '이거 선물이에요.', p: 'Igeo seonmurieyo.', vi: 'Đây là quà.' },
+        { w: '추석에 고향에 가요?', p: 'Chuseoge gohyange gayo?', vi: 'Chuseok bạn có về quê không?' },
+        { w: '즐거운 명절 보내세요!', p: 'Jeulgeoun myeongjeol bonaeseyo!', vi: 'Chúc ngày lễ vui vẻ!' }
+      ],
+      dialogue: [
+        { s: '민수', w: '란 씨, 설날에 베트남에 가요?', p: 'Ran ssi, seollare beteuname gayo?', vi: 'Lan ơi, Tết bạn có về Việt Nam không?' },
+        { s: '란', w: '네! 베트남도 설날을 지내요.', p: 'Ne! Beteunamdo seollareul jinaeyo.', vi: 'Có! Việt Nam cũng ăn Tết.' },
+        { s: '민수', w: '베트남에서는 설날에 뭘 먹어요?', p: 'Beteunameseoneun seollare mwol meogeoyo?', vi: 'Ở Việt Nam Tết ăn gì?' },
+        { s: '란', w: '반쯩이라는 떡을 먹어요. 한국은요?', p: 'Banjjeungiraneun tteogeul meogeoyo. Hangugeunyo?', vi: 'Bọn mình ăn bánh gọi là bánh chưng. Còn Hàn Quốc?' },
+        { s: '민수', w: '떡국을 먹고 아이들한테 세뱃돈을 줘요.', p: 'Tteokgugeul meokgo aideulhante sebaetdoneul jwoyo.', vi: 'Ăn canh bánh gạo và mừng tuổi cho trẻ con.' },
+        { s: '란', w: '베트남에도 세뱃돈이 있어요! 새해 복 많이 받으세요!', p: 'Beteunamedo sebaetdoni isseoyo! Saehae bok mani badeuseyo!', vi: 'Việt Nam cũng có lì xì! Chúc mừng năm mới!' }
+      ],
+      reading: {
+        title: '추석 – Tết Chuseok',
+        text: [
+          { w: '추석은 음력 팔월 십오일이에요.', p: 'Chuseogeun eumnyeok parwol siboirieyo.', vi: 'Chuseok là ngày 15 tháng 8 âm lịch.' },
+          { w: '이날 밤에는 달이 아주 크고 둥글어요.', p: 'Inal bameneun dari aju keugo dunggeureoyo.', vi: 'Đêm đó trăng rất to và tròn.' },
+          { w: '가족들이 모여서 송편을 먹고 달을 봐요.', p: 'Gajokdeuri moyeoseo songpyeoneul meokgo dareul bwayo.', vi: 'Cả nhà tụ họp, ăn bánh songpyeon và ngắm trăng.' },
+          { w: '베트남 아이들은 이날 등불을 가지고 놀아요.', p: 'Beteunam aideureun inal deungbureul gajigo norayo.', vi: 'Trẻ em Việt Nam ngày này chơi đèn lồng.' }
+        ],
+        qs: [
+          { q: 'Chuseok là ngày nào?', o: ['15/8 âm lịch', '1/1 âm lịch', '15/1 âm lịch'], a: 0 },
+          { q: 'Cả nhà cùng nhau làm gì?', o: ['Ăn canh bánh gạo', 'Ăn bánh songpyeon, ngắm trăng', 'Đi du lịch'], a: 1 }
+        ]
+      },
+      grammar: [
+        '<b>새해 복 많이 받으세요</b> = Chúc mừng năm mới (nghĩa đen: năm mới nhận thật nhiều phúc).',
+        '<b>Danh từ + 축하해요</b> = chúc mừng …: 생일 <b>축하해요</b>, 결혼 <b>축하해요</b> (chúc mừng đám cưới).',
+        '<b>-(이)라는</b> = gọi là …: 반쯩<b>이라는</b> 떡 – loại bánh gọi là bánh chưng.',
+        '<b>-아/어서</b> nối hai hành động nối tiếp: 모<b>여서</b> 송편을 먹어요 – tụ họp rồi ăn bánh.'
+      ]
     }
   ]
 };
