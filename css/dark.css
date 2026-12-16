@@ -1,0 +1,59 @@
+/* 🌙 Chế độ tối – tông nâu ấm, bật trong ⚙️ Cài đặt (html.dark) */
+html.dark { color-scheme: dark; }
+html.dark {
+  --bg: #1b1511; --card: #28201a; --ink: #f1e6d8; --muted: #b5a08b; --line: #40332a;
+  --primary: #e2ab70; --primary-2: #cf9459; --primary-soft: #3a2c20;
+  --accent: #e39b55; --accent-soft: #3b2a1c;
+  --good: #4ade80; --good-soft: #173020; --bad: #f87171; --bad-soft: #3b1d1d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .28);
+}
+html.dark .topbar { background: rgba(27, 21, 17, .92); }
+html.dark .btn:hover { background: #33281f; }
+html.dark .btn.primary, html.dark .chip.on, html.dark .rv-mode.on { color: #1b1511; }
+html.dark .rv-mode.on small { color: #3b2a1e; }
+html.dark .pill { color: #1b1511; }
+html.dark .btn.good { border-color: #2f5a3d; color: #86efac; }
+html.dark .btn.warn { border-color: #5a3a1e; color: #fdba74; }
+html.dark .btn.half { background: #3a3118; border-color: #5a4a1e; color: #fcd34d; }
+html.dark .btn.round.big { border-color: #5a4430; }
+html.dark .bar { background: #3a2e24; }
+html.dark .bar i { background: linear-gradient(90deg, var(--primary), #f0c48e); }
+html.dark .hero { background: linear-gradient(135deg, #3f2814 0%, #6a4320 55%, #9a6635 140%); }
+html.dark .hero .btn.primary { color: #6f4520; }
+html.dark .hero .bar { background: rgba(255,255,255,.2); }
+html.dark .topic-card:hover, html.dark .abc-tile:hover, html.dark .lang-opt:hover, html.dark .tone-tile:hover, html.dark .sent2:hover { border-color: #6a5038; }
+html.dark .dot { background: #3a2e24; color: #a08a74; }
+html.dark .topic-card.travel, html.dark .tool-card { background: linear-gradient(180deg, var(--card) 70%, #33271e); }
+html.dark .basics-card { border-color: #6a4a28; background: linear-gradient(160deg, #28201a, #3b2a1c); }
+html.dark .flash .front { background: linear-gradient(160deg, #28201a, #33271e); }
+html.dark .flash .back { background: linear-gradient(160deg, #28201a, #3a2a1e); }
+html.dark .word.vi { color: #fdba74; }
+html.dark .bubble { background: #33281f; }
+html.dark .opt.right, html.dark .feedback.ok, html.dark .wd.hit, html.dark .g-mis .good { color: #86efac; }
+html.dark .opt.wrong, html.dark .feedback.bad, html.dark .wd.miss { color: #fca5a5; }
+html.dark .feedback.near, html.dark .notice { background: #3a3118; border-color: #5a4a1e; color: #fcd34d; }
+html.dark .chips.answer, html.dark .set-card, html.dark .backup-box, html.dark .pb-item.word, html.dark .gram-link { background: #221a15; }
+html.dark .gram-link:hover { background: #2e241c; }
+html.dark .chip { border-color: #4a3a2e; box-shadow: 0 2px 0 #3a2e24; color: var(--ink); }
+html.dark .turn { background: #2e241c; }
+html.dark .passage .sent.reading, html.dark .sent2.reading { background: #4a3620; }
+html.dark .passage .w.on, html.dark .tw.on { background: #5a4020; box-shadow: 0 0 0 2px #5a4020; }
+html.dark .translation { color: #fdba74; }
+html.dark .pb-search input, html.dark .text-in { background: #1b1511; color: var(--ink); }
+html.dark .toast, html.dark .upd-bar { background: #f1e6d8; color: #1b1511; }
+html.dark mark { background: #6a5418; }
+html.dark .pa-i { background: #1e2c40; color: #93c5fd; }
+html.dark .pa-f { color: #86efac; }
+html.dark .pa-t { color: #fdba74; }
+html.dark .tone-svg line { stroke: #4a3a2e; }
+html.dark .hw-cell {
+  background-image: linear-gradient(to right, transparent calc(50% - .5px), #40332a calc(50% - .5px), #40332a calc(50% + .5px), transparent calc(50% + .5px)),
+                    linear-gradient(to bottom, transparent calc(50% - .5px), #40332a calc(50% - .5px), #40332a calc(50% + .5px), transparent calc(50% + .5px));
+}
+html.dark .trace-guide { color: #40332a; }
+html.dark .badge.got { background: linear-gradient(180deg, #3b2a1c, #4a3620); box-shadow: inset 0 0 0 2px #8a6a3a; }
+html.dark .badge .b-date, html.dark .ex-hist b.ok { color: #86efac; }
+html.dark .tp-dots i.on, html.dark .srs-card.done { background-color: #4ade80; }
+html.dark .srs-card.done { background-color: var(--card); border-left-color: #4ade80; }
+html.dark dialog::backdrop { background: rgba(0, 0, 0, .6); }
+html.dark .hc.fut { outline-color: #40332a; }

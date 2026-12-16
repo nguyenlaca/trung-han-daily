@@ -175,3 +175,18 @@ kbd { font: inherit; font-size: .78rem; background: var(--card); border: 1px sol
   .write-seg .seg-btn { font-size: .8rem; }
   .st-v { font-size: 1.25rem; }
 }
+.rule-h { margin: 16px 0 2px; font-size: 1rem; }
+.rule-ex { display: flex; flex-wrap: wrap; gap: 8px; }
+.rule-ex .chip small { font-family: 'Be Vietnam Pro', sans-serif; font-size: .78rem; color: var(--muted); font-weight: 500; }
+.quick summary { cursor: pointer; list-style: none; }
+.quick summary::-webkit-details-marker { display: none; }
+.quick summary::before { content: '▸ '; color: var(--primary); }
+.quick[open] summary::before { content: '▾ '; }
+.qtable td { vertical-align: top; padding-top: 8px; padding-bottom: 8px; }
+.qtable td:first-child { white-space: nowrap; }
+@media (max-width: 520px) { .qtable td:nth-child(2) { font-size: .85rem; } .qtable td:nth-child(3) { font-size: .9rem; } }
+.ex-part { display: inline-block; font-size: .75rem; font-weight: 700; background: var(--primary-soft); color: var(--primary); border-radius: 999px; padding: 1px 8px; margin-right: 4px; vertical-align: middle; }
+.ex-timer { position: sticky; top: 70px; z-index: 4; width: max-content; margin: 0 0 8px auto; background: var(--card); border-radius: 999px; box-shadow: var(--shadow); padding: 4px 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ex-wrong { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 8px; }
+.ex-hist b.ok { color: #146c35; }
+#exScope .chip small { opacity: .7; }

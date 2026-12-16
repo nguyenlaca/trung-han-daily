@@ -16,8 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <link rel="stylesheet" href="css/extra.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/extra.css?v=6">
+  <link rel="stylesheet" href="css/dark.css?v=6">
+  <script>/* áp chế độ tối ngay để không bị nháy trắng */try{var th=((JSON.parse(localStorage.getItem('trungHanDaily.v1'))||{}).settings||{}).theme||'auto';if(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
   <header class="topbar">
@@ -62,6 +64,13 @@
         <section class="set-card">
           <h3>🔤 Hiển thị</h3>
           <label class="switch"><input type="checkbox" id="phonChk"> Hiện pinyin / phiên âm dưới chữ (nên bật khi mới học)</label>
+          <label>Giao diện
+            <select id="themeSel" aria-label="Giao diện">
+              <option value="auto">🌓 Tự động theo máy</option>
+              <option value="light">☀️ Sáng</option>
+              <option value="dark">🌙 Tối (học buổi tối đỡ chói)</option>
+            </select>
+          </label>
         </section>
 
         <section class="set-card">
@@ -99,8 +108,8 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/data-zh.js?v=5"></script>
-  <script src="js/data-ko.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/data-zh.js?v=6"></script>
+  <script src="js/data-ko.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

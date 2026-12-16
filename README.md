@@ -4,7 +4,7 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
 
 ## Có gì bên trong
 - 🎵 **Pinyin & 4 thanh điệu** (tiếng Trung): biểu đồ thanh điệu, 23 thanh mẫu, 30 vận mẫu, quy tắc biến điệu, bài kiểm tra nghe thanh điệu
-- 🔤 **Bảng chữ Hangul** (tiếng Hàn): 21 nguyên âm, 19 phụ âm, công cụ tự ghép chữ, 7 âm patchim, bài kiểm tra nghe chọn chữ
+- 🔤 **Bảng chữ Hangul** (tiếng Hàn): 21 nguyên âm, 19 phụ âm, công cụ tự ghép chữ, 7 âm patchim, 6 quy tắc biến âm, bài kiểm tra nghe chọn chữ
 - 25 chủ đề cho mỗi thứ tiếng:
   - Giao tiếp cơ bản: Chào hỏi, Số đếm, Gia đình, Thời gian, Ăn uống, Mua sắm, Hỏi đường, Sinh hoạt hằng ngày
   - ✈️ Du lịch & đi lại: Ở sân bay, Xe buýt – tàu điện & mua vé, Đi taxi & gọi xe, Ở khách sạn, Đổi tiền & thanh toán, Du lịch & tham quan, Gặp sự cố khi du lịch
@@ -19,10 +19,12 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
   - 🧠 **Ôn tập ngắt quãng (SRS)**: từ đã lật thẻ tự vào lịch ôn 1 → 3 → 7 → 21 → 60 → 120 ngày; quên thì ôn lại ngày mai
   - 🔎 **Sổ tay tra câu**: gõ tiếng Việt (có/không dấu), pinyin/phiên âm hoặc chữ Hán/Hàn; nghe, nghe chậm, phóng to chữ cho người bản xứ đọc
   - 🔢 **Luyện nghe số & giá tiền**: số 0–100, giá “块”/“원”, số lớn (百·千·万), đọc số, số điện thoại, giờ giấc, ngày tháng; tiếng Hàn có thêm số thuần Hàn (하나, 둘…)
-  - 📐 **Sổ tay ngữ pháp**: mọi ghi chú ngữ pháp ở một chỗ, có ô tìm kiếm
+  - 📐 **Sổ tay ngữ pháp**: bảng tra nhanh (lượng từ, trợ từ, đuôi câu, từ để hỏi) + mọi ghi chú ngữ pháp, có ô tìm kiếm
   - 📊 **Tiến độ & huy hiệu**: lịch học 12 tuần, độ bền trí nhớ, 16 huy hiệu, tiến độ từng chủ đề
   - 📒 **Kho từ vựng**: toàn bộ từ, lọc đã thuộc / mang máng / chưa học
+  - 🎓 **Kiểm tra tổng hợp**: 20 câu nghe – đọc – viết theo phạm vi tự chọn, có tính giờ, lưu lịch sử và xem lại câu sai
 - ✍️ Viết có thêm **Nghe – chép chính tả**; ⌨️ phím tắt trên máy tính (Space lật thẻ, 1–3 chấm thẻ, 1–4 chọn đáp án)
+- 🌙 Chế độ tối (tự động theo máy hoặc chọn trong ⚙️)
 - ⚡ Ôn tập nhanh, 🔥 chuỗi ngày học, ⭐ XP, mục tiêu mỗi ngày, 💾 sao lưu/khôi phục, 📲 cài lên màn hình chính & dùng không cần mạng
 
 ## Đưa lên GitHub Pages
