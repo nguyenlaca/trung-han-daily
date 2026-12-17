@@ -145,7 +145,7 @@
   function updateHeader() {
     $('#streak').textContent = shownStreak();
     $('#xp').textContent = S.xp;
-    const lb = $('#langBtn'); if (lb) { lb.textContent = L.flag; lb.title = 'Đang học ' + L.name + ' – bấm để đổi'; }
+    const lb = $('#langBtn'); if (lb) { lb.innerHTML = `${L.flag}<span class="caret">▾</span>`; lb.title = 'Đang học ' + L.name + ' – bấm để đổi'; }
     document.body.dataset.lang = L.id;
     const pb = $('#pbBtn'); if (pb) pb.href = href('phrasebook');
   }
@@ -326,7 +326,6 @@
     const learned = L.topics.flatMap(t => t.vocab).filter(isKnown).length;
     const doneTopics = L.topics.filter(t => topicPct(t.id) === 1).length;
     app.innerHTML = `
-    <div class="lang-switch">${CODES.map(c => `<a class="lang-opt ${c === L.id ? 'on' : ''}" href="#/${c}"><span class="flag">${LANGS[c].flag}</span><span><b>${LANGS[c].name}</b><small class="cjk">${LANGS[c].native}</small></span></a>`).join('')}</div>
 
     <section class="card hero">
       <h1>${todayXP() >= S.goal ? 'Hôm nay bạn làm rất tốt! 🎉' : `Học ${esc(L.name)} chút nhé! ${L.id === 'zh' ? '你好 👋' : '안녕 👋'}`}</h1>
@@ -2025,6 +2024,7 @@
   }
   function openSettings() {
     fillVoices();
+    $$('.voice-row').forEach(r => { r.hidden = r.dataset.lang !== L.id; }); // chỉ hiện giọng của ngôn ngữ đang học
     $('#rate').value = S.settings.rate; $('#rateVal').textContent = S.settings.rate;
     $('#goalSel').value = S.goal;
     $('#phonChk').checked = !!S.settings.phon;
@@ -2053,7 +2053,25 @@
   }
   function initSettings() {
     $('#openSettings').onclick = openSettings;
-    $('#langBtn').onclick = () => { const nx = CODES[(CODES.indexOf(L.id) + 1) % CODES.length]; location.hash = '#/' + nx; };
+    // 🌐 Menu chọn ngôn ngữ trên thanh trên cùng: đổi ngôn ngữ nhưng giữ nguyên trang đang xem
+    const langMenu = $('#langMenu'), langBtn = $('#langBtn');
+    const closeLang = () => { langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); };
+    langBtn.onclick = e => {
+      e.stopPropagation();
+      if (!langMenu.hidden) return closeLang();
+      langMenu.innerHTML = CODES.map(c => `<button type="button" role="menuitemradio" aria-checked="${c === L.id}" class="lang-item${c === L.id ? ' on' : ''}" data-c="${c}"><span class="flag">${LANGS[c].flag}</span><span><b>${LANGS[c].name}</b><small class="cjk">${LANGS[c].native}</small></span>${c === L.id ? '<span class="tick">✓</span>' : ''}</button>`).join('');
+      langMenu.hidden = false; langBtn.setAttribute('aria-expanded', 'true');
+      $$('.lang-item', langMenu).forEach(b => b.onclick = () => {
+        closeLang();
+        const c = b.dataset.c; if (c === L.id) return;
+        const rest = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+        if (LANGS[rest[0]]) rest.shift();
+        location.hash = '#/' + [c, ...rest].join('/');
+        toast(`${LANGS[c].flag} Đã chuyển sang ${LANGS[c].name}`);
+      });
+    };
+    document.addEventListener('click', e => { if (!langMenu.hidden && !e.target.closest('.lang-wrap')) closeLang(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !langMenu.hidden) closeLang(); });
     CODES.forEach(c => {
       const sel = $('#voice_' + c);
       sel.onchange = () => { S.settings.voice[c] = sel.value; save(); };

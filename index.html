@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <link rel="stylesheet" href="css/extra.css?v=9">
-  <link rel="stylesheet" href="css/dark.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/extra.css?v=10">
+  <link rel="stylesheet" href="css/dark.css?v=10">
   <script>/* áp chế độ tối ngay để không bị nháy trắng */try{var th=((JSON.parse(localStorage.getItem('trungHanDaily.v1'))||{}).settings||{}).theme||'auto';if(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
@@ -29,7 +29,10 @@
       <span class="stat" title="Chuỗi ngày học liên tiếp">🔥 <b id="streak">0</b></span>
       <span class="stat" title="Tổng điểm kinh nghiệm">⭐ <b id="xp">0</b></span>
       <a class="icon-btn" id="pbBtn" href="#/zh/phrasebook" title="Sổ tay tra câu" aria-label="Sổ tay tra câu">🔎</a>
-      <button class="icon-btn" id="langBtn" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">🇨🇳</button>
+      <span class="lang-wrap">
+        <button class="icon-btn lang-btn" id="langBtn" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ" aria-haspopup="true" aria-expanded="false">🇨🇳</button>
+        <div class="lang-menu" id="langMenu" role="menu" hidden></div>
+      </span>
       <button class="icon-btn sync-badge" id="syncBadge" title="Tài khoản & đồng bộ" aria-label="Tài khoản & đồng bộ" hidden>👤</button>
       <button class="icon-btn" id="openSettings" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
     </div>
@@ -49,14 +52,18 @@
       <div class="sheet-body">
         <section class="set-card">
           <h3>🔊 Giọng đọc</h3>
-          <label>🇨🇳 Giọng tiếng Trung
-            <select id="voice_zh"></select>
-          </label>
-          <button type="button" class="btn small" id="test_zh">▶️ Thử giọng Trung</button>
-          <label>🇰🇷 Giọng tiếng Hàn
-            <select id="voice_ko"></select>
-          </label>
-          <button type="button" class="btn small" id="test_ko">▶️ Thử giọng Hàn</button>
+          <div class="voice-row" data-lang="zh">
+            <label>🇨🇳 Giọng tiếng Trung
+              <select id="voice_zh"></select>
+            </label>
+            <button type="button" class="btn small" id="test_zh">▶️ Thử giọng Trung</button>
+          </div>
+          <div class="voice-row" data-lang="ko">
+            <label>🇰🇷 Giọng tiếng Hàn
+              <select id="voice_ko"></select>
+            </label>
+            <button type="button" class="btn small" id="test_ko">▶️ Thử giọng Hàn</button>
+          </div>
           <label><span class="label-row">Tốc độ đọc <b id="rateVal">0.85</b></span>
             <input type="range" id="rate" min="0.5" max="1.2" step="0.05">
           </label>
@@ -135,11 +142,11 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/data-zh.js?v=9"></script>
-  <script src="js/data-ko.js?v=9"></script>
-  <script src="js/data-hv.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
-  <script src="js/firebase-config.js?v=9"></script>
-  <script type="module" src="js/sync.js?v=9"></script>
+  <script src="js/data-zh.js?v=10"></script>
+  <script src="js/data-ko.js?v=10"></script>
+  <script src="js/data-hv.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
+  <script src="js/firebase-config.js?v=10"></script>
+  <script type="module" src="js/sync.js?v=10"></script>
 </body>
 </html>

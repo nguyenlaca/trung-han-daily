@@ -216,3 +216,18 @@ html.dark .quest-card.all { border-left-color: #4ade80; }
 .sync-rules { margin-top: 10px; line-height: 1.55; }
 .sync-rules pre { background: #2b2119; color: #f6e7d2; padding: 10px 12px; border-radius: 10px; overflow-x: auto; font-size: .78rem; margin: 8px 0 0; user-select: all; }
 @media (max-width: 380px) { .topbar .stats { gap: 4px; } .topbar .icon-btn { padding: 4px 3px; } }
+
+/* 🌐 Menu chọn ngôn ngữ trên thanh trên cùng */
+.lang-wrap { position: relative; display: inline-flex; }
+.lang-btn { display: inline-flex; align-items: center; gap: 1px; }
+.lang-btn .caret { font-size: .7rem; color: var(--muted); margin-left: 2px; }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 210px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; }
+.lang-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; padding: 9px 10px; border-radius: 10px; cursor: pointer; text-align: left; color: var(--ink); font: inherit; }
+.lang-item:hover, .lang-item:focus-visible { background: var(--bg); }
+.lang-item.on { background: var(--primary-soft); }
+.lang-item .flag { font-size: 1.4rem; }
+.lang-item b { display: block; font-size: .95rem; }
+.lang-item small { color: var(--muted); }
+.lang-item .tick { margin-left: auto; color: var(--primary); font-weight: 700; }
+.voice-row[hidden] { display: none; }
+.voice-row + .voice-row { margin-top: 10px; }
