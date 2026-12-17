@@ -3,7 +3,7 @@
  * Chỉ chạy khi js/firebase-config.js có cấu hình. Không có cấu hình thì web vẫn chạy như cũ,
  * tiến độ chỉ lưu trên trình duyệt.
  *
- * Dùng chung dự án Firebase (và tài khoản Google) với English Daily, nhưng dữ liệu nằm riêng:
+ * Dự án Firebase riêng của Trung Hàn Daily. Tiến độ mỗi tài khoản nằm ở:
  *   trungHanDaily/{uid} = { json: "<tiến độ dạng JSON>", updatedAt, email }
  * (dự phòng: users/{uid}/apps/trungHanDaily nếu Rules chỉ mở nhánh users/{uid}/…)
  * → không bao giờ đụng vào tiến độ tiếng Anh ở users/{uid}.
@@ -135,7 +135,7 @@ async function start() {
   function onAuth(u) {
     $('#syncUser').innerHTML = u
       ? `Đang đăng nhập: <b>${esc(u.displayName || u.email || 'tài khoản Google')}</b>${u.email && u.displayName ? ` <span class="muted">(${esc(u.email)})</span>` : ''}`
-      : 'Đăng nhập bằng Google (cùng tài khoản với English Daily) để học trên máy tính và điện thoại mà tiến độ luôn khớp nhau.';
+      : 'Đăng nhập bằng Google để học trên máy tính và điện thoại mà tiến độ luôn khớp nhau.';
     loginBtn.hidden = !!u; logoutBtn.hidden = !u; nowBtn.hidden = !u;
     badge.textContent = u ? '☁️' : '👤';
     if (!u) setStatus('off', 'Chưa đăng nhập – tiến độ chỉ lưu trên máy này.');

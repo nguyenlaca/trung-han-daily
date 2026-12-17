@@ -25,7 +25,7 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
   - 🎓 **Kiểm tra tổng hợp**: 20 câu nghe – đọc – viết theo phạm vi tự chọn, có tính giờ, lưu lịch sử và xem lại câu sai
   - 👂 **Luyện tai**: tiếng Trung nghe phân biệt thanh điệu; tiếng Hàn nghe phân biệt phụ âm thường/bật hơi/căng, nguyên âm và âm cuối dễ nhầm
   - 🔗 **Mẹo Hán Việt**: quy luật chuyển âm Hán Việt ↔ pinyin / Hangul, số đếm, 48 chữ Hán hay gặp, ~50 từ Hán Việt, các “bẫy” âm quen nghĩa khác, bài đoán nghĩa
-- ☁️ **Đăng nhập Google & đồng bộ** (⚙️ Cài đặt): học trên máy tính và điện thoại, tiến độ tự khớp nhau. Dùng chung dự án Firebase với English Daily; dữ liệu nằm riêng ở `trungHanDaily/{uid}`, không đụng tiến độ tiếng Anh
+- ☁️ **Đăng nhập Google & đồng bộ** (⚙️ Cài đặt): học trên máy tính và điện thoại, tiến độ tự khớp nhau. Dùng dự án Firebase riêng, cấu hình ở `js/firebase-config.js`
 - 🎯 **Nhiệm vụ hôm nay**: 4 nhiệm vụ nhỏ mỗi ngày trên trang chủ (thuộc từ mới, xong 1 kỹ năng, ôn từ đến hạn hoặc 1 bài luyện, đạt mục tiêu XP), xong hết được thưởng +10 XP
 - ✍️ Viết có thêm **Nghe – chép chính tả**; ⌨️ phím tắt trên máy tính (Space lật thẻ, 1–3 chấm thẻ, 1–4 chọn đáp án)
 - 🌙 Chế độ tối (tự động theo máy hoặc chọn trong ⚙️)
@@ -50,7 +50,7 @@ Repo đã có sẵn file tự động đăng web (`.github/workflows/deploy.yml`
 - Tập viết chữ Hán: [Hanzi Writer](https://hanziwriter.org) (MIT) và dữ liệu nét chữ hanzi-writer-data (Arphic Public License, xem `js/vendor/hanzi/LICENSE-ARPHICPL.TXT`).
 
 ## Mở quyền lưu đồng bộ (làm 1 lần)
-Vào Firebase console → dự án **english-daily** → **Firestore Database** → **Rules**, thêm đoạn sau vào trong `match /databases/{database}/documents { … }` rồi **Publish**:
+Vào Firebase console → dự án Firebase của Trung Hàn Daily → **Firestore Database** → **Rules**, thêm đoạn sau vào trong `match /databases/{database}/documents { … }` rồi **Publish**:
 ```
 match /trungHanDaily/{uid} {
   allow read, write: if request.auth != null && request.auth.uid == uid;
