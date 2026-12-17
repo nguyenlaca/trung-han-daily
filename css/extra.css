@@ -231,3 +231,16 @@ html.dark .quest-card.all { border-left-color: #4ade80; }
 .lang-item .tick { margin-left: auto; color: var(--primary); font-weight: 700; }
 .voice-row[hidden] { display: none; }
 .voice-row + .voice-row { margin-top: 10px; }
+
+/* 💾 Sao lưu: gập lại khi đã đăng nhập */
+.backup-fold > summary { list-style: none; cursor: pointer; }
+.backup-fold > summary::-webkit-details-marker { display: none; }
+.backup-fold > summary h3 { margin: 0; display: inline; }
+.backup-fold[open] > summary { margin-bottom: 8px; }
+.backup-fold.folded { padding-top: 12px; padding-bottom: 12px; }
+.backup-fold.folded > summary h3 { font-size: .95rem; color: var(--muted); font-weight: 600; }
+.backup-fold.folded > summary::after { content: '▾'; float: right; color: var(--muted); transition: transform .15s; }
+.backup-fold.folded[open] > summary::after { transform: rotate(180deg); }
+.backup-fold:not(.folded) > summary { pointer-events: none; }
+.sync-hint { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; }
+html.dark .sync-hint { background: #2e241c; }

@@ -403,9 +403,23 @@
       $('#bkLater').onclick = () => { S.backupSnooze = new Date().toISOString(); save(); renderHome(); };
     }
   }
+  // Đã đăng nhập Google? (nhớ cả trạng thái lần trước để trang chủ không nháy lời nhắc trong lúc đang kết nối)
+  const SKEY = 'trungHanDaily.signedIn';
+  const signedIn = () => window.TrungHanSync ? window.TrungHanSync.signedIn() : localStorage.getItem(SKEY) === '1';
+  // Phần sao lưu: chưa đăng nhập thì mở sẵn như cũ; đã đăng nhập thì gập lại thành mục dự phòng
+  function backupUI() {
+    const box = $('#backupBox'); if (!box) return;
+    const on = signedIn(), canSync = !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey);
+    box.classList.toggle('folded', on);
+    box.open = !on;
+    $('#backupTitle').textContent = on ? '💾 Sao lưu thủ công (dự phòng)' : '💾 Sao lưu tiến độ học';
+    $('#backupHint').hidden = on || !canSync;
+    $('#codeTransfer').hidden = on;
+  }
   function needBackup() {
     if (S.xp < 50) return false;
     const days = iso => iso ? (Date.now() - new Date(iso).getTime()) / 86400000 : Infinity;
+    if (signedIn()) return false; // đã đăng nhập: tài khoản tự lưu, không nhắc sao lưu tay
     return days(S.lastBackup) > 7 && days(S.backupSnooze) > 3;
   }
 
@@ -2029,6 +2043,7 @@
     $('#goalSel').value = S.goal;
     $('#phonChk').checked = !!S.settings.phon;
     $('#themeSel').value = S.settings.theme || 'auto';
+    backupUI();
     $('#backupInfo').textContent = S.lastBackup ? 'Lần sao lưu gần nhất: ' + new Date(S.lastBackup).toLocaleString('vi-VN') : 'Bạn chưa sao lưu lần nào.';
     phonAtOpen = S.settings.phon;
     $('#settings').showModal();
@@ -2179,7 +2194,14 @@
     onSave: f => saveHooks.push(f),
     merge: mergeStates,
     toast,
-    openSettings: () => openSettings()
+    openSettings: () => openSettings(),
+    // js/sync.js báo khi đăng nhập / đăng xuất
+    authChanged(on) {
+      try { on ? localStorage.setItem(SKEY, '1') : localStorage.removeItem(SKEY); } catch (e) { /* ignore */ }
+      backupUI();
+      const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      if (h.length <= 1 && !$('#settings').open) renderHome();
+    }
   };
 
   // ---------------- ⌨️ Phím tắt (máy tính) ----------------

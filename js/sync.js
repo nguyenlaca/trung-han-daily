@@ -107,7 +107,7 @@ async function start() {
   fb.getRedirectResult(auth).catch(e => showLoginError(e));
   fb.onAuthStateChanged(auth, u => {
     const first = u && !user;
-    user = u; onAuth(u);
+    user = u; onAuth(u); App.authChanged && App.authChanged(!!u);
     if (u) sync().then(() => { if (first && sessionStorage.getItem('thdJustLogin')) { sessionStorage.removeItem('thdJustLogin'); App.toast('☁️ Đã đăng nhập – tiến độ sẽ tự đồng bộ giữa các máy', 2800); } });
   });
 

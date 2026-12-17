@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <link rel="stylesheet" href="css/extra.css?v=10">
-  <link rel="stylesheet" href="css/dark.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/extra.css?v=11">
+  <link rel="stylesheet" href="css/dark.css?v=11">
   <script>/* áp chế độ tối ngay để không bị nháy trắng */try{var th=((JSON.parse(localStorage.getItem('trungHanDaily.v1'))||{}).settings||{}).theme||'auto';if(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
@@ -116,15 +116,16 @@
           </div>
         </div>
 
-        <div class="backup-box">
-          <h3>💾 Sao lưu tiến độ học</h3>
+        <details class="backup-box backup-fold" id="backupBox" open>
+          <summary><h3 id="backupTitle">💾 Sao lưu tiến độ học</h3></summary>
+          <p class="small sync-hint" id="backupHint" hidden>💡 Đăng nhập Google ở mục trên để tiến độ tự lưu lên tài khoản – không cần sao lưu tay nữa.</p>
           <p class="muted small" id="backupInfo"></p>
           <div class="row">
             <button type="button" class="btn primary" id="exportFile">⬇️ Tải file sao lưu</button>
             <button type="button" class="btn" id="importFileBtn">⬆️ Khôi phục từ file</button>
             <input type="file" id="importFile" accept=".json,application/json" hidden>
           </div>
-          <details>
+          <details id="codeTransfer">
             <summary class="small">📱 Chuyển sang máy khác bằng mã (không cần file)</summary>
             <div class="row">
               <button type="button" class="btn small" id="copyCode">📋 Sao chép mã sao lưu</button>
@@ -132,7 +133,7 @@
             <textarea class="text-in code-in" id="codeIn" placeholder="Dán mã sao lưu vào đây rồi bấm Khôi phục…"></textarea>
             <div class="row"><button type="button" class="btn small" id="importCode">⬆️ Khôi phục từ mã</button></div>
           </details>
-        </div>
+        </details>
 
         <p class="muted small">💡 Dùng Chrome hoặc Edge để phần <b>Nói</b> (nhận giọng nói tiếng Trung/Hàn) hoạt động tốt nhất.</p>
         <button type="button" class="btn danger small reset-btn" id="resetAll">🗑️ Xóa toàn bộ tiến độ</button>
@@ -142,11 +143,11 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/data-zh.js?v=10"></script>
-  <script src="js/data-ko.js?v=10"></script>
-  <script src="js/data-hv.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
-  <script src="js/firebase-config.js?v=10"></script>
-  <script type="module" src="js/sync.js?v=10"></script>
+  <script src="js/data-zh.js?v=11"></script>
+  <script src="js/data-ko.js?v=11"></script>
+  <script src="js/data-hv.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
+  <script src="js/firebase-config.js?v=11"></script>
+  <script type="module" src="js/sync.js?v=11"></script>
 </body>
 </html>
