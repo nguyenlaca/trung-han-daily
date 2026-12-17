@@ -6,7 +6,14 @@
  *
  * Để null thì web chạy như cũ (ẩn phần đăng nhập), tiến độ chỉ lưu trên trình duyệt.
  */
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyAgQXUeckzSpzw9gb0T56VrgOk34lTRWDs',
+  authDomain: 'trung-han-daily.firebaseapp.com',
+  projectId: 'trung-han-daily',
+  storageBucket: 'trung-han-daily.firebasestorage.app',
+  messagingSenderId: '7368556735',
+  appId: '1:7368556735:web:7cabe5e8d3443f9febc60a'
+};
 /* Ví dụ sau khi điền:
 window.FIREBASE_CONFIG = {
   apiKey: 'AIza...',
