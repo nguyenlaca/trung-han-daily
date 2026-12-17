@@ -40,7 +40,7 @@ async function start() {
   let pathIdx = +(localStorage.getItem(PKEY) || 0) || 0;
   const ref = () => fb.doc(db, ...PATHS[pathIdx](user.uid));
   // so sánh bỏ qua mốc giờ lưu và ngôn ngữ đang chọn (mỗi máy tự chọn tiếng Trung/Hàn)
-  const strip = st => { const c = Object.assign({}, st); delete c.updatedAt; delete c.lang; return JSON.stringify(c); };
+  const strip = st => { const c = Object.assign({}, st); delete c.updatedAt; delete c.lang; c.settings = Object.assign({}, c.settings); delete c.settings.voice; return JSON.stringify(c); };
   const denied = e => /permission-denied/.test((e && e.code) || '');
 
   // Đọc bản trên máy chủ; Rules chặn chỗ này thì thử chỗ dự phòng

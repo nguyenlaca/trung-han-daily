@@ -159,6 +159,20 @@
   const hasTTS = 'speechSynthesis' in window;
   let allVoices = [];
   function loadVoices() { if (hasTTS) allVoices = speechSynthesis.getVoices(); }
+  // Chrome (nhất là trên Mac) nạp danh sách giọng chậm. Nếu đọc khi danh sách còn trống,
+  // Chrome dùng giọng mặc định của máy (tiếng Việt) → bỏ qua chữ Hàn/Trung, chỉ đọc "chấm than".
+  // Vì vậy luôn chờ có giọng (tối đa 2 giây) rồi mới đọc.
+  let voicesWaited = false; // máy không có giọng nào: chỉ chờ một lần
+  function voicesReady() {
+    if (!hasTTS) return Promise.resolve();
+    if (!allVoices.length) loadVoices();
+    if (allVoices.length || voicesWaited) return Promise.resolve();
+    return new Promise(res => {
+      const t0 = Date.now();
+      const tick = () => { loadVoices(); if (allVoices.length || Date.now() - t0 > 2000) { voicesWaited = true; res(); } else setTimeout(tick, 100); };
+      tick();
+    });
+  }
   if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoices(); }; }
   const voicesFor = code => allVoices.filter(v => new RegExp('^' + code + '([-_]|$)', 'i').test(v.lang));
   function pickVoice(code) {
@@ -177,6 +191,7 @@
     return new Promise(resolve => {
       if (!hasTTS) { toast('Trình duyệt không hỗ trợ đọc. Hãy dùng Chrome hoặc Edge.'); return resolve(); }
       if (!opts.keep) speechSynthesis.cancel();
+      voicesReady().then(() => {
       const u = new SpeechSynthesisUtterance(disp(text));
       const v = pickVoice(code);
       if (v) u.voice = v;
@@ -188,6 +203,7 @@
       u.onend = fin; u.onerror = fin;
       setTimeout(fin, 2500 + text.length * 380 / u.rate);
       setTimeout(() => speechSynthesis.speak(u), opts.keep ? 0 : 60);
+      });
     });
   }
 
@@ -2366,8 +2382,9 @@
     getState: () => JSON.parse(JSON.stringify(S)),
     // Thay tiến độ bằng bản đã gộp từ máy chủ, không làm gián đoạn bài đang làm
     replaceState(next) {
-      const langBefore = L.id;
+      const langBefore = L.id, voiceBefore = Object.assign({}, S.settings.voice);
       S = normalizeState(next);
+      S.settings.voice = voiceBefore; // giọng đọc phụ thuộc từng máy
       S.lang = langBefore; // đang học tiếng nào thì giữ nguyên trên máy này
       quietSave = true; save(); quietSave = false;
       applyTheme(); updateHeader();
