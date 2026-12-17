@@ -26,6 +26,8 @@ Website học **tiếng Trung** 🇨🇳 và **tiếng Hàn** 🇰🇷 cho ngư�
   - 👂 **Luyện tai**: tiếng Trung nghe phân biệt thanh điệu; tiếng Hàn nghe phân biệt phụ âm thường/bật hơi/căng, nguyên âm và âm cuối dễ nhầm
   - 🔗 **Mẹo Hán Việt**: quy luật chuyển âm Hán Việt ↔ pinyin / Hangul, số đếm, 48 chữ Hán hay gặp, ~50 từ Hán Việt, các “bẫy” âm quen nghĩa khác, bài đoán nghĩa
 - ☁️ **Đăng nhập Google & đồng bộ** (⚙️ Cài đặt): học trên máy tính và điện thoại, tiến độ tự khớp nhau. Dùng dự án Firebase riêng, cấu hình ở `js/firebase-config.js`
+  - 🎮 **Ghép cặp nhanh**: ghép 6 từ với nghĩa, tính giờ, lưu kỷ lục (đồng bộ lấy thời gian nhanh nhất)
+  - 🧩 **Cấu tạo chữ**: tiếng Trung – 28 bộ thủ hay gặp + câu đố đoán bộ thủ; tiếng Hàn – tự ghép âm tiết Hangul (đầu + nguyên âm + patchim) và trò “nghe và ghép”
 - 🎯 **Nhiệm vụ hôm nay**: 4 nhiệm vụ nhỏ mỗi ngày trên trang chủ (thuộc từ mới, xong 1 kỹ năng, ôn từ đến hạn hoặc 1 bài luyện, đạt mục tiêu XP), xong hết được thưởng +10 XP
 - ✍️ Viết có thêm **Nghe – chép chính tả**; ⌨️ phím tắt trên máy tính (Space lật thẻ, 1–3 chấm thẻ, 1–4 chọn đáp án)
 - 🌙 Chế độ tối (tự động theo máy hoặc chọn trong ⚙️)

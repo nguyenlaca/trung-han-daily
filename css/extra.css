@@ -244,3 +244,35 @@ html.dark .quest-card.all { border-left-color: #4ade80; }
 .backup-fold:not(.folded) > summary { pointer-events: none; }
 .sync-hint { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; }
 html.dark .sync-hint { background: #2e241c; }
+
+/* 🎮 Ghép cặp nhanh */
+.match-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (min-width: 640px) { .match-grid { grid-template-columns: repeat(4, 1fr); } }
+.match-tile { min-height: 74px; padding: 8px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; font-weight: 600; line-height: 1.25; transition: transform .1s, background .15s, border-color .15s, opacity .3s; box-shadow: 0 2px 0 var(--line); }
+.match-tile.mw { font-size: 1.35rem; }
+.match-tile.mv { font-size: .9rem; }
+.match-tile:hover { transform: translateY(-1px); }
+.match-tile.sel { border-color: var(--primary); background: var(--primary-soft); }
+.match-tile.ok { border-color: var(--good); background: var(--good-soft); color: var(--good); opacity: .55; cursor: default; transform: scale(.96); }
+.match-tile.bad { animation: shake .35s; border-color: var(--bad); }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+/* 🧩 Bộ thủ */
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; font-weight: 700; color: var(--muted); }
+.rad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rad { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--bg); }
+.rad-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.rad-c { font-size: 2rem; line-height: 1; width: 44px; height: 44px; display: grid; place-items: center; background: var(--card); border-radius: 10px; color: var(--primary); }
+.rad-ex { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 🧩 Ghép Hangul */
+.hg-out { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; }
+.hg-syl { font-size: 4.2rem; line-height: 1; width: 110px; height: 110px; display: grid; place-items: center; background: var(--primary-soft); border-radius: 20px; color: var(--primary); }
+.hg-rom { font-size: 1.5rem; font-weight: 700; }
+.hg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.hg-chip { min-width: 46px; }
+.hg-chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.hg-chip.on small { color: #f3e2cc; }
+html.dark .match-tile { background: #221a15; box-shadow: 0 2px 0 #3a2e24; border-color: #4a3a2e; }
+html.dark .match-tile.ok { background: #16301f; }
+html.dark .rad { background: #221a15; border-color: #4a3a2e; }
+html.dark .rad-c, html.dark .hg-syl { background: #33271e; }
+html.dark .hg-chip.on { color: #1b1511; }

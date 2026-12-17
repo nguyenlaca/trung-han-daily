@@ -1,6 +1,6 @@
 /* Cho phép dùng web khi không có mạng. Mỗi lần sửa nội dung, tăng số VERSION để máy người học tải bản mới. */
-const VERSION = 'thd-v11';
-const CORE = ['./', 'index.html', 'css/style.css?v=11', 'css/extra.css?v=11', 'css/dark.css?v=11', 'js/data-zh.js?v=11', 'js/data-ko.js?v=11', 'js/data-hv.js?v=11', 'js/app.js?v=11', 'js/firebase-config.js?v=11', 'js/sync.js?v=11', 'js/vendor/firebase.js?v=1',
+const VERSION = 'thd-v12';
+const CORE = ['./', 'index.html', 'css/style.css?v=12', 'css/extra.css?v=12', 'css/dark.css?v=12', 'js/data-zh.js?v=12', 'js/data-ko.js?v=12', 'js/data-hv.js?v=12', 'js/app.js?v=12', 'js/firebase-config.js?v=12', 'js/sync.js?v=12', 'js/vendor/firebase.js?v=1',
   'js/vendor/hanzi-writer.min.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

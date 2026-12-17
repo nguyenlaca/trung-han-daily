@@ -286,6 +286,8 @@
     else if (h[0] === 'exam') renderExam();
     else if (h[0] === 'ear') renderEar();
     else if (h[0] === 'hanviet' && window.HANVIET) renderHanviet();
+    else if (h[0] === 'match') renderMatch();
+    else if (h[0] === 'parts') renderParts();
     else renderHome();
     window.scrollTo(0, 0);
   }
@@ -1856,7 +1858,7 @@
       { ic: '✅', name: 'Hoàn thành 1 kỹ năng của chủ đề', done: d.skills >= 1, prog: `${Math.min(d.skills, 1)}/1`, href: href('topic/' + next.id) }
     ];
     if (d.dueStart > 0) q.push({ ic: '🧠', name: 'Ôn hết từ đến hạn', done: due === 0, prog: due ? `còn ${due}` : 'xong', href: href('srs') });
-    else q.push({ ic: '🏋️', name: 'Làm 1 bài luyện tập (luyện tai, Hán Việt, nghe số, ôn nhanh…)', done: d.drills >= 1, prog: `${Math.min(d.drills, 1)}/1`, href: href('ear') });
+    else q.push({ ic: '🏋️', name: 'Làm 1 bài luyện tập (trò chơi, luyện tai, Hán Việt, nghe số…)', done: d.drills >= 1, prog: `${Math.min(d.drills, 1)}/1`, href: href('ear') });
     q.push({ ic: '🎯', name: `Đạt mục tiêu ${S.goal} XP`, done: todayXP() >= S.goal, prog: `${Math.min(todayXP(), S.goal)}/${S.goal}` });
     return q;
   }
@@ -1996,6 +1998,177 @@
     }, '🔗 Đoán nghĩa Hán Việt');
   }
 
+  // ---------------- 🎮 Ghép cặp nhanh ----------------
+  // Từ để chơi: chủ đề đã mở hoặc từ đã học; người mới thì lấy 4 chủ đề đầu
+  function gamePool() {
+    const seen = L.topics.filter(t => (S.topics[tkey(t.id)] || {}).visited || t.vocab.some(w => isKnown(w) || isHalf(w)));
+    const src = (seen.length >= 2 ? seen : L.topics.slice(0, 4)).flatMap(t => t.vocab);
+    const out = [], ws = new Set(), vs = new Set();
+    shuffle(src).forEach(w => { const v = w.vi.split(/[,;(]/)[0].trim(); if (!ws.has(w.w) && !vs.has(v)) { ws.add(w.w); vs.add(v); out.push(Object.assign({}, w, { v })); } });
+    return out;
+  }
+  const gm = () => ((S.games = S.games || {})[L.id] = S.games[L.id] || {});
+  function renderMatch() {
+    const best = () => gm().matchBest;
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🎮</span><div><h1>Ghép cặp nhanh</h1><div class="muted">${L.flag} Ghép 6 từ với nghĩa đúng càng nhanh càng tốt. Chọn sai bị cộng 3 giây!</div></div></div>
+      <div class="card" id="mBox"></div>`;
+    const box = $('#mBox');
+    let timer = null;
+    function intro() {
+      clearInterval(timer);
+      box.innerHTML = `<div class="center"><div class="emoji">⏱️</div>
+        <p>${best() ? `Kỷ lục của bạn: <b>${best().toFixed(1)} giây</b>` : 'Chưa có kỷ lục – chơi ván đầu tiên nào!'}</p>
+        <p class="muted small">Từ lấy từ các chủ đề bạn đã học. Bấm một ô chữ ${L.id === 'zh' ? 'Hán' : 'Hàn'} rồi bấm ô nghĩa tương ứng.</p>
+        <button class="btn primary" id="mGo">▶ Bắt đầu</button></div>`;
+      $('#mGo').onclick = play;
+    }
+    function play() {
+      const pool = gamePool(), words = pool.slice(0, 6);
+      if (words.length < 4) { box.innerHTML = '<p>Chưa đủ từ để chơi.</p>'; return; }
+      const tiles = shuffle([...words.map((w, i) => ({ i, side: 'w', text: w.w })), ...words.map((w, i) => ({ i, side: 'v', text: w.v }))]);
+      let pick = null, done = 0, penalty = 0, mistakes = 0;
+      const t0 = Date.now(), now = () => (Date.now() - t0) / 1000 + penalty;
+      box.innerHTML = `<div class="q-top"><span class="small">⏱️ <b id="mT">0.0</b> giây</span><div class="bar thin"><i id="mBar" style="width:0%"></i></div><span class="small">❌ <b id="mX">0</b></span></div>
+        <div class="match-grid">${tiles.map((t, k) => `<button class="match-tile ${t.side === 'w' ? 'cjk mw' : 'mv'}" data-k="${k}">${esc(t.text)}</button>`).join('')}</div>`;
+      timer = setInterval(() => { const el = $('#mT'); if (el) el.textContent = now().toFixed(1); else clearInterval(timer); }, 100);
+      $$('.match-tile', box).forEach(b => b.onclick = () => {
+        const t = tiles[+b.dataset.k];
+        if (b.classList.contains('ok')) return;
+        if (t.side === 'w') speak(words[t.i].w);
+        if (!pick || pick.t.side === t.side) { if (pick) pick.b.classList.remove('sel'); pick = { t, b }; b.classList.add('sel'); return; }
+        const a = pick; pick = null; a.b.classList.remove('sel');
+        if (a.t.i === t.i) {
+          [a.b, b].forEach(x => { x.classList.add('ok'); x.disabled = true; });
+          done++; $('#mBar').style.width = (done / words.length * 100) + '%';
+          if (done === words.length) finish(now(), mistakes, words);
+        } else {
+          penalty += 3; mistakes++; $('#mX').textContent = mistakes;
+          [a.b, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
+        }
+      });
+    }
+    function finish(sec, mistakes, words) {
+      clearInterval(timer);
+      const g = gm(), old = g.matchBest, rec = !old || sec < old;
+      if (rec) g.matchBest = +sec.toFixed(1);
+      g.plays = (g.plays || 0) + 1; save();
+      bumpDaily('drills');
+      addXP(rec && old ? 10 : 5, rec && old ? '🏆 Kỷ lục mới!' : '🎮 Ghép cặp');
+      box.innerHTML = `<div class="center"><div class="emoji">${rec ? '🏆' : mistakes ? '👍' : '🌟'}</div>
+        <h3>${sec.toFixed(1)} giây${mistakes ? ` <span class="muted small">(${mistakes} lần sai)</span>` : ''}</h3>
+        <p class="muted">${rec ? (old ? `Phá kỷ lục cũ ${old.toFixed(1)} giây!` : 'Kỷ lục đầu tiên của bạn!') : `Kỷ lục: ${g.matchBest.toFixed(1)} giây`}</p>
+        <table class="vlist">${words.map(w => `<tr><td><span class="cjk vw">${esc(w.w)}</span><div class="ipa">${esc(w.p)}</div></td><td>${esc(w.vi)}</td><td style="text-align:right"><button class="mini" data-say="${esc(w.w)}">🔊</button></td></tr>`).join('')}</table>
+        <div class="row center"><button class="btn primary" id="mAgain">🔁 Ván mới</button></div></div>`;
+      $('#mAgain').onclick = play;
+    }
+    intro();
+  }
+
+  // ---------------- 🧩 Cấu tạo chữ ----------------
+  // Chữ ví dụ được chọn để KHÔNG chứa bộ thủ nào khác trong danh sách → câu đố không có 2 đáp án đúng
+  const RADICALS = [
+    ['亻', '人', 'nhân', 'người', ['你', '他', '们', '住']], ['口', '', 'khẩu', 'miệng', ['吃', '叫', '吗', '听']],
+    ['女', '', 'nữ', 'phụ nữ', ['妈', '姐', '妹', '好']], ['木', '', 'mộc', 'cây, gỗ', ['林', '森', '树', '机']],
+    ['氵', '水', 'thủy', 'nước', ['没', '海', '洗', '汤']], ['火', '灬', 'hỏa', 'lửa', ['灯', '炒', '烧', '烤']],
+    ['日', '', 'nhật', 'mặt trời, ngày', ['早', '晚', '时', '昨']], ['月', '肉', 'nguyệt / nhục', 'trăng; thịt, cơ thể', ['朋', '脸', '脑', '服']],
+    ['忄', '心', 'tâm', 'tim, tình cảm', ['忙', '快', '怕', '性']], ['扌', '手', 'thủ', 'tay, động tác', ['打', '找', '把', '推']],
+    ['讠', '言', 'ngôn', 'lời nói', ['讲', '认', '让', '谁']], ['钅', '金', 'kim', 'kim loại', ['钱', '银', '铁', '针']],
+    ['饣', '食', 'thực', 'ăn uống', ['饭', '饮', '饺', '饱']], ['宀', '', 'miên', 'mái nhà', ['家', '字', '室', '定']],
+    ['艹', '', 'thảo', 'cỏ, cây cỏ', ['节', '苹', '英', '芬']], ['⺮', '竹', 'trúc', 'tre', ['笔', '第', '等']],
+    ['纟', '糸', 'mịch', 'sợi tơ', ['红', '绿', '经', '级']], ['⻊', '足', 'túc', 'chân', ['跑', '跳', '跟', '距']],
+    ['目', '', 'mục', 'mắt', ['眼', '睡', '盯']], ['辶', '', 'sước', 'bước đi', ['这', '还', '进', '远']],
+    ['贝', '', 'bối', 'vỏ sò, tiền', ['贵', '费', '购']], ['雨', '', 'vũ', 'mưa, thời tiết', ['雪', '雷', '零', '需']],
+    ['疒', '', 'nạch', 'bệnh tật', ['病', '疼', '瘦']], ['衤', '衣', 'y', 'quần áo', ['衬', '被', '初']],
+    ['犭', '犬', 'khuyển', 'thú vật', ['狼', '独', '狮']], ['王', '玉', 'ngọc', 'ngọc, đá quý', ['玩', '球', '现', '理']],
+    ['门', '', 'môn', 'cửa', ['们', '闹', '闭', '闪']], ['车', '', 'xa', 'xe', ['辆', '转', '软', '轮']],
+  ];
+  // Hangul: 19 phụ âm đầu · 21 nguyên âm · phụ âm cuối đơn
+  const HG_I = [['ㄱ', 'g'], ['ㄲ', 'kk'], ['ㄴ', 'n'], ['ㄷ', 'd'], ['ㄸ', 'tt'], ['ㄹ', 'r'], ['ㅁ', 'm'], ['ㅂ', 'b'], ['ㅃ', 'pp'], ['ㅅ', 's'], ['ㅆ', 'ss'], ['ㅇ', ''], ['ㅈ', 'j'], ['ㅉ', 'jj'], ['ㅊ', 'ch'], ['ㅋ', 'k'], ['ㅌ', 't'], ['ㅍ', 'p'], ['ㅎ', 'h']];
+  const HG_V = [['ㅏ', 'a'], ['ㅐ', 'ae'], ['ㅑ', 'ya'], ['ㅒ', 'yae'], ['ㅓ', 'eo'], ['ㅔ', 'e'], ['ㅕ', 'yeo'], ['ㅖ', 'ye'], ['ㅗ', 'o'], ['ㅘ', 'wa'], ['ㅙ', 'wae'], ['ㅚ', 'oe'], ['ㅛ', 'yo'], ['ㅜ', 'u'], ['ㅝ', 'wo'], ['ㅞ', 'we'], ['ㅟ', 'wi'], ['ㅠ', 'yu'], ['ㅡ', 'eu'], ['ㅢ', 'ui'], ['ㅣ', 'i']];
+  // [chữ, chỉ số trong bảng Unicode, cách đọc khi đứng cuối]
+  const HG_F = [['—', 0, ''], ['ㄱ', 1, 'k'], ['ㄲ', 2, 'k'], ['ㅋ', 24, 'k'], ['ㄴ', 4, 'n'], ['ㄷ', 7, 't'], ['ㅅ', 19, 't'], ['ㅆ', 20, 't'], ['ㅈ', 22, 't'], ['ㅊ', 23, 't'], ['ㅌ', 25, 't'], ['ㅎ', 27, 't'], ['ㄹ', 8, 'l'], ['ㅁ', 16, 'm'], ['ㅂ', 17, 'p'], ['ㅍ', 26, 'p'], ['ㅇ', 21, 'ng']];
+  const hgCompose = (i, v, f) => String.fromCharCode(0xAC00 + (i * 21 + v) * 28 + HG_F[f][1]);
+  const hgRom = (i, v, f) => HG_I[i][1] + HG_V[v][1] + HG_F[f][2];
+  function hgSplit(ch) { // tách âm tiết → [đầu, nguyên âm, chỉ số trong HG_F] (null nếu âm cuối kép)
+    const c = ch.charCodeAt(0) - 0xAC00; if (c < 0 || c > 11171) return null;
+    const fi = HG_F.findIndex(x => x[1] === c % 28); if (fi < 0) return null;
+    return [Math.floor(c / 588), Math.floor(c % 588 / 28), fi];
+  }
+  function renderParts() { (L.id === 'zh' ? renderRadicals : renderHangulBuilder)(); }
+  function renderRadicals() {
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🧩</span><div><h1>Bộ thủ – chìa khóa nhớ chữ Hán</h1><div class="muted">${L.flag} Nhìn bộ thủ là đoán được chữ nói về cái gì.</div></div></div>
+      <section class="card"><p>Khoảng 80% chữ Hán là <b>chữ hình thanh</b>: một phần chỉ <b>nghĩa</b> (bộ thủ), một phần gợi <b>âm đọc</b>.</p>
+        <div class="formula"><button class="chip cjk" data-say="妈">妈 <small>mā · mẹ</small></button> = <button class="chip cjk" data-say="女">女 <small>nữ · nghĩa “phụ nữ”</small></button> + <button class="chip cjk" data-say="马">马 <small>mǎ · gợi âm “ma”</small></button></div>
+        <div class="formula"><button class="chip cjk" data-say="河">河 <small>hé · sông</small></button> = <button class="chip cjk" data-say="水">氵 <small>thủy · nước</small></button> + <button class="chip cjk" data-say="可">可 <small>kě · gợi âm</small></button></div>
+        <p class="small muted">Bộ thủ thường đứng bên trái hoặc phía trên, và nhiều khi được viết gọn (水 → 氵, 手 → 扌, 心 → 忄). Bấm vào chữ để nghe.</p></section>
+      <section class="card"><h2>📚 ${RADICALS.length} bộ thủ hay gặp nhất</h2>
+        <div class="rad-grid">${RADICALS.map(r => `<div class="rad"><div class="rad-h"><span class="cjk rad-c">${r[0]}</span><div><b>${esc(r[2])}</b>${r[1] ? ` <span class="cjk muted small">(${r[1]})</span>` : ''}<div class="small muted">${esc(r[3])}</div></div></div>
+          <div class="rad-ex">${r[4].map(c => `<button class="chip cjk" data-say="${c}">${c}</button>`).join('')}</div></div>`).join('')}</div></section>
+      <div class="card" id="radBox"><h3>🎯 Đoán bộ thủ</h3><p class="small muted">10 câu: nhìn chữ, chọn bộ thủ chỉ nghĩa của nó.</p><button class="btn primary" id="radGo">▶ Bắt đầu</button></div>`;
+    $('#radGo').onclick = () => runQuiz($('#radBox'), () => sample(RADICALS.flatMap(r => r[4].map(c => ({ c, r }))), 10).map(({ c, r }) => {
+      const opts = shuffle([r, ...sample(RADICALS.filter(x => x !== r && !x[4].includes(c) && !(r[0] === '⻊' && x[0] === '口')), 3)]);
+      return { type: 'mcq', prompt: '🧩 Chữ này có bộ thủ nào?', audio: c, text: c, textCjk: true, options: opts.map(x => `${x[0]} ${x[2]} – ${x[3]}`), correct: `${r[0]} ${r[2]} – ${r[3]}`, reveal: `<span class="cjk">${c}</span> có bộ <span class="cjk">${r[0]}</span> (${esc(r[2])})` };
+    }), pct => { bumpDaily('drills'); if (pct >= 0.8) addXP(5, '🧩 Giỏi bộ thủ!'); else checkQuests(); }, '🧩 Đoán bộ thủ');
+  }
+  function renderHangulBuilder() {
+    let cur = [0, 0, 0], target = null, round = 0, score = 0;
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🧩</span><div><h1>Tự ghép chữ Hangul</h1><div class="muted">${L.flag} Mỗi âm tiết = phụ âm đầu + nguyên âm (+ phụ âm cuối).</div></div></div>
+      <div class="card hg-card">
+        <div class="hg-out"><div class="hg-syl cjk" id="hgSyl"></div><div><div class="hg-rom" id="hgRom"></div><div class="small muted" id="hgEq"></div>
+          <div class="row"><button class="btn round big" id="hgSay" title="Nghe">🔊</button><button class="btn round" id="hgSlow" title="Nghe chậm">🐢</button></div></div></div>
+        <h4 class="rule-h">1️⃣ Phụ âm đầu <span class="muted small">(ㅇ đứng đầu không đọc)</span></h4><div class="hg-row" id="hgI"></div>
+        <h4 class="rule-h">2️⃣ Nguyên âm</h4><div class="hg-row" id="hgV"></div>
+        <h4 class="rule-h">3️⃣ Phụ âm cuối – patchim <span class="muted small">(chỉ có 7 cách đọc: k, n, t, l, m, p, ng)</span></h4><div class="hg-row" id="hgF"></div>
+      </div>
+      <div class="card" id="hgChal"><h3>🎯 Nghe và ghép</h3><p class="small muted">Máy đọc một âm tiết lấy từ bài học – bạn ghép lại cho đúng. 10 lượt.</p><button class="btn primary" id="hgGo">▶ Bắt đầu</button></div>`;
+    const chips = (el, arr, idx, lab) => { $(el).innerHTML = arr.map((x, k) => `<button class="chip cjk hg-chip${cur[idx] === k ? ' on' : ''}" data-k="${k}">${x[0]}${lab(x) ? ` <small>${lab(x)}</small>` : ''}</button>`).join(''); };
+    function draw(sayIt) {
+      chips('#hgI', HG_I, 0, x => x[1] || '∅'); chips('#hgV', HG_V, 1, x => x[1]); chips('#hgF', HG_F, 2, x => x[2]);
+      const s = hgCompose(...cur);
+      $('#hgSyl').textContent = s; $('#hgRom').textContent = hgRom(...cur);
+      $('#hgEq').textContent = `${HG_I[cur[0]][0]} + ${HG_V[cur[1]][0]}${cur[2] ? ' + ' + HG_F[cur[2]][0] : ''}`;
+      [['#hgI', 0], ['#hgV', 1], ['#hgF', 2]].forEach(([el, i]) => $$('.hg-chip', $(el)).forEach(b => b.onclick = () => { cur[i] = +b.dataset.k; draw(!target); }));
+      if (sayIt) speak(s);
+    }
+    $('#hgSay').onclick = () => speak(hgCompose(...cur));
+    $('#hgSlow').onclick = () => speak(hgCompose(...cur), { slow: true });
+    draw(false);
+    const sylls = uniq(L.topics.flatMap(t => t.vocab).flatMap(w => [...w.w])).filter(ch => hgSplit(ch));
+    function next() {
+      if (round >= 10) {
+        target = null; bumpDaily('drills');
+        if (score >= 8) addXP(5, '🧩 Ghép chữ siêu!'); else checkQuests();
+        $('#hgChal').innerHTML = `<div class="center"><div class="emoji">${score >= 8 ? '🏆' : '💪'}</div><h3>Đúng ${score}/10</h3><button class="btn primary" id="hgGo">🔁 Chơi lại</button></div>`;
+        $('#hgGo').onclick = start; return;
+      }
+      round++; target = sample(sylls, 1)[0]; cur = [11, 0, 0]; draw(false);
+      $('#hgChal').innerHTML = `<div class="q-top"><span class="muted small">Lượt ${round}/10</span><div class="bar thin"><i style="width:${(round - 1) * 10}%"></i></div><span class="small">✅ ${score}</span></div>
+        <p class="q-prompt">👂 Nghe rồi ghép âm tiết ở bảng phía trên</p>
+        <div class="row center"><button class="btn round big" id="tSay">🔊</button><button class="btn round" id="tSlow">🐢</button></div>
+        <div id="fb" class="feedback"></div><div class="row end"><button class="btn primary" id="hgCheck">Kiểm tra</button><button class="btn primary hidden" id="hgNext">Lượt tiếp →</button></div>`;
+      $('#tSay').onclick = () => speak(target); $('#tSlow').onclick = () => speak(target, { slow: true });
+      speak(target);
+      $('#hgCheck').onclick = () => {
+        const mine = hgCompose(...cur), ok = mine === target, [i, v, f] = hgSplit(target);
+        if (ok) { score++; addXP(2); }
+        $('#fb').className = 'feedback ' + (ok ? 'ok' : 'bad');
+        $('#fb').innerHTML = (ok ? '🎉 Chính xác! ' : `❌ Bạn ghép <span class="cjk">${mine}</span>. Đáp án: `) + `<b class="cjk">${target}</b> = ${HG_I[i][0]} + ${HG_V[v][0]}${f ? ' + ' + HG_F[f][0] : ''} [${hgRom(i, v, f)}]`;
+        $('#hgCheck').classList.add('hidden'); $('#hgNext').classList.remove('hidden');
+        cur = [i, v, f]; draw(false);
+      };
+      $('#hgNext').onclick = next;
+      $('#hgChal').scrollIntoView({ block: 'nearest' });
+    }
+    function start() { round = 0; score = 0; next(); }
+    $('#hgGo').onclick = start;
+  }
+
   // ---------------- 🧰 Công cụ (trang chủ) ----------------
   function toolsHTML() {
     const due = srsDue().length;
@@ -2003,6 +2176,8 @@
     return `<div class="grid">
       ${tool('srs', '🧠', 'Ôn tập ngắt quãng', 'Ôn đúng lúc sắp quên – nhớ lâu', due ? due + ' từ' : '')}
       ${tool('phrasebook', '🔎', 'Sổ tay tra câu', 'Tìm nhanh câu cần nói, phóng to cho người bản xứ xem')}
+      ${tool('match', '🎮', 'Ghép cặp nhanh', 'Trò chơi ghép từ với nghĩa, đua kỷ lục thời gian', 'Mới')}
+      ${tool('parts', '🧩', L.id === 'zh' ? 'Bộ thủ chữ Hán' : 'Tự ghép chữ Hangul', L.id === 'zh' ? 'Nhìn bộ thủ đoán nghĩa chữ: 氵 nước, 扌 tay…' : 'Bấm ghép ㅎ + ㅏ + ㄴ = 한, nghe ngay', 'Mới')}
       ${tool('ear', '👂', 'Luyện tai', L.id === 'zh' ? 'Phân biệt 4 thanh điệu qua từ thật' : 'Phân biệt ㄱ/ㅋ/ㄲ, ㅓ/ㅗ, n/ng/m')}
       ${tool('hanviet', '🔗', 'Mẹo Hán Việt', L.id === 'zh' ? '学生 = học sinh: đoán nghĩa từ âm Hán Việt' : '학생 = học sinh: 60% từ Hàn là từ Hán', 'Mới')}
       ${tool('numbers', '🔢', 'Nghe số & giá tiền', L.id === 'zh' ? 'Số đếm, giá “块”, số điện thoại' : 'Số Hán-Hàn, thuần Hàn, giá “원”')}
@@ -2174,6 +2349,14 @@
       [...((a.exams || {})[lg] || []), ...((b.exams || {})[lg] || [])].forEach(h => { const k = JSON.stringify(h); if (!seen.has(k)) { seen.add(k); all.push(h); } });
       all.sort((p, q) => (p.date || '').localeCompare(q.date || '') || (p.t || 0) - (q.t || 0));
       m.exams[lg] = all.slice(-30);
+    });
+    // trò chơi: kỷ lục lấy thời gian nhanh nhất
+    m.games = {};
+    new Set([...Object.keys(a.games || {}), ...Object.keys(b.games || {})]).forEach(lg => {
+      const x = (a.games || {})[lg] || {}, y = (b.games || {})[lg] || {};
+      const bests = [x.matchBest, y.matchBest].filter(v => v > 0);
+      m.games[lg] = { plays: Math.max(x.plays || 0, y.plays || 0) };
+      if (bests.length) m.games[lg].matchBest = Math.min(...bests);
     });
     m.lastBackup = [a.lastBackup, b.lastBackup].filter(Boolean).sort().pop() || null;
     m.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
