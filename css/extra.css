@@ -205,3 +205,14 @@ kbd { font: inherit; font-size: .78rem; background: var(--card); border: 1px sol
 .quests li.done .q-name { text-decoration: line-through; color: var(--muted); }
 html.dark .quests li.done .q-ic { color: #86efac; }
 html.dark .quest-card.all { border-left-color: #4ade80; }
+
+/* ☁️ Đăng nhập & đồng bộ */
+.sync-badge { position: relative; }
+.sync-badge::after { content: ''; position: absolute; right: 3px; bottom: 4px; width: 8px; height: 8px; border-radius: 50%; background: #b9a58e; border: 2px solid var(--card); }
+.sync-badge[data-state='ok']::after { background: var(--good); }
+.sync-badge[data-state='busy']::after, .sync-badge[data-state='pending']::after { background: #e0a43a; }
+.sync-badge[data-state='error']::after { background: var(--bad); }
+.sync-box { border-color: var(--primary-soft); }
+.sync-rules { margin-top: 10px; line-height: 1.55; }
+.sync-rules pre { background: #2b2119; color: #f6e7d2; padding: 10px 12px; border-radius: 10px; overflow-x: auto; font-size: .78rem; margin: 8px 0 0; user-select: all; }
+@media (max-width: 380px) { .topbar .stats { gap: 4px; } .topbar .icon-btn { padding: 4px 3px; } }

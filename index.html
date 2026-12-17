@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/extra.css?v=7">
-  <link rel="stylesheet" href="css/dark.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/extra.css?v=8">
+  <link rel="stylesheet" href="css/dark.css?v=8">
   <script>/* áp chế độ tối ngay để không bị nháy trắng */try{var th=((JSON.parse(localStorage.getItem('trungHanDaily.v1'))||{}).settings||{}).theme||'auto';if(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
       <span class="stat" title="Tổng điểm kinh nghiệm">⭐ <b id="xp">0</b></span>
       <a class="icon-btn" id="pbBtn" href="#/zh/phrasebook" title="Sổ tay tra câu" aria-label="Sổ tay tra câu">🔎</a>
       <button class="icon-btn" id="langBtn" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">🇨🇳</button>
+      <button class="icon-btn sync-badge" id="syncBadge" title="Tài khoản & đồng bộ" aria-label="Tài khoản & đồng bộ" hidden>👤</button>
       <button class="icon-btn" id="openSettings" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
     </div>
   </header>
@@ -90,6 +91,24 @@
           <div class="ver-row"><span class="muted small" id="verInfo"></span><button type="button" class="btn small" id="checkUpd">🔄 Kiểm tra cập nhật</button></div>
         </section>
 
+        <div class="backup-box sync-box" id="syncBox" hidden>
+          <h3>☁️ Tài khoản & đồng bộ</h3>
+          <p class="small" id="syncUser"></p>
+          <p class="muted small" id="syncStatus"></p>
+          <div class="row">
+            <button type="button" class="btn primary" id="syncLogin">🔐 Đăng nhập bằng Google</button>
+            <button type="button" class="btn small" id="syncNow" hidden>🔄 Đồng bộ ngay</button>
+            <button type="button" class="btn small" id="syncLogout" hidden>Đăng xuất</button>
+          </div>
+          <div id="syncRules" class="small sync-rules" hidden>
+            <b>Cách mở quyền lưu (làm 1 lần, trên máy tính):</b> vào <b>console.firebase.google.com</b> → dự án <b>english-daily</b> → <b>Firestore Database</b> → tab <b>Rules</b> → dán đoạn sau vào ngay dưới dòng <code>match /databases/{database}/documents {</code> → bấm <b>Publish</b>, rồi bấm “🔄 Đồng bộ ngay”.
+            <pre>match /trungHanDaily/{uid} {
+  allow read, write: if request.auth != null
+    &amp;&amp; request.auth.uid == uid;
+}</pre>
+          </div>
+        </div>
+
         <div class="backup-box">
           <h3>💾 Sao lưu tiến độ học</h3>
           <p class="muted small" id="backupInfo"></p>
@@ -116,8 +135,11 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/data-zh.js?v=7"></script>
-  <script src="js/data-ko.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/data-zh.js?v=8"></script>
+  <script src="js/data-ko.js?v=8"></script>
+  <script src="js/data-hv.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
+  <script src="js/firebase-config.js?v=8"></script>
+  <script type="module" src="js/sync.js?v=8"></script>
 </body>
 </html>

@@ -96,7 +96,13 @@
     return out;
   }
   let S = (() => { try { return normalizeState(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return fresh(); } })();
-  const save = () => { S.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+  const saveHooks = []; // phần đồng bộ (js/sync.js) đăng ký vào đây để biết khi tiến độ thay đổi
+  let quietSave = false;
+  const save = () => {
+    S.updatedAt = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+    if (!quietSave) saveHooks.forEach(f => { try { f(); } catch (e) { /* ignore */ } });
+  };
 
   let L = LANGS[S.lang] || LANGS[CODES[0]]; // ngôn ngữ đang học
   const tkey = id => L.id + ':' + id;
@@ -279,6 +285,7 @@
     else if (h[0] === 'words') renderWords();
     else if (h[0] === 'exam') renderExam();
     else if (h[0] === 'ear') renderEar();
+    else if (h[0] === 'hanviet' && window.HANVIET) renderHanviet();
     else renderHome();
     window.scrollTo(0, 0);
   }
@@ -1191,13 +1198,13 @@
     });
     return i;
   }
-  function srsAdd(k) { if (!S.srs[k]) S.srs[k] = { due: dayAfter(1), step: 0, lapses: 0 }; }
-  function srsHalf(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? r.lapses || 0 : 0 }; }
-  function srsForgot(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? (r.lapses || 0) + 1 : 0 }; }
+  function srsAdd(k) { if (!S.srs[k]) S.srs[k] = { due: dayAfter(1), step: 0, lapses: 0, t: Date.now() }; }
+  function srsHalf(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? r.lapses || 0 : 0, t: Date.now() }; }
+  function srsForgot(k) { const r = S.srs[k]; S.srs[k] = { due: dayAfter(1), step: 0, lapses: r ? (r.lapses || 0) + 1 : 0, t: Date.now() }; }
   const srsNextStep = (r, g) => g === 0 ? 0 : Math.min(SRS_DAYS.length - 1, (r.step || 0) + g);
   function srsRate(k, g) {
     const r = S.srs[k] || { step: 0, lapses: 0 }, step = srsNextStep(r, g);
-    S.srs[k] = { due: dayAfter(g === 0 ? 1 : SRS_DAYS[step]), step, lapses: (r.lapses || 0) + (g === 0 ? 1 : 0) };
+    S.srs[k] = { due: dayAfter(g === 0 ? 1 : SRS_DAYS[step]), step, lapses: (r.lapses || 0) + (g === 0 ? 1 : 0), t: Date.now() };
   }
   const srsKeys = () => { const W = wordIndex(); return Object.keys(S.srs).filter(k => W[k]); };
   function srsDue() {
@@ -1804,7 +1811,7 @@
         clearInterval(tick);
         const sec = Math.round((Date.now() - t0) / 1000);
         daily().drills++;
-        hist.push({ date: ymd(new Date()), pct, sec, scope: sc.name.replace(/^\S+\s/, '') }); if (hist.length > 30) hist.shift();
+        hist.push({ date: ymd(new Date()), t: Date.now(), pct, sec, scope: sc.name.replace(/^\S+\s/, '') }); if (hist.length > 30) hist.shift();
         save();
         if (pct >= 0.8) addXP(10, '🎓 Đạt bài kiểm tra!'); else checkBadges();
         timer.textContent = `⏱ ${Math.floor(sec / 60)}:${pad(sec % 60)} · ${pct >= 0.8 ? '🎓 Đạt!' : 'Chưa đạt 80% – ôn thêm nhé'}`;
@@ -1836,7 +1843,7 @@
       { ic: '✅', name: 'Hoàn thành 1 kỹ năng của chủ đề', done: d.skills >= 1, prog: `${Math.min(d.skills, 1)}/1`, href: href('topic/' + next.id) }
     ];
     if (d.dueStart > 0) q.push({ ic: '🧠', name: 'Ôn hết từ đến hạn', done: due === 0, prog: due ? `còn ${due}` : 'xong', href: href('srs') });
-    else q.push({ ic: '🏋️', name: 'Làm 1 bài luyện tập (luyện tai, nghe số, ôn nhanh, kiểm tra)', done: d.drills >= 1, prog: `${Math.min(d.drills, 1)}/1`, href: href('ear') });
+    else q.push({ ic: '🏋️', name: 'Làm 1 bài luyện tập (luyện tai, Hán Việt, nghe số, ôn nhanh…)', done: d.drills >= 1, prog: `${Math.min(d.drills, 1)}/1`, href: href('ear') });
     q.push({ ic: '🎯', name: `Đạt mục tiêu ${S.goal} XP`, done: todayXP() >= S.goal, prog: `${Math.min(todayXP(), S.goal)}/${S.goal}` });
     return q;
   }
@@ -1915,6 +1922,67 @@
     }, '👂 Luyện tai');
   }
 
+  // ---------------- 🔗 Mẹo Hán Việt ----------------
+  function hvRows() {
+    const H = window.HANVIET[L.id], zh = L.id === 'zh';
+    const map = (r, trap) => zh ? { w: r[0], p: r[1], han: '', hv: r[2], vi: r[3], trap } : { w: r[0], p: r[1], han: r[2], hv: r[3], vi: r[4], trap };
+    return [...H.words.map(r => map(r, false)), ...H.traps.map(r => map(r, true))];
+  }
+  const hvShort = s => s.split(/\s*[(;]/)[0].trim();
+  function hvQuestions() {
+    const all = hvRows();
+    return sample(all, 10).map((x, k) => {
+      const reveal = `<span class="cjk">${esc(x.w)}</span>${x.han ? ` <span class="cjk">${esc(x.han.replace('-', ''))}</span>` : ''} · Hán Việt <b>${esc(x.hv)}</b> = ${esc(x.vi)}`;
+      const pick = (val, f) => shuffle([val, ...shuffle(uniq(all.map(f))).filter(v => v !== val).slice(0, 3)]);
+      if (k % 2 === 0) return { type: 'mcq', prompt: '🔗 Từ này đọc theo âm <b>Hán Việt</b> là gì?', audio: x.w, text: x.w, textCjk: true, sub: x.p, options: pick(x.hv, y => y.hv), correct: x.hv, reveal, ex: x };
+      return { type: 'mcq', prompt: '💡 Đoán <b>nghĩa</b> của từ (gợi ý: đọc to lên, nghĩ âm Hán Việt)', audio: x.w, text: x.w, textCjk: true, sub: x.p, options: pick(hvShort(x.vi), y => hvShort(y.vi)), correct: hvShort(x.vi), reveal, ex: x };
+    });
+  }
+  function renderHanviet() {
+    const H = window.HANVIET[L.id], zh = L.id === 'zh', HV = window.HANVIET;
+    const chip = (say, big, small) => `<button class="chip cjk" data-say="${esc(say)}">${esc(big)} <small>${small}</small></button>`;
+    const exChip = e => zh ? chip(e[0], e[0], `${esc(e[1])} · ${esc(e[2])}`) : chip(e[2], e[2], `${esc(e[1])} · ${esc(e[0])}`);
+    const row = x => `<tr data-f="${esc(fold([x.w, x.p, x.hv, x.vi, x.han].join(' ')))}"><td><span class="cjk vw">${esc(x.w)}</span><div class="ipa">${esc(x.p)}</div></td>
+      <td>${x.han ? `<span class="cjk small">${esc(x.han)}</span><br>` : ''}<b>${esc(x.hv)}</b></td><td>${esc(x.vi)}</td>
+      <td style="text-align:right"><button class="mini" data-say="${esc(x.w)}">🔊</button></td></tr>`;
+    const rows = hvRows();
+    app.innerHTML = `
+      <a class="back" href="#/${L.id}">← Trang chủ</a>
+      <div class="topic-title"><span class="big-icon">🔗</span><div><h1>Mẹo Hán Việt</h1><div class="muted">${L.flag} Lợi thế riêng của người Việt: đoán nghĩa và cách đọc từ âm Hán Việt.</div></div></div>
+      <section class="card"><p>${H.intro}</p>
+        <p class="small muted">Bấm vào bất kỳ chữ nào để nghe. ${zh ? 'Mỗi ô: chữ Hán · âm Hán Việt · pinyin.' : 'Mỗi ô: âm Hàn · âm Hán Việt · chữ Hán gốc (Hanja).'}</p></section>
+      <section class="card"><h2>🧭 Quy luật chuyển âm</h2>
+        ${H.rules.map(r => `<h4 class="rule-h">${esc(r.t)}</h4>${r.d ? `<p class="small">${esc(r.d)}</p>` : ''}<div class="rule-ex">${r.ex.map(exChip).join('')}</div>`).join('')}
+      </section>
+      <section class="card"><h2>🔢 Số đếm cũng là Hán Việt</h2>
+        <p class="small">${zh ? 'Số tiếng Trung đọc gần giống số Hán Việt: nhất, nhị, tam, tứ…' : 'Bộ số Hán-Hàn (dùng cho tiền, ngày tháng, số điện thoại) chính là số Hán Việt: nhất, nhị, tam, tứ…'}</p>
+        <div class="rule-ex">${HV.nums.map(n => zh ? chip(n[0], n[0], `${esc(n[1])} · ${esc(n[2])}`) : chip(n[3], n[3], `${esc(n[1])} · ${esc(n[0])}`)).join('')}</div>
+      </section>
+      <section class="card"><h2>🈶 ${HV.chars.length} chữ Hán hay gặp</h2>
+        <div class="rule-ex">${HV.chars.map(c => zh ? chip(c[0], c[0], `${esc(c[2])} · ${esc(c[3])}`) : chip(c[4], c[4], `${esc(c[2])} · ${esc(c[1])}`)).join('')}</div>
+      </section>
+      <section class="card"><h2>📚 Từ vựng Hán Việt (${H.words.length})</h2>
+        <input class="text-in" id="hvQ" placeholder="Tìm theo tiếng Việt, Hán Việt, ${zh ? 'pinyin, chữ Hán' : 'phiên âm, chữ Hàn'}…" autocomplete="off">
+        <table class="vlist" id="hvT">${rows.filter(x => !x.trap).map(row).join('')}</table>
+        <p class="muted small hidden" id="hvNone">Không tìm thấy từ nào.</p>
+      </section>
+      <section class="card"><h2>⚠️ Cẩn thận: âm quen, nghĩa khác</h2>
+        <p class="small">Những từ dưới đây có âm Hán Việt quen thuộc nhưng <b>nghĩa đã khác</b> tiếng Việt hiện đại – rất dễ hiểu nhầm.</p>
+        <table class="vlist">${rows.filter(x => x.trap).map(row).join('')}</table>
+      </section>
+      <div class="card" id="hvBox"><h3>🎯 Thử đoán nghĩa</h3><p class="small muted">10 câu: nghe từ, đoán âm Hán Việt hoặc nghĩa tiếng Việt.</p><button class="btn primary" id="hvGo">▶ Bắt đầu</button></div>`;
+    $('#hvQ').oninput = e => {
+      const q = fold(e.target.value.trim()); let n = 0;
+      $$('#hvT tr').forEach(tr => { const show = !q || tr.dataset.f.includes(q); tr.classList.toggle('hidden', !show); n += show; });
+      $('#hvNone').classList.toggle('hidden', n > 0);
+    };
+    $('#hvGo').onclick = () => runQuiz($('#hvBox'), hvQuestions, (pct, after, wrong) => {
+      bumpDaily('drills');
+      if (pct >= 0.8) addXP(5, '🔗 Cao thủ Hán Việt!'); else checkQuests();
+      if (wrong.length) after.insertAdjacentHTML('afterend', `<div class="ex-wrong"><h3>📝 Ôn lại ${wrong.length} từ</h3><table class="vlist">${wrong.map(q => row(q.ex)).join('')}</table></div>`);
+    }, '🔗 Đoán nghĩa Hán Việt');
+  }
+
   // ---------------- 🧰 Công cụ (trang chủ) ----------------
   function toolsHTML() {
     const due = srsDue().length;
@@ -1923,6 +1991,7 @@
       ${tool('srs', '🧠', 'Ôn tập ngắt quãng', 'Ôn đúng lúc sắp quên – nhớ lâu', due ? due + ' từ' : '')}
       ${tool('phrasebook', '🔎', 'Sổ tay tra câu', 'Tìm nhanh câu cần nói, phóng to cho người bản xứ xem')}
       ${tool('ear', '👂', 'Luyện tai', L.id === 'zh' ? 'Phân biệt 4 thanh điệu qua từ thật' : 'Phân biệt ㄱ/ㅋ/ㄲ, ㅓ/ㅗ, n/ng/m')}
+      ${tool('hanviet', '🔗', 'Mẹo Hán Việt', L.id === 'zh' ? '学生 = học sinh: đoán nghĩa từ âm Hán Việt' : '학생 = học sinh: 60% từ Hàn là từ Hán', 'Mới')}
       ${tool('numbers', '🔢', 'Nghe số & giá tiền', L.id === 'zh' ? 'Số đếm, giá “块”, số điện thoại' : 'Số Hán-Hàn, thuần Hàn, giá “원”')}
       ${tool('grammar', '📐', 'Sổ tay ngữ pháp', 'Mọi ghi chú ngữ pháp ở một chỗ')}
       ${tool('exam', '🎓', 'Kiểm tra tổng hợp', '20 câu nghe – đọc – viết, có tính giờ')}
@@ -1978,7 +2047,7 @@
     try {
       const d = JSON.parse(txt);
       if (!d || typeof d !== 'object' || !('xp' in d)) throw 0;
-      S = normalizeState(d); L = LANGS[S.lang]; save(); applyTheme(); updateHeader();
+      S = normalizeState(d); S.epoch = Date.now(); L = LANGS[S.lang]; save(); applyTheme(); updateHeader();
       $('#settings').close(); toast('✅ Đã khôi phục tiến độ', 2200); route();
     } catch (e) { toast('⚠️ File/mã sao lưu không hợp lệ', 2500); }
   }
@@ -2007,12 +2076,93 @@
       try { importData(decodeURIComponent(escape(atob(v)))); } catch (e) { toast('⚠️ Mã sao lưu không hợp lệ', 2500); }
     };
     $('#resetAll').onclick = () => {
-      if (!confirm('Xóa toàn bộ tiến độ (cả tiếng Trung và tiếng Hàn)? Không thể hoàn tác.')) return;
-      S = fresh(); S.lang = L.id; save(); updateHeader(); $('#settings').close(); route();
+      const signed = window.TrungHanSync && window.TrungHanSync.signedIn();
+      if (!confirm('Xóa toàn bộ tiến độ (cả tiếng Trung và tiếng Hàn)? Không thể hoàn tác.' + (signed ? '\nTiến độ trên tài khoản (mọi máy) cũng sẽ bị xóa.' : ''))) return;
+      S = fresh(); S.lang = L.id; S.epoch = Date.now(); save(); updateHeader(); $('#settings').close(); route();
     };
     $('#settings').addEventListener('click', e => { if (e.target.id === 'settings') $('#settings').close(); });
     $('#settings').addEventListener('close', () => { if (phonAtOpen !== S.settings.phon || themeChanged) route(); themeChanged = false; });
   }
+
+
+  // ---------------- ☁️ Gộp tiến độ giữa các máy + cổng nối cho js/sync.js ----------------
+  // Nguyên tắc: không bao giờ làm mất công học – lấy phần "nhiều hơn" của mỗi máy.
+  function mergeDeep(x, y, newerIsY) {
+    if (x === undefined) return y;
+    if (y === undefined) return x;
+    if (typeof x === 'boolean' || typeof y === 'boolean') return !!(x || y);
+    if (typeof x === 'number' && typeof y === 'number') return Math.max(x, y);
+    if (Array.isArray(x) || Array.isArray(y)) return [...new Set([...(x || []), ...(y || [])])];
+    if (x && y && typeof x === 'object' && typeof y === 'object') {
+      const o = {};
+      new Set([...Object.keys(x), ...Object.keys(y)]).forEach(k => { o[k] = mergeDeep(x[k], y[k], newerIsY); });
+      return o;
+    }
+    return newerIsY ? y : x;
+  }
+  function mergeStates(a, b) {
+    if (!b) return a;
+    if (!a) return b;
+    // một máy vừa xóa tiến độ / khôi phục từ file → bản đó thắng
+    if ((a.epoch || 0) !== (b.epoch || 0)) return normalizeState((a.epoch || 0) > (b.epoch || 0) ? a : b);
+    const bNewer = (b.updatedAt || 0) > (a.updatedAt || 0), newer = bNewer ? b : a, older = bNewer ? a : b;
+    const m = Object.assign({}, older, newer); // cài đặt, ngôn ngữ, mục tiêu… theo máy dùng gần nhất
+    m.settings = Object.assign({}, older.settings, newer.settings);
+    m.xp = Math.max(a.xp || 0, b.xp || 0);
+    const la = a.lastStudy || '', lb = b.lastStudy || '';
+    if (la === lb) m.streak = Math.max(a.streak || 0, b.streak || 0);
+    else { const w = la > lb ? a : b; m.lastStudy = w.lastStudy; m.streak = w.streak || 0; }
+    m.bestStreak = Math.max(a.bestStreak || 0, b.bestStreak || 0, m.streak || 0);
+    const ta = a.today || {}, tb = b.today || {};
+    m.today = ta.date === tb.date ? { date: ta.date || null, xp: Math.max(ta.xp || 0, tb.xp || 0) } : Object.assign({}, (ta.date || '') > (tb.date || '') ? ta : tb);
+    const da = a.daily, db = b.daily;
+    if (da && db) m.daily = da.date === db.date ? mergeDeep(da, db, bNewer) : ((da.date > db.date) ? da : db);
+    // chủ đề, phần cơ bản: đã xong ở máy nào thì giữ
+    m.topics = mergeDeep(a.topics || {}, b.topics || {}, bNewer);
+    m.basics = mergeDeep(a.basics || {}, b.basics || {}, bNewer);
+    m.days = {};
+    [a.days || {}, b.days || {}].forEach(d => Object.keys(d).forEach(k => { m.days[k] = Math.max(m.days[k] || 0, d[k] || 0); }));
+    m.known = {};
+    [a.known || {}, b.known || {}].forEach(k => Object.keys(k).forEach(w => { if (k[w]) m.known[w] = true; }));
+    m.half = {};
+    [a.half || {}, b.half || {}].forEach(h => Object.keys(h).forEach(w => { if (h[w] && !m.known[w]) m.half[w] = true; }));
+    // lịch ôn: mỗi từ lấy lần ôn gần nhất
+    m.srs = {};
+    const rank = r => [r.t || 0, r.step || 0, r.due || ''];
+    const later = (r1, r2) => { const p = rank(r1), q = rank(r2); for (let i = 0; i < 3; i++) if (p[i] !== q[i]) return p[i] > q[i]; return false; };
+    [a.srs || {}, b.srs || {}].forEach(r => Object.keys(r).forEach(w => { if (r[w] && (!m.srs[w] || later(r[w], m.srs[w]))) m.srs[w] = r[w]; }));
+    // huy hiệu: giữ ngày nhận sớm nhất
+    m.badges = {};
+    [a.badges || {}, b.badges || {}].forEach(x => Object.keys(x).forEach(k => { if (x[k] && (!m.badges[k] || x[k] < m.badges[k])) m.badges[k] = x[k]; }));
+    // lịch sử kiểm tra: gộp, bỏ trùng, giữ 30 bài gần nhất
+    m.exams = {};
+    new Set([...Object.keys(a.exams || {}), ...Object.keys(b.exams || {})]).forEach(lg => {
+      const seen = new Set(), all = [];
+      [...((a.exams || {})[lg] || []), ...((b.exams || {})[lg] || [])].forEach(h => { const k = JSON.stringify(h); if (!seen.has(k)) { seen.add(k); all.push(h); } });
+      all.sort((p, q) => (p.date || '').localeCompare(q.date || '') || (p.t || 0) - (q.t || 0));
+      m.exams[lg] = all.slice(-30);
+    });
+    m.lastBackup = [a.lastBackup, b.lastBackup].filter(Boolean).sort().pop() || null;
+    m.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+    return normalizeState(m);
+  }
+  window.TrungHanApp = {
+    getState: () => JSON.parse(JSON.stringify(S)),
+    // Thay tiến độ bằng bản đã gộp từ máy chủ, không làm gián đoạn bài đang làm
+    replaceState(next) {
+      const langBefore = L.id;
+      S = normalizeState(next);
+      S.lang = langBefore; // đang học tiếng nào thì giữ nguyên trên máy này
+      quietSave = true; save(); quietSave = false;
+      applyTheme(); updateHeader();
+      const h = location.hash.replace(/^#\/?/, '').split('/');
+      if (h.length <= 1 || ['stats', 'words', 'srs'].includes(h[1])) route();
+    },
+    onSave: f => saveHooks.push(f),
+    merge: mergeStates,
+    toast,
+    openSettings: () => openSettings()
+  };
 
   // ---------------- ⌨️ Phím tắt (máy tính) ----------------
   // Space: lật thẻ / hiện nghĩa · 1 2 3: chấm thẻ · 1–4: chọn đáp án · Enter: câu tiếp

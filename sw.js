@@ -1,6 +1,6 @@
 /* Cho phép dùng web khi không có mạng. Mỗi lần sửa nội dung, tăng số VERSION để máy người học tải bản mới. */
-const VERSION = 'thd-v7';
-const CORE = ['./', 'index.html', 'css/style.css?v=7', 'css/extra.css?v=7', 'css/dark.css?v=7', 'js/data-zh.js?v=7', 'js/data-ko.js?v=7', 'js/app.js?v=7',
+const VERSION = 'thd-v8';
+const CORE = ['./', 'index.html', 'css/style.css?v=8', 'css/extra.css?v=8', 'css/dark.css?v=8', 'js/data-zh.js?v=8', 'js/data-ko.js?v=8', 'js/data-hv.js?v=8', 'js/app.js?v=8', 'js/firebase-config.js?v=8', 'js/sync.js?v=8', 'js/vendor/firebase.js?v=1',
   'js/vendor/hanzi-writer.min.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
